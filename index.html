@@ -33,7 +33,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-act
 .hb span{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(255,246,224,.7);animation:hb 7s linear infinite}
 @keyframes hb{to{transform:translateY(-190px);opacity:0}}
 main{max-width:720px;margin:0 auto;padding:18px max(4vw,14px)}
-.tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#2a170a;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;gap:4px;background:#2a170a;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 .tabs button{background:none;border:0;color:#e8d5b8;min-height:56px;border-radius:16px;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=true]{background:var(--amber);color:var(--stout)}
@@ -139,6 +139,36 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
 .inv h3{font-size:24px;margin-bottom:4px}.link{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:6px 0 10px;user-select:all}
 @media(max-width:380px){.inv{grid-template-columns:1fr;text-align:center}.qr{margin:0 auto}}
 .newme{margin-top:12px}
+.tabs .spb{background:var(--amber);color:var(--stout);margin-top:-22px;border-radius:22px;box-shadow:0 -4px 0 #2a170a,0 6px 18px rgba(245,163,0,.35);position:relative;animation:spw 6s ease-in-out infinite}
+.tabs .spb svg{width:30px;height:30px}.tabs .spb b{position:absolute;top:4px;right:8px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 5px}
+.tabs .spb.empty{background:#4a3221;color:#b9a084;animation:none}.tabs .spb.empty b{background:#6b5241}.tabs .spb.armed{background:var(--red)!important;color:#fff!important}
+@keyframes spw{0%,86%,100%{transform:none}89%{transform:rotate(-8deg) scale(1.06)}92%{transform:rotate(8deg) scale(1.06)}95%{transform:rotate(-4deg)}}
+#sp{position:fixed;inset:0;z-index:70;display:grid;place-items:center;text-align:center;overflow:hidden;color:#fff6e0;padding:24px;cursor:pointer}#sp[hidden]{display:none}
+#sp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v-amber{background:radial-gradient(circle at 50% 45%,#ffb81c,#c96a00 75%)}.v-night{background:radial-gradient(circle at 50% 40%,#4a2a12,#0f0804 75%)}
+.v-red{background:radial-gradient(circle at 50% 45%,#ff5a3c,#8e1608 80%)}.v-foam{background:radial-gradient(circle at 50% 40%,#fffaf0,#f2d9a8 80%);color:#2a170a}
+.v-disco{background:linear-gradient(135deg,#d7301f,#f5a300,#2f6fd6,#8a4fd1);background-size:400% 400%;animation:disco 1.2s linear infinite}
+@keyframes disco{0%{background-position:0 50%}100%{background-position:100% 50%}}
+.spin{position:relative;max-width:560px;width:100%}
+.mugs{position:relative;height:min(42vw,200px);margin:0 auto 10px;width:min(80vw,340px)}
+.mug{position:absolute;bottom:0;width:48%;height:100%}.mug svg{width:100%;height:100%;overflow:visible}
+.mug.l{left:2%;transform-origin:80% 90%;animation:mugL 1s cubic-bezier(.3,1.5,.5,1) forwards}
+.mug.r{right:2%;transform-origin:20% 90%;animation:mugR 1s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes mugL{0%{transform:translateX(-70vw) rotate(-50deg)}70%{transform:translateX(8%) rotate(16deg)}100%{transform:translateX(4%) rotate(10deg)}}
+@keyframes mugR{0%{transform:translateX(70vw) rotate(50deg)}70%{transform:translateX(-8%) rotate(-16deg)}100%{transform:translateX(-4%) rotate(-10deg)}}
+.spark{position:absolute;left:50%;top:6%;width:90px;height:90px;margin-left:-45px;opacity:0;animation:spark .7s .72s ease-out forwards}
+@keyframes spark{0%{transform:scale(.2) rotate(0);opacity:1}100%{transform:scale(1.8) rotate(90deg);opacity:0}}
+.spt{font:clamp(44px,13vw,88px)/1 "Alfa Slab One",serif;letter-spacing:.01em;text-shadow:0 4px 0 rgba(0,0,0,.25);margin:0}
+.v-foam .spt{text-shadow:0 4px 0 rgba(245,163,0,.5)}
+.a-zoom{animation:az .7s .8s cubic-bezier(.3,1.8,.5,1) both}@keyframes az{from{transform:scale(0) rotate(-20deg)}}
+.a-drop{animation:ad .8s .8s cubic-bezier(.3,1.6,.5,1) both}@keyframes ad{from{transform:translateY(-60vh)}}
+.a-shake{animation:az .5s .8s cubic-bezier(.3,1.8,.5,1) both,sh .12s 1.3s 8 linear}@keyframes sh{50%{transform:translate(4px,-3px) rotate(2deg)}}
+.a-swing{animation:sw 1.2s .8s ease-out both;transform-origin:50% 0}@keyframes sw{0%{transform:rotate(-30deg) scale(.5);opacity:0}40%{transform:rotate(14deg);opacity:1}70%{transform:rotate(-6deg)}100%{transform:none}}
+.spfrom{font-size:20px;font-weight:700;margin:12px 0 6px;opacity:0;animation:fadeup .5s 1.2s forwards}
+.spq{font:clamp(22px,6vw,32px)/1.2 "Alfa Slab One",serif;margin:0 auto;max-width:16em;text-wrap:balance;opacity:0;animation:fadeup .6s 1.5s forwards}
+.sphint{font-size:13px;opacity:0;margin-top:22px;animation:fadeup .5s 2.6s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:.95;transform:none}}
+.ctr{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden}.ctr button{border:0;background:none;min-width:44px;min-height:40px;font-weight:700;font-size:20px}.ctr span{min-width:34px;text-align:center;font-weight:700}
 .bnrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:16px 0 2px}.bnrow .bname{margin:0}
 .ed{flex:none;border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
 .ed svg,.linkbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
@@ -161,6 +191,7 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
 <nav class="tabs" aria-label="Bereiche">
   <button data-act="tab:setup"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6M17 7v6M14 10h6"/></svg>Runde</button>
   <button data-act="tab:rate"><svg viewBox="0 0 24 24"><path d="M12 2.5l2 1.6 2.5-.4.9 2.4 2.4.9-.4 2.5 1.6 2-1.6 2 .4 2.5-2.4.9-.9 2.4-2.5-.4-2 1.6-2-1.6-2.5.4-.9-2.4-2.4-.9.4-2.5L2.5 12l1.6-2-.4-2.5 2.4-.9.9-2.4 2.5.4z"/><circle cx="12" cy="12" r="4.5"/></svg>Bewerten</button>
+  <button class="spb" data-act="sp" id="spb" aria-label="Superprost an alle"><svg viewBox="0 0 32 32"><path d="M5 9h9v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 13h2.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H14M27 9h-9v16a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2zM5 9q2-4 4.5-1 2.5-3 4.5 1M18 9q2-4 4.5-1 2.5-3 4.5 1M16 2v3M11 4l1.5 2M21 4l-1.5 2"/></svg>Superprost<b id="spn">0</b></button>
   <button data-act="tab:rank"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>Ranking</button>
 </nav>
 <div class="sheet" id="sheet" hidden>
@@ -173,6 +204,7 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
   </form>
 </div>
 <input type="file" accept="image/*" multiple id="fMany" class="vh">
+<div id="sp" hidden data-act="spClose"></div>
 <div id="fin" hidden><canvas id="conf"></canvas><div class="fi" id="fi"></div></div>
 <div class="toast" id="toast" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async id="qrlib"></script>
@@ -204,7 +236,7 @@ let me=lsG(LK('me'))||'',tab=lsG(LK('tab'))||'',cur=lsG(LK('cur'))||'',tabChosen
 let net='conn',pending=false,armed=null,editId=null,pendFile=null,saving=false,finRun=0,showSeen=null,rq=0,es=null;
 
 /* ---------- Abgeleiteter Zustand ---------- */
-const KRE=/^(p|b|r):[a-z0-9]{4,30}$|^m:(settings|show)$/;
+const KRE=/^(p|b|r|s):[a-z0-9]{4,30}$|^m:(settings|show|sp)$/;
 const ev=k=>E[k]&&E[k].v&&typeof E[k].v==='object'?E[k].v:null;
 const byT=(a,b)=>a.t-b.t||(a.id<b.id?-1:1);
 function players(all){return Object.keys(E).filter(k=>k[0]==='p'&&ev(k)&&typeof E[k].v.name==='string').map(k=>{const v=E[k].v;return {id:k.slice(2),name:v.name.slice(0,40),c:v.c,t:+v.t||E[k].t,hid:!!v.hid}}).sort(byT).filter(p=>all||!p.hid)}
@@ -265,7 +297,7 @@ function connect(){
     es=new EventSource(NT+topic+'/sse?since=all');
     es.onopen=()=>{if(net!=='quota')net='live';head()};
     es.onmessage=e=>{let o,m;try{o=JSON.parse(e.data)}catch(x){return}if(o.event&&o.event!=='message')return;if(typeof o.message!=='string')return;try{m=JSON.parse(o.message)}catch(x){return}
-      if(apply(m)){saveE();if(m.k==='m:show')checkShow();soon()}};
+      if(apply(m)){saveE();if(m.k==='m:show')checkShow();if(m.k[0]==='s')spIn(m.k);soon()}};
     es.onerror=()=>{if(net!=='quota')net=navigator.onLine?'conn':'off';head()};
   }catch(e){net='off'}
 }
@@ -287,7 +319,8 @@ function head(){
   const P=players(),B=beers();let dn=0;for(const b of B)for(const p of P)if(done(b.id,p.id))dn++;
   const wait=out.size+Object.keys(tm).length;
   const st={live:['','Live'],conn:['','Verbinde …'],off:['warn','Offline – wird nachgeschickt'],slow:['warn','Kurz gebremst …'],quota:['warn','Sync-Tageslimit erreicht']}[net]||['',''];
-  $('#sub').innerHTML=`<span class="pill">${B.length} Biere</span><span class="pill">${P.length} Tester</span>${B.length&&P.length?`<span class="pill">${dn}/${B.length*P.length} durch</span>`:''}<span class="pill ${st[0]}"><i></i>${st[1]}${wait&&net==='live'?' · sendet …':''}</span>`;
+  const sb=$('#spb'),left=spLeft(me);sb.classList.toggle('empty',!me||!left);if(!sb.classList.contains('armed'))$('#spn').textContent=me?left:'?';
+  $('#sub').innerHTML=`<span class="pill">${B.length} ${B.length===1?'Bier':'Biere'}</span><span class="pill">${P.length} Tester</span>${B.length&&P.length?`<span class="pill">${dn}/${B.length*P.length} durch</span>`:''}<span class="pill ${st[0]}"><i></i>${st[1]}${wait&&net==='live'?' · sendet …':''}</span>`;
 }
 function render(force){
   head();
@@ -322,6 +355,10 @@ function setupV(){
   <div class="pres">${PRE.map((x,i)=>`<button data-act="pre:${i}" aria-pressed="${x[1].join()===w.join()}">${x[0]}</button>`).join('')}</div>
   <details class="opt" data-k="fine" style="margin-top:6px"><summary>Selbst einstellen</summary>${CATS.map((c,i)=>`<div class="wrow"><span>${c[0]}</span><div class="seg">${[0,1,2,3].map(v=>`<button data-act="w:${i}:${v}" aria-pressed="${w[i]===v}">${v?'×'+v:'aus'}</button>`).join('')}</div></div>`).join('')}</details>
   </div>`;
+  const spc=spCfg();
+  h+=`<div class="card" style="margin-top:10px"><h3 style="font-size:20px;margin:0 0 2px">Superprosts</h3><p class="hint" style="margin-top:0">Der Knopf unten in der Mitte: einmal allen zuprosten, mit Vollbild-Show auf jedem Handy. Kulanz pro Person mit − / +.</p>
+  <div class="wrow" style="border:0"><span><b>Pro Person</b></span><div class="ctr"><button data-act="spb:-1" aria-label="weniger">−</button><span>${spc.base}</span><button data-act="spb:1" aria-label="mehr">+</button></div></div>
+  ${P.map(p=>`<div class="wrow"><span>${dot(p.c)} ${esc(p.name)}<br><span class="lbl">${spLeft(p.id)} übrig · ${spUsed(p.id)} benutzt</span></span><div class="ctr"><button data-act="spd:${p.id}:-1" aria-label="einen weg">−</button><span>${spAllowed(p.id)}</span><button data-act="spd:${p.id}:1" aria-label="einen dazu">+</button></div></div>`).join('')}</div>`;
   if(HP.length||HB.length)h+=`<details class="opt" data-k="hid"><summary>Ausgeblendet (${HP.length+HB.length}) – zurückholen</summary>${[...HB.map(x=>['b',x.id,'#'+x.nr+' '+bn(x)]),...HP.map(x=>['p',x.id,x.name])].map(([k,id,nm])=>`<div class="hidl"><span>${esc(nm)}</span><button class="btn ghost" style="min-height:44px" data-act="unhide:${k}:${id}">Zurückholen</button></div>`).join('')}</details>`;
   h+=`<details class="opt" data-k="new"><summary>Neue Runde starten</summary><p class="hint">Erstellt einen neuen, leeren Link nur auf diesem Handy. Die aktuelle Runde bleibt unter ihrem Link erhalten (ca. 12 Std.).</p><button class="btn ghost" style="margin-top:8px;width:100%" data-act="reset">Neue Runde mit neuem Link</button></details>`;
   return h;
@@ -445,7 +482,7 @@ function addPlayers(txt,self){
 /* ---------- Siegerehrung ---------- */
 let AC;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function drum(sec){const c=ac();if(!c)return;const buf=c.createBuffer(1,c.sampleRate*.06|0,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const t0=c.currentTime,n=sec/.055|0;for(let i=0;i<n;i++){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=700+i*3;g.gain.value=.12+.5*i/n;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t0+i*.055)}}
-function tone(seq){const c=ac();if(!c)return;const t=c.currentTime;seq.forEach(([fq,s,d,v])=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=fq;lp.type='lowpass';lp.frequency.value=2600;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(v||.1,t+s+.02);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t+s);o.stop(t+s+d+.05)})}
+function tone(seq,type){const c=ac();if(!c)return;const t=c.currentTime;seq.forEach(([fq,s,d,v])=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=type||'sawtooth';o.frequency.value=fq;lp.type='lowpass';lp.frequency.value=2600;g.gain.setValueAtTime(0,t+s);g.gain.linearRampToValueAtTime(v||.1,t+s+.02);g.gain.exponentialRampToValueAtTime(.001,t+s+d);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(t+s);o.stop(t+s+d+.05)})}
 const ding=()=>tone([[660,0,.35,.08],[990,.08,.4,.06]]);
 const fanfare=()=>tone([[523,0,.2],[659,.18,.2],[784,.36,.2],[1047,.56,1.4,.12],[784,.56,1.4,.08],[659,.56,1.4,.08],[523,.56,1.4,.06]]);
 function confetti(ms){
@@ -468,15 +505,72 @@ async function finale(){
   const t0=performance.now(),ws=$('#ws');(function u(t){const k=Math.min(1,(t-t0)/1400);ws.textContent=f1(w.avg*(1-Math.pow(1-k,3)));if(k<1&&alive())requestAnimationFrame(u)})(t0);
 }
 
+/* ---------- Superprost ---------- */
+const spCfg=()=>{const v=ev('m:sp')||{};return {base:Math.max(0,Math.min(5,Number.isFinite(+v.base)?+v.base:1)),d:v.d&&typeof v.d==='object'?v.d:{}}};
+const spUsed=pid=>Object.keys(E).filter(k=>k[0]==='s'&&ev(k)&&E[k].v.p===pid).length;
+const spAllowed=pid=>{const c=spCfg();return Math.max(0,c.base+Math.max(-5,Math.min(5,+c.d[pid]||0)))};
+const spLeft=pid=>pid?Math.max(0,spAllowed(pid)-spUsed(pid)):0;
+const spSeen=new Set(Object.keys(E).filter(k=>k[0]==='s'));
+const SPR=["Gläser hoch, Niveau runter!","Hopfen und Malz – Gott erhalt's!","Auf die Leber – sie hat's verdient!","Wer Bier trinkt, unterstützt die Landwirtschaft.","Augenkontakt beim Anstoßen! Ihr kennt die Regel.","Einer geht noch. Einer geht immer.","Kölsch, Alt, egal – Hauptsache zusammen!","Durst ist schlimmer als Heimweh!","Ein Hoch auf uns – und auf den Kühlschrank!","Bier formte diesen wunderschönen Körper.","Hydration ist wichtig. Also: Prost!","Prost, ihr Schaumschläger!","Das Leben ist zu kurz für schlechtes Bier.","Ab jetzt zählt jede Bewertung doppelt. (Nein.)","Alle aufstehen, anstoßen, hinsetzen!","Wer zuletzt anstößt, holt die nächste Runde!","Zum Wohl – die Pfalz! Äh … Prost!","Heute ist Feiertag. Steht nirgends, ist aber so.","Ein Kronkorken für die Ewigkeit!","Sorry Wasser, heute nicht."];
+const SPV=[{bg:'v-amber',p:'bubbles',t:'SUPERPROST!'},{bg:'v-disco',p:'confetti',t:'PROST-ALARM!'},{bg:'v-night',p:'caps',t:'SUPERPROST!'},{bg:'v-red',p:'glasses',t:'ANSTOSSEN!'},{bg:'v-foam',p:'bubbles',t:'SCHAUM-PARTY!'},{bg:'v-amber',p:'caps',t:'KRONKORKEN-REGEN!'},{bg:'v-night',p:'glasses',t:'ZUM WOHL!'},{bg:'v-disco',p:'caps',t:'SUPERPROST!'}];
+const ANI=['a-zoom','a-drop','a-shake','a-swing'];
+const MUG=(c)=>`<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M70 40h12a12 12 0 0 1 12 12v22a12 12 0 0 1-12 12H70" fill="none" stroke="#2a170a" stroke-width="9"/><rect x="8" y="30" width="66" height="84" rx="10" fill="${c}" stroke="#2a170a" stroke-width="5"/><path d="M20 44v56M34 44v56M48 44v56M62 44v56" stroke="rgba(255,255,255,.35)" stroke-width="4"/><path d="M4 34c0-14 10-22 22-18 6-10 22-10 28 0 12-4 24 4 22 18z" fill="#fff6e0" stroke="#2a170a" stroke-width="5" stroke-linejoin="round"/></svg>`;
+const SPARK='<svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0l8 36 36-14-26 28 26 28-36-14-8 36-8-36-36 14 26-28L6 22l36 14z" fill="#fff6e0"/></svg>';
+const spQ=[];let spOn=0;
+function spIn(k){if(spSeen.has(k))return;spSeen.add(k);const v=ev(k);if(!v||Date.now()-(+v.at||0)>90000)return;spQ.push({k,...v});if(!spOn)spNext()}
+function spNext(){const x=spQ.shift();if(!x){spOn=0;return}spOn=1;superprost(x)}
+function sendSP(){
+  if(!me){toast('Erst oben bei „Bewerten“ deinen Namen wählen.');return}
+  if(!spLeft(me)){toast('Dein Superprost ist verbraucht. Kulanz gibt\'s in den Einstellungen 😉');return}
+  const k='s:'+rnd(8);spSeen.add(k);const v={p:me,at:Date.now(),seed:Math.floor(Math.random()*1e9)};send(k,v);spQ.unshift({k,...v});if(!spOn)spNext();
+}
+function superprost(x){
+  const rnd2=(()=>{let a=(+x.seed||1)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}})();
+  const V=SPV[Math.floor(rnd2()*SPV.length)],q=SPR[Math.floor(rnd2()*SPR.length)],an=ANI[Math.floor(rnd2()*ANI.length)],pl=players(true).find(p=>p.id===x.p),nm=pl?pl.name:'Jemand',c1=col(pl&&pl.c),c2=['#f5a300','#ffcf4a','#d98200'][Math.floor(rnd2()*3)];
+  const el=$('#sp');el.className=V.bg;el.hidden=false;
+  el.innerHTML=`<canvas></canvas><div class="spin"><div class="mugs"><div class="mug l">${MUG(c2)}</div><div class="mug r">${MUG(c1)}</div>${SPARK}</div><h2 class="spt ${an}">${V.t}</h2><p class="spfrom">${esc(nm)} prostet allen zu!</p><p class="spq">${esc(q)}</p><p class="sphint">Antippen zum Schließen</p></div>`;
+  try{navigator.vibrate&&navigator.vibrate([30,60,30,60,120])}catch(e){}
+  setTimeout(()=>{tone([[2637,0,.5,.07],[3520,.015,.6,.05],[1975,.03,.7,.05]],'sine');if(rnd2()<.5)setTimeout(()=>tone([[392,0,.15],[523,.13,.15],[659,.26,.15],[784,.39,.6,.12]]),300)},780);
+  const id=++spRun;if(!RM)spFx(el.querySelector('canvas'),V.p,rnd2);
+  setTimeout(()=>{if(id===spRun)spClose()},6500);
+}
+let spRun=0;function spClose(){spRun++;$('#sp').hidden=true;$('#sp').innerHTML='';setTimeout(spNext,250)}
+function spFx(c,mode,r){
+  const x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1),Wd=c.width=innerWidth*d,H=c.height=innerHeight*d,cap=new Path2D(CAP),run=spRun,P=[];
+  const add=(o)=>P.push({x:Wd/2,y:H/2,vx:0,vy:0,g:0,r:r()*6.3,vr:(r()-.5)*.3,s:(10+r()*16)*d,a:1,...o});
+  const n=mode==='glasses'?40:90;
+  for(let i=0;i<n;i++){
+    if(mode==='bubbles')add({x:r()*Wd,y:H+r()*H*.6,vx:0,vy:-(1.5+r()*3)*d,s:(6+r()*22)*d,sw:r()*6});
+    else if(mode==='caps')add({x:r()*Wd,y:-r()*H*.8,vy:(2+r()*4)*d,g:.04*d,s:(18+r()*18)*d});
+    else if(mode==='glasses')add({x:Wd*(.3+r()*.4),y:H+20*d,vx:(r()-.5)*9*d,vy:-(10+r()*9)*d,g:.22*d,s:(22+r()*18)*d,dl:r()*60});
+    else add({x:r()*Wd,y:-r()*H*.7,vx:(r()-.5)*3*d,vy:(2+r()*4)*d,g:.03*d,c:['#f5a300','#ffcf4a','#d7301f','#fff6e0','#2f6fd6'][r()*5|0]});
+  }
+  let t0=performance.now(),burst=false;
+  (function f(t){const k=t-t0;x.clearRect(0,0,Wd,H);
+    if(!burst&&k>780){burst=true;const cy=H*.3;for(let i=0;i<46;i++){const a=r()*6.3,v=(3+r()*9)*d;P.push({x:Wd/2,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.15*d,r:0,vr:0,s:(4+r()*10)*d,a:1,foam:1})}}
+    for(const p of P){if(p.dl&&k<p.dl*16)continue;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;if(p.foam)p.a=Math.max(0,p.a-.012);
+      x.save();x.globalAlpha=p.a;x.translate(p.x+(p.sw?Math.sin(k/300+p.sw)*8*d:0),p.y);x.rotate(p.r);
+      if(p.foam||mode==='bubbles'&&!p.c){x.beginPath();x.arc(0,0,p.s/2,0,7);if(p.foam){x.fillStyle='#fff6e0';x.fill()}else{x.strokeStyle='rgba(255,246,224,.9)';x.lineWidth=2*d;x.stroke();x.fillStyle='rgba(255,246,224,.18)';x.fill()}}
+      else if(mode==='caps'){const sc=p.s/100;x.scale(sc,sc);x.translate(-50,-50);x.fillStyle='#f5a300';x.fill(cap);x.lineWidth=6;x.strokeStyle='#8a4f00';x.stroke(cap)}
+      else if(mode==='glasses'){const s=p.s;x.fillStyle='#ffc53d';x.strokeStyle='#2a170a';x.lineWidth=2*d;x.beginPath();x.moveTo(-s*.4,-s*.5);x.lineTo(s*.4,-s*.5);x.lineTo(s*.3,s*.5);x.lineTo(-s*.3,s*.5);x.closePath();x.fill();x.stroke();x.fillStyle='#fff6e0';x.fillRect(-s*.42,-s*.62,s*.84,s*.2)}
+      else{x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
+      x.restore()}
+    if(k<6500&&run===spRun&&!$('#sp').hidden)requestAnimationFrame(f);else x.clearRect(0,0,Wd,H)})(t0);
+}
+
 /* ---------- Bedienung ---------- */
 let tt,undoFn=null;function toast(m,ms=2600,lab,fn){const t=$('#toast');t.textContent=m;undoFn=fn||null;if(lab){const b=document.createElement('button');b.className='linkbtn';b.dataset.act='undo';b.textContent=lab;t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;undoFn=null},ms)}
-function arm(key,el,fn){if(armed===key){armed=null;fn();return}armed=key;el.dataset.o=el.innerHTML;el.textContent='Sicher? Nochmal tippen';el.classList.add('armed');setTimeout(()=>{if(armed===key){armed=null;if(el.isConnected){el.innerHTML=el.dataset.o;el.classList.remove('armed')}}},3000)}
+function arm(key,el,fn,lab){if(armed===key){armed=null;if(el.dataset.o!=null){el.innerHTML=el.dataset.o;el.classList.remove('armed');delete el.dataset.o}fn();return}armed=key;el.dataset.o=el.innerHTML;el.textContent=lab||'Sicher? Nochmal tippen';el.classList.add('armed');setTimeout(()=>{if(armed===key){armed=null;if(el.isConnected){el.innerHTML=el.dataset.o;el.classList.remove('armed')}}},3000)}
 async function shareIt(text,url){try{if(navigator.share){await navigator.share(url?{title:'Die große Bierprobe',text,url}:{title:'Die große Bierprobe',text});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url?text+' '+url:text);toast('Kopiert – jetzt in die Gruppe einfügen.')}catch(e){toast('Kopieren ging nicht – Link oben markieren.')}}
 function resultText(){const {ranked}=stats();return '🍺 Die große Bierprobe – Ergebnis\n'+ranked.map((b,i)=>`${i+1}. ${bn(b)} – ${f1(b.avg)}`).join('\n')}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const [a,x,y]=el.dataset.act.split(':');
-  if(a==='fin')startShow();
+  if(a==='spClose')spClose();
+  else if(a==='sp'){if(!me||!spLeft(me))sendSP();else arm('sp',el,sendSP,'Nochmal = an alle!')}
+  else if(a==='spb'){const c=spCfg();send('m:sp',{...c,base:Math.max(0,Math.min(5,c.base+(+x)))});toast('Superprosts pro Person geändert – für alle')}
+  else if(a==='spd'){const c=spCfg(),d={...c.d};d[x]=Math.max(-5,Math.min(5,(+d[x]||0)+(+y)));send('m:sp',{...c,d});const p=players().find(q=>q.id===x);toast(`${p?p.name:'?'}: jetzt ${spLeft(x)} übrig`)}
+  else if(a==='fin')startShow();
   else if(a==='finClose'){finRun++;$('#fin').hidden=true;render(true)}
   else if(a==='tab'){flushNow();tabChosen=true;tab=x;lsS(LK('tab'),x);render(true);scrollTo(0,0)}
   else if(a==='me'){me=x;lsS(LK('me'),x);cur='';render(true)}
@@ -508,7 +602,7 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id!=='note'||!me||!cur)return;const t=e.target.value.slice(0,80);myR(cur,v=>{if(t)v.n[cur]=t;else delete v.n[cur]})});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sheet').hidden)closeSheet();else if(!$('#fin').hidden){finRun++;$('#fin').hidden=true}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sp').hidden){spClose();return}if(e.key==='Escape'){if(!$('#sheet').hidden)closeSheet();else if(!$('#fin').hidden){finRun++;$('#fin').hidden=true}}});
 document.addEventListener('pointerdown',()=>ac(),{once:true});
 addEventListener('online',()=>{if(out.size)flush()});
 showSeen=(ev('m:show')||{}).id||null;
