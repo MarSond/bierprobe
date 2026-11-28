@@ -221,9 +221,10 @@ input[type=text],textarea{border:1.5px solid var(--line);background:var(--card);
 .bnrow{margin:18px 0 4px}.bname{font-size:clamp(24px,6.5vw,32px)}
 .crit{padding:14px 0 6px;border-top:1px solid var(--line)}.ct b{font-size:16px}.vw{font-size:14px;color:var(--amber)}
 .caps{gap:8px;margin-top:8px}.cn{font-size:27px}
-.cp{fill:#ddd5ca;stroke:#b9ad9e;stroke-width:1.5}.cd{fill:#ece6de}.ci{fill:none;stroke:#cfc5b8;stroke-width:2.5}.chl{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.7}.cn{fill:#a39686}
-.on .cp{fill:#e39a1e;stroke:#b56f0a}.on .cd{fill:#f6b73c}.on .ci{stroke:#d08a17}.on .cn{fill:#3a2610}
-.sel svg{transform:scale(1.1)}.pop svg{animation:pop2 .35s cubic-bezier(.3,1.8,.5,1)}@keyframes pop2{0%{transform:scale(.7) rotate(-30deg)}100%{transform:scale(1.1)}}
+.cp{fill:url(#kSkO);stroke:#a8998a;stroke-width:1.2}.cpl{stroke:rgba(90,70,50,.28);stroke-width:1.6;fill:none}.cd{fill:url(#kTopO);stroke:#c9bdae;stroke-width:1}.ci{fill:none;stroke:rgba(120,100,80,.25);stroke-width:2}.chl{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;opacity:.8}.cn{fill:#9d8f7f}
+.caps svg{filter:drop-shadow(0 2px 1.5px rgba(51,36,26,.18))}
+.on .cp{fill:url(#kSkG);stroke:#9a5d06}.on .cpl{stroke:rgba(110,60,0,.4)}.on .cd{fill:url(#kTopG);stroke:#c8840f}.on .ci{stroke:rgba(150,90,10,.35)}.on .cn{fill:#3a2610}
+.sel svg{transform:scale(1.1) translateY(-2px);filter:drop-shadow(0 5px 3px rgba(51,36,26,.25))}.pop svg{animation:pop2 .35s cubic-bezier(.3,1.8,.5,1)}@keyframes pop2{0%{transform:scale(.7) rotate(-30deg)}100%{transform:scale(1.1)}}
 .note{margin-top:16px}
 .waitbox{background:var(--soft);margin-top:18px}.wch{border:1px solid var(--line)}
 .nav2{margin-top:14px}
@@ -252,6 +253,12 @@ details.opt{margin-top:18px}details.opt summary{color:var(--ink)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="kSkO" x1="0" x2="0" y1="0" y2="1"><stop offset=".45" stop-color="#ddd4c8"/><stop offset="1" stop-color="#a99c8d"/></linearGradient>
+<radialGradient id="kTopO" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fbf8f4"/><stop offset=".7" stop-color="#e6dfd5"/><stop offset="1" stop-color="#d6cdc1"/></radialGradient>
+<linearGradient id="kSkG" x1="0" x2="0" y1="0" y2="1"><stop offset=".45" stop-color="#eaa52a"/><stop offset="1" stop-color="#a7650a"/></linearGradient>
+<radialGradient id="kTopG" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffe39a"/><stop offset=".6" stop-color="#f5b53b"/><stop offset="1" stop-color="#df9620"/></radialGradient>
+</defs></svg>
 <header class="top">
   <div class="hb" aria-hidden="true"><span style="left:8%;width:14px;height:14px"></span><span style="left:26%;width:8px;height:8px;animation-delay:2s"></span><span style="left:52%;width:18px;height:18px;animation-delay:4s"></span><span style="left:71%;width:10px;height:10px;animation-delay:1s"></span><span style="left:88%;width:16px;height:16px;animation-delay:3s"></span></div>
   <h1>Die große Bierprobe</h1>
@@ -386,8 +393,10 @@ function soon(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()})}
 
 /* ---------- Bausteine ---------- */
 const BOT='<svg viewBox="0 0 40 100" class="bot" aria-hidden="true"><path d="M15 4h10v18c0 6 9 10 9 22v48c0 3-2 5-5 5H11c-3 0-5-2-5-5V44c0-12 9-16 9-22Z"/><rect x="6" y="52" width="28" height="22" class="botl"/></svg>';
-const CAP=(()=>{let d='';const N=168;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,r=46+3.2*Math.cos(a*21);d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(2)+' '+(50+r*Math.sin(a)).toFixed(2)}return d+'Z'})();
-const capSvg=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${CAP}" class="cp"/><circle cx="50" cy="50" r="38" class="cd"/><circle cx="50" cy="50" r="33" class="ci"/><path d="M27 36a28 28 0 0 1 22-15" class="chl"/><text x="50" y="60" text-anchor="middle" class="cn">${n}</text></svg>`;
+/* Kronkorken in leichter Schrägansicht: geriffelter Rand (Schürze) unten, gewölbter Deckel oben */
+const CAP=(()=>{let d='';const N=210;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,w=1+.055*Math.cos(a*21);d+=(i?'L':'M')+(50+45*w*Math.cos(a)).toFixed(2)+' '+(57+34*w*Math.sin(a)).toFixed(2)}return d+'Z'})();
+const PLEATS=(()=>{let d='';for(let k=0;k<21;k++){const a=k/21*Math.PI*2+Math.PI/21;if(Math.sin(a)<.12)continue;d+=`M${(50+38*Math.cos(a)).toFixed(1)} ${(45+28*Math.sin(a)).toFixed(1)}L${(50+44.5*Math.cos(a)).toFixed(1)} ${(57+33.5*Math.sin(a)).toFixed(1)}`}return d})();
+const capSvg=n=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${CAP}" class="cp"/><path d="${PLEATS}" class="cpl"/><ellipse cx="50" cy="45" rx="38" ry="28" class="cd"/><ellipse cx="50" cy="45" rx="31" ry="22.5" class="ci"/><path d="M24 37a30 22 0 0 1 22-12" class="chl"/><text x="50" y="54" text-anchor="middle" class="cn" transform="translate(0 9) scale(1 .84)">${n}</text></svg>`;
 let gid=0;
 const GL=(f,cls='')=>{const id=++gid;return `<svg class="gl ${cls}" viewBox="0 0 120 190" aria-hidden="true"><defs><clipPath id="c${id}"><path d="M16 10H104L93 180H27Z"/></clipPath><linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#d98200"/><stop offset=".45" stop-color="#ffc53d"/><stop offset="1" stop-color="#c97400"/></linearGradient></defs><g clip-path="url(#c${id})"><rect width="120" height="190" class="glbg"/><g class="lvl" style="transform:translateY(${(170*(1-f)).toFixed(1)}px);opacity:${f>0?1:0}"><rect y="10" width="120" height="190" fill="url(#g${id})"/>${[24,42,60,76,92].map((x,i)=>`<circle class="bub" cx="${x}" cy="190" r="${1.6+i%3}" style="animation-delay:${(i*.5).toFixed(1)}s"/>`).join('')}<path class="foam" d="M-30 6q7.5-9 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0V22H-30Z"/></g></g><path d="M16 10H104L93 180H27Z" class="glo"/><path d="M28 24L35 164" class="glh"/></svg>`};
 const pic=b=>{const s=imgSrc(b&&b.img);return s?`<img src="${s}" alt="" loading="lazy">`:BOT};
@@ -679,7 +688,7 @@ function spFx(c,mode,r){
     for(const p of P){if(p.dl&&k<p.dl*16)continue;p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;if(p.foam)p.a=Math.max(0,p.a-.012);
       x.save();x.globalAlpha=p.a;x.translate(p.x+(p.sw?Math.sin(k/300+p.sw)*8*d:0),p.y);x.rotate(p.r);
       if(p.foam||mode==='bubbles'&&!p.c){x.beginPath();x.arc(0,0,p.s/2,0,7);if(p.foam){x.fillStyle='#fff6e0';x.fill()}else{x.strokeStyle='rgba(255,246,224,.9)';x.lineWidth=2*d;x.stroke();x.fillStyle='rgba(255,246,224,.18)';x.fill()}}
-      else if(mode==='caps'){const sc=p.s/100;x.scale(sc,sc);x.translate(-50,-50);x.fillStyle='#f5a300';x.fill(cap);x.lineWidth=6;x.strokeStyle='#8a4f00';x.stroke(cap)}
+      else if(mode==='caps'){const sc=p.s/100;x.scale(sc,sc);x.translate(-50,-50);x.fillStyle='#c27a0c';x.fill(cap);x.lineWidth=3;x.strokeStyle='#8a4f00';x.stroke(cap);x.beginPath();x.ellipse(50,45,38,28,0,0,7);x.fillStyle='#f6b73c';x.fill();x.strokeStyle='#c8840f';x.stroke()}
       else if(mode==='glasses'){const s=p.s;x.fillStyle='#ffc53d';x.strokeStyle='#2a170a';x.lineWidth=2*d;x.beginPath();x.moveTo(-s*.4,-s*.5);x.lineTo(s*.4,-s*.5);x.lineTo(s*.3,s*.5);x.lineTo(-s*.3,s*.5);x.closePath();x.fill();x.stroke();x.fillStyle='#fff6e0';x.fillRect(-s*.42,-s*.62,s*.84,s*.2)}
       else{x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
       x.restore()}
