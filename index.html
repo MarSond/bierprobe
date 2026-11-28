@@ -214,6 +214,12 @@ input[type=text],textarea{border:1.5px solid var(--line);background:var(--card);
 .bgrid{gap:12px;margin-top:14px}.bt{border-radius:18px;box-shadow:0 1px 2px rgba(51,36,26,.04)}.bt b{font-weight:500}
 .nr{background:rgba(255,255,255,.92);color:#33241a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .who{margin-bottom:16px}.stripbar{margin:4px 0 8px}
+.blist{display:flex;flex-direction:column;gap:8px}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 8px}
+.bl.now{border-color:var(--amber);box-shadow:0 0 0 3px var(--soft)}.bl.ok .lbl{color:#4c8a4c}.bl.fut{opacity:.85}
+.blm{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:0;text-align:left;min-height:56px}
+.blm .th{width:52px;height:52px}.blm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.blo{display:flex;gap:4px}.blo button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--cap);font-size:18px;font-weight:700;color:var(--ink)}.blo button:disabled{opacity:.25}
 .strip{gap:8px;padding:2px 2px 14px}.strip button{width:56px;height:72px;border-radius:14px;border:1.5px solid var(--line)}
 .strip button[aria-current=true]{border:2.5px solid var(--amber);transform:none;box-shadow:0 0 0 3px var(--soft)}
 .strip .ok{background:#5aa05a;border:2px solid #fff;width:16px;height:16px}
@@ -319,7 +325,7 @@ const ev=k=>E[k]&&E[k].v&&typeof E[k].v==='object'?E[k].v:null;
 const byT=(a,b)=>a.t-b.t||(a.id<b.id?-1:1);
 function players(all){return Object.keys(E).filter(k=>k[0]==='p'&&ev(k)&&typeof E[k].v.name==='string').map(k=>{const v=E[k].v;return {id:k.slice(2),name:v.name.slice(0,40),c:v.c,t:+v.t||E[k].t,hid:!!v.hid}}).sort(byT).filter(p=>all||!p.hid)}
 /* Nummer = Position in der Anlege-Reihenfolge (inkl. ausgeblendeter) – überall gleich, keine Doppelten */
-function beers(all){return Object.keys(E).filter(k=>k[0]==='b'&&ev(k)).map(k=>{const v=E[k].v;return {id:k.slice(2),name:typeof v.name==='string'?v.name.slice(0,50):'',t:+v.t||+v.nr||E[k].t,img:v.img,hid:!!v.hid}}).sort(byT).map((b,i)=>({...b,nr:i+1})).filter(b=>all||!b.hid)}
+function beers(all){return Object.keys(E).filter(k=>k[0]==='b'&&ev(k)).map(k=>{const v=E[k].v;return {id:k.slice(2),name:typeof v.name==='string'?v.name.slice(0,50):'',t:Number.isFinite(+v.o)&&v.o!=null?+v.o:(+v.t||+v.nr||E[k].t),img:v.img,hid:!!v.hid}}).sort(byT).map((b,i)=>({...b,nr:i+1})).filter(b=>all||!b.hid)}
 const RV=pid=>ev('r:'+pid)||{};
 function rating(bid,pid){const v=RV(pid),s=v.m&&v.m[bid]&&typeof v.m[bid]==='object'?v.m[bid]:null,n=v.n&&typeof v.n[bid]==='string'?v.n[bid]:'';return s||n?{s,note:n}:null}
 const sets=()=>ev('m:settings')||{};
@@ -435,8 +441,8 @@ function setupV(){
   let h=`<div class="card inv"><div class="qr" id="qr">${GL(.6)}</div><div><h3>Alle an den Tisch</h3><p class="hint" style="margin:0">QR scannen oder Link schicken. Keine App, kein Konto.</p><div class="link">${esc(link())}</div><button class="btn amber" data-act="share">Link teilen</button></div></div>`;
   h+=`<h2 class="sec">Wer trinkt mit?</h2><form id="addP" class="row"><input type="text" id="pN" placeholder="Name eintippen, Enter" autocomplete="off" maxlength="40" enterkeyhint="send"><button class="btn amber">Dazu</button></form><p class="hint">Mehrere auf einmal: „Anna, Ben, Chris“. Oder jeder trägt sich selbst am eigenen Handy ein.</p>`;
   h+=`<div class="chips" style="margin-top:12px">${P.map(p=>`<button class="chip" data-act="editP:${p.id}" aria-label="${esc(p.name)} bearbeiten">${dot(p.c)}${esc(p.name)}</button>`).join('')}</div>${P.length?'<p class="hint">Name antippen zum Ändern oder Ausblenden.</p>':''}`;
-  h+=`<h2 class="sec">Die Biere</h2><div class="quick"><button class="btn amber big" data-act="many"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</button><button class="btn big" data-act="newBeer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nur Name</button></div><p class="hint">Alle Flaschen knipsen, dann bei „Fotos“ alle auf einmal markieren – jedes Foto wird ein Bier. Bier antippen zum Umbenennen, Foto tauschen oder Ausblenden.</p>`;
-  h+=B.length?`<div class="bgrid">${B.map(b=>`<button class="bt" data-act="edit:${b.id}"><div class="ph">${pic(b)}<span class="nr">#${b.nr}</span></div><b>${esc(bn(b))}</b></button>`).join('')}</div>`:'<p class="hint" style="margin-top:14px">Noch kein Bier im Kühlschrank.</p>';
+  h+=`<h2 class="sec">Die Biere</h2><div class="quick"><button class="btn amber big" data-act="many"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</button><button class="btn big" data-act="newBeer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nur Name</button></div><p class="hint">Alle Flaschen knipsen, dann bei „Fotos“ alle auf einmal markieren – jedes Foto wird ein Bier. </p>`;
+  h+=B.length?`<p class="hint" style="margin:14px 2px 8px">Antippen: Name, Foto, aus der Runde nehmen. Pfeile: Reihenfolge – ${tog()?'probierte Biere und das laufende bleiben fest':'gilt für alle'}.</p><div class="blist">${beerRows(P,B)}</div>`:'<p class="hint" style="margin-top:14px">Noch kein Bier im Kühlschrank.</p>';
   if(P.length&&B.length)h+=`<button class="btn big" style="margin-top:18px" data-act="tab:rate">Los geht's – bewerten</button>`;
   const HP=players(true).filter(x=>x.hid),HB=beers(true).filter(x=>x.hid);
   h+=`<h2 class="sec">Einstellungen</h2><p class="hint" style="margin-top:-4px">Gelten sofort für alle Handys.</p>
@@ -470,6 +476,24 @@ function nextRound(){const st=rnd0(),B=beers();if(!st.b)return;const nx=B.find(x
   if(!nx){tab='rank';tabChosen=true;lsS(LK('tab'),'rank');toast('Alle Biere durch – Zeit für die Siegerehrung!');render(true);return}
   roundB=nx.id;send('m:round',{b:nx.id,seen:[...st.seen,st.b.id].slice(-60),at:Date.now()});cur=nx.id;lsS(LK('cur'),cur);allKey=null;announce(nx,true);render(true);scrollTo(0,0)}
 function jumpTo(id){const st=rnd0();if(!st.b||id===st.b.id)return;flushNow();roundB=id;send('m:round',{b:id,seen:[...st.seen,st.b.id].filter(x=>x!==id).slice(-60),at:Date.now()});cur=id;lsS(LK('cur'),cur);const b=beers().find(x=>x.id===id);announce(b,true);render(true)}
+function bStat(b,P,st,fi){
+  const n=P.filter(p=>done(b.id,p.id)).length,of=`${n}/${P.length} fertig`;
+  if(!tog())return [n&&n===P.length?'ok':'',P.length?of:''];
+  if(st.b&&b.id===st.b.id)return ['now','läuft gerade · '+of];
+  if(st.seen.has(b.id))return [n===P.length?'ok':'','probiert · '+of];
+  return ['fut',b.id===fi?'kommt als Nächstes':'kommt noch'];
+}
+function beerRows(P,B){
+  const T=tog(),st=rnd0(),fut=x=>!T||!st.ok(x.id),fi=(B.find(x=>T&&!st.ok(x.id))||{}).id;
+  return B.map((b,i)=>{const [c,l]=bStat(b,P,st,fi),up=fut(b)&&i>0&&fut(B[i-1]),dn=fut(b)&&i<B.length-1;
+    return `<div class="bl ${c}"><button class="blm" data-act="edit:${b.id}"><span class="th">${pic(b)}</span><span class="rkm"><b>#${b.nr} ${esc(bn(b))}</b><span class="lbl">${l}</span></span></button><div class="blo"><button data-act="mv:${b.id}:-1" ${up?'':'disabled'} aria-label="nach oben">↑</button><button data-act="mv:${b.id}:1" ${dn?'':'disabled'} aria-label="nach unten">↓</button></div></div>`}).join('');
+}
+function moveBeer(id,dir){
+  const B=beers(),i=B.findIndex(b=>b.id===id),j=i+dir;if(i<0||j<0||j>=B.length)return;
+  const T=tog(),st=rnd0();if(T&&(st.ok(id)||st.ok(B[j].id))){toast('Probierte Biere und das laufende bleiben fest.');return}
+  const a=dir<0?B[j-1]:B[j],b=dir<0?B[j]:B[j+1],key=a&&b?(a.t+b.t)/2:dir<0?B[j].t-1000:B[j].t+1000;
+  const o=ev('b:'+id);if(!o)return;send('b:'+id,{...o,o:key});
+}
 function pickCur(){const B=beers();if(tog()){const st=rnd0();if(!st.ok(cur))cur=st.b?st.b.id:'';return}if(B.some(b=>b.id===cur))return;const nx=B.find(b=>!done(b.id,me));cur=(nx||B[0]||{}).id||''}
 function rateV(){
   const P=players(),B=beers();
@@ -562,7 +586,7 @@ function openSheet(mode,id){
   $('#sT').textContent=isC?(o?'Kategorie':'Neue Kategorie'):isB?(o?`Bier #${o.nr}`:'Neues Bier'):'Tester';
   $('#pickW').hidden=!isB;$('#hW').hidden=!isC;$('#nL').textContent=isB?'Name (darf auch leer bleiben)':'Name';
   $('#fN').value=o?o.name:'';$('#fN').placeholder=isB?'z. B. Früh Kölsch':isC?'z. B. Geruch, Preis-Leistung':'';$('#fH').value=o&&o.h||'';
-  $('#altB').textContent=o?'Ausblenden':'+ Noch eins';$('#saveB').textContent=o?'Speichern':'Fertig';
+  $('#altB').textContent=o?(isB?'Aus der Runde nehmen':'Ausblenden'):'+ Noch eins';$('#saveB').textContent=o?'Speichern':'Fertig';
   setPick(isB&&o&&imgSrc(o.img));$('#sheet').hidden=false;if(!o)setTimeout(()=>$('#fN').focus(),80);
 }
 function setPick(src){$('#pickIn').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Foto knipsen oder auswählen<br><span class="lbl">(optional)</span>';$('#noPh').hidden=!src}
@@ -715,6 +739,7 @@ document.addEventListener('click',e=>{
   else if(a==='rate')rate(x,+y,el);
   else if(a==='step'&&tog()){flushNow();const B=beers(),st=rnd0(),i=B.findIndex(b=>b.id===cur),pv=B.slice(0,i).reverse().find(b=>st.ok(b.id));if(pv){cur=pv.id;lsS(LK('cur'),cur)}render(true);scrollTo(0,0)}
   else if(a==='nextRound')nextRound();
+  else if(a==='mv'){moveBeer(x,+y);render(true)}
   else if(a==='forceNext')arm('fn',el,nextRound,'Sicher? Nochmal = alle weiter');
   else if(a==='lock')toast('Kommt noch – erst wenn alle so weit sind. Reihenfolge ändern: oben „Alle“.',4000);
   else if(a==='pkJump'){arm('pj'+x,el,()=>{$('#pk').hidden=true;jumpTo(x)},'Nochmal tippen = alle wechseln zu diesem Bier')}
