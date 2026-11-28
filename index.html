@@ -457,11 +457,14 @@ function render(force){
   const typing=a&&main.contains(a)&&(a.tagName==='TEXTAREA'||a.type==='text')&&a.value.trim()!=='';
   if(!force&&typing){pending=true;return}
   pending=false;const refocus=a&&main.contains(a)&&a.id&&a.type==='text'?a.id:null;
-  const sl=$('.strip')?.scrollLeft,open=[...document.querySelectorAll('details[open][data-k]')].map(d=>d.dataset.k);
+  const sl=$('.strip')?.scrollLeft,open=[...document.querySelectorAll('details[open][data-k]')].map(d=>d.dataset.k),y=scrollY;
+  main.style.minHeight=main.offsetHeight+'px';
   main.innerHTML=tab==='rate'?rateV():tab==='rank'?rankV():setupV();
+  main.style.minHeight='';if(Math.abs(scrollY-y)>1)scrollTo(0,y);
   open.forEach(k=>{const d=main.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
   if(refocus&&!force){const f=document.getElementById(refocus);if(f)f.focus({preventScroll:true})}
-  const st=$('.strip');if(st){if(sl!=null)st.scrollLeft=sl;$('.strip [aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
+  /* Leiste nur waagerecht mitführen – die Seite selbst springt nie */
+  const st=$('.strip');if(st){if(sl!=null)st.scrollLeft=sl;const cb=st.querySelector('[aria-current=true]');if(cb&&cur!==stripCur){stripCur=cur;st.scrollLeft=cb.offsetLeft-st.clientWidth/2+cb.offsetWidth/2}}
   drawQR();
 }
 function drawQR(){const q=$('#qr');if(!q||q.dataset.done)return;try{if(typeof qrcode!=='function')return;const r=qrcode(0,'M');r.addData(link());r.make();q.innerHTML=`<img alt="QR-Code zum Mitmachen" src="${r.createDataURL(8,0)}">`;q.dataset.done=1}catch(e){}}
@@ -501,7 +504,7 @@ function rnd0(){
   const b=B.find(x=>x.id===r.b)||B.find(x=>!seen.has(x.id))||B[B.length-1];
   return {b,seen,ok:id=>!!b&&(id===b.id||seen.has(id)),at:+r.at||0};
 }
-let roundB=null,allKey=null;
+let roundB=null,allKey=null,stripCur=null;
 function announce(b,fresh){const B=beers();if(!b)return;if(fresh){toast(`Weiter geht's: Bier #${b.nr}${b.name?' – '+b.name:''}!`,4000);ding();try{navigator.vibrate&&navigator.vibrate([40,40,40])}catch(e){}}}
 function onRound(){const st=rnd0();if(!st.b||st.b.id===roundB)return;roundB=st.b.id;if(!tog())return;flushNow();cur=st.b.id;lsS(LK('cur'),cur);allKey=null;announce(st.b,Date.now()-st.at<120000)}
 function nextRound(){const st=rnd0(),B=beers();if(!st.b)return;const nx=B.find(x=>!st.seen.has(x.id)&&x.id!==st.b.id);flushNow();
