@@ -220,6 +220,29 @@ input[type=text],textarea{border:1.5px solid var(--line);background:var(--card);
 .blm{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:0;text-align:left;min-height:56px}
 .blm .th{width:52px;height:52px}.blm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .blo{display:flex;gap:4px;align-items:center}
+.sc{margin-bottom:10px}.sc .chip{min-height:36px;padding:0 12px;font-size:14px}
+.dpc{padding:12px 10px}.dp{width:100%;height:auto;display:block}.dpt{font:500 11px Rubik,sans-serif;fill:#8a7766;text-anchor:middle}.dpl{font:500 12px Rubik,sans-serif;fill:#33241a}
+.dpg{stroke:#eee3d3;stroke-width:1}.dpr{stroke:#e9dcc8;stroke-width:8;stroke-linecap:round}.dpm{fill:#33241a}
+.dpleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:8px;color:var(--mute)}.dpleg span{display:inline-flex;align-items:center;gap:5px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.pch{display:flex;align-items:center;gap:6px}.pch .num{margin-left:auto;font-size:16px}
+.pct{font:18px/1.2 "Alfa Slab One",serif;color:#c7841a;margin:4px 0 6px}.pcl{font-size:14px;color:var(--mute);line-height:1.4}.pcl b{color:var(--ink);font-weight:500}
+.odd{padding:4px 14px}.oddr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}.oddr:first-child{border-top:0}
+.oddn{color:var(--mute);font-size:16px}.oddd{font-size:17px;color:#4c8a4c}.oddd.neg{color:var(--red)}
+.prof td.hi{box-shadow:inset 0 0 0 2px #c7841a}.prof td:first-child{white-space:nowrap}
+.set .wrow,.catEd .wrow{flex-wrap:nowrap;gap:12px}.set .wrow>b{min-width:0;line-height:1.25}.set .seg button{min-width:0;padding:0 12px}
+.catEd .ctr button{min-width:40px}.catEd .ctr span{min-width:48px!important;font-size:15px}.catEd .wn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--amber)!important;color:#33241a!important;font-weight:700}
+.cardh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}.cardh h3{font-size:19px;margin:0}
+.set .wrow:first-child{border-top:0}.set .wrow b{font-weight:700}.set .wrow .lbl{font-weight:400}
+.wv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.wv .bar{margin:0;height:8px}.wv b{text-align:right;font-size:14px}
+.catEd .wrow .wn{font-size:15px}
+.diag{display:grid;gap:4px;margin-top:6px;font-size:14px}.diag div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:5px 0}.diag span{color:var(--mute)}
+.caps button{position:relative}.cdots{position:absolute;left:0;right:0;bottom:-7px;display:flex;justify-content:center;gap:2px;flex-wrap:wrap;pointer-events:none}
+.cdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+.caps.rv{margin-bottom:8px}
+.rvsum{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}.rvp{background:var(--cap);border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.rvp.avg{background:var(--amber);font-weight:700}
+.ro .caps button{cursor:default}.ro .caps button:disabled{opacity:1}.lockt{display:block;font-size:12px;color:var(--mute)}
 .ph img,.th img,.strip img,.pp img,.fp img,.pv img,.bt img,.rh2 .ph img{width:100%;height:100%;display:block;object-fit:contain!important}
 .waitbox{position:relative}.fnb{float:right;margin:-2px -2px 6px 8px;border:1.5px solid rgba(51,36,26,.15);background:var(--card);border-radius:99px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--mute)}.fnb.armed{background:var(--red);color:#fff;border-color:var(--red)}
 .hero{margin-top:4px}.hero .gl{width:90px}
@@ -314,6 +337,7 @@ details.opt{margin-top:18px}details.opt summary{color:var(--ink)}
     <div id="pickW" style="margin-top:14px"><span class="lbl">Foto (optional)</span><div class="pv" id="pickIn"></div>
       <div class="quick" style="margin-top:8px"><label class="btn ghost"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Kamera<input type="file" accept="image/*" capture="environment" id="f1" class="vh"></label><label class="btn ghost"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>Galerie<input type="file" accept="image/*" id="f2" class="vh"></label></div>
       <button type="button" class="linkbtn" data-act="noPhoto" id="noPh">Foto entfernen</button></div>
+    <div id="sugW" class="chips" style="margin-top:8px"></div>
     <label id="hW" style="display:block;margin-top:10px"><span class="lbl">Kurze Erklärung (optional)</span><input type="text" id="fH" autocomplete="off" maxlength="50"></label>
     <div class="sbtn"><button type="button" class="btn ghost" data-act="sheetAlt" id="altB">Ausblenden</button><button type="submit" class="btn amber big" id="saveB">Speichern</button></div>
   </form>
@@ -326,7 +350,7 @@ details.opt{margin-top:18px}details.opt summary{color:var(--ink)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async id="qrlib"></script>
 <script>
 {
-const DEFC=[["Farbe","Wie sieht's im Glas aus?"],["Flaschendesign","Etikett, Form, Haptik"],["Geschmack","Das Wichtigste"],["Schaum & Kohlensäure","Krone und Spritzigkeit"],["Mundgefühl","Körper, Textur, Abgang"],["Wiederholbarkeit","Würdest du's nochmal trinken?"]].map(([n,h],i)=>({id:'c'+i,n,h}));
+const DEFC=[["Farbe","Farbe, Klarheit"],["Flaschendesign","Etikett & Flasche"],["Geschmack","das Wichtigste"],["Schaum & Kohlensäure","Krone, Spritzigkeit"],["Mundgefühl","Körper, Abgang"],["Wiederholbarkeit","nochmal trinken?"]].map(([n,h],i)=>({id:'c'+i,n,h}));
 const WORDS=["–","Plörre","Naja","Solide","Lecker","Göttlich"];
 const COLORS=["#d7301f","#f5a300","#2f6fd6","#8a4fd1","#1f9e8a","#e0559b","#7a4a22","#ff7a1a","#3b8fb0","#b33a6b"];
 const NT='https://ntfy.sh/';
@@ -351,12 +375,12 @@ let me=lsG(LK('me'))||'',tab=lsG(LK('tab'))||'',cur=lsG(LK('cur'))||'',tabChosen
 let net='conn',pending=false,armed=null,editId=null,pendFile=null,saving=false,finRun=0,showSeen=null,rq=0,es=null;
 
 /* ---------- Abgeleiteter Zustand ---------- */
-const KRE=/^(p|b|r|s):[a-z0-9]{4,30}$|^m:(settings|show|sp|cats|round)$/;
+const KRE=/^(p|b|r|s|i):[a-z0-9]{4,30}$|^m:(settings|show|sp|cats|round)$/;
 const ev=k=>E[k]&&E[k].v&&typeof E[k].v==='object'?E[k].v:null;
 const byT=(a,b)=>a.t-b.t||(a.id<b.id?-1:1);
 function players(all){return Object.keys(E).filter(k=>k[0]==='p'&&ev(k)&&typeof E[k].v.name==='string').map(k=>{const v=E[k].v;return {id:k.slice(2),name:v.name.slice(0,40),c:v.c,t:+v.t||E[k].t,hid:!!v.hid}}).sort(byT).filter(p=>all||!p.hid)}
 /* Nummer = Position in der Anlege-Reihenfolge (inkl. ausgeblendeter) – überall gleich, keine Doppelten */
-function beers(all){return Object.keys(E).filter(k=>k[0]==='b'&&ev(k)).map(k=>{const v=E[k].v;return {id:k.slice(2),name:typeof v.name==='string'?v.name.slice(0,50):'',t:Number.isFinite(+v.o)&&v.o!=null?+v.o:(+v.t||+v.nr||E[k].t),img:v.img,hid:!!v.hid}}).sort(byT).map((b,i)=>({...b,nr:i+1})).filter(b=>all||!b.hid)}
+function beers(all){return Object.keys(E).filter(k=>k[0]==='b'&&ev(k)).map(k=>{const v=E[k].v;return {id:k.slice(2),name:typeof v.name==='string'?v.name.slice(0,50):'',t:Number.isFinite(+v.o)&&v.o!=null?+v.o:(+v.t||+v.nr||E[k].t),img:E['i:'+k.slice(2)]?(ev('i:'+k.slice(2))||{}).img:v.img,hid:!!v.hid}}).sort(byT).map((b,i)=>({...b,nr:i+1})).filter(b=>all||!b.hid)}
 const RV=pid=>ev('r:'+pid)||{};
 function rating(bid,pid){const v=RV(pid),s=v.m&&v.m[bid]&&typeof v.m[bid]==='object'?v.m[bid]:null,n=v.n&&typeof v.n[bid]==='string'?v.n[bid]:'';return s||n?{s,note:n}:null}
 const sets=()=>ev('m:settings')||{};
@@ -390,6 +414,8 @@ function stats(){
 
 /* ---------- Sync über ntfy.sh: jede Änderung = eine Nachricht, letzte gewinnt ---------- */
 let saveT=0;const saveE=()=>{clearTimeout(saveT);saveT=setTimeout(()=>lsS(LK('E'),JSON.stringify(E)),300)};
+const DG={sent:0,recv:0,lastEvt:0,lastMsg:0,lastSend:0,err:'',errAt:0,reconn:0,n429:0};
+let lastId=lsG(LK('lid'))||'';
 function apply(m){
   if(!m||typeof m.k!=='string'||!KRE.test(m.k))return false;
   const t=+m.t||0,d=String(m.d||'').slice(0,12),o=E[m.k];
@@ -399,16 +425,17 @@ function apply(m){
 const out=new Map();try{for(const m of JSON.parse(lsG(LK('out'))||'[]'))if(m&&m.k)out.set(m.k,m)}catch(e){}
 const saveOut=()=>lsS(LK('out'),JSON.stringify([...out.values()]));
 let flushing=false;
+const dErr=(e)=>{DG.err=e;DG.errAt=Date.now()};
 async function flush(){
   if(flushing)return;flushing=true;let back=4000;
   while(out.size){
     const [k,m]=out.entries().next().value;
     try{
       const r=await fetch(NT+topic,{method:'POST',body:JSON.stringify(m)});
-      if(r.status===429){let j={};try{j=await r.json()}catch(e){}net=/daily/.test(j.error||'')?'quota':'slow';head();await sleep(net==='quota'?60000:back);back=Math.min(back*1.5,30000);continue}
-      if(!r.ok)throw 0;
-      if(out.get(k)===m)out.delete(k);saveOut();back=4000;if(net!=='live')net=es&&es.readyState===1?'live':net;head();
-    }catch(e){net='off';head();await sleep(6000)}
+      if(r.status===429){let j={};try{j=await r.json()}catch(e){}DG.n429++;dErr('429 '+(j.error||'zu viele Anfragen'));net=/daily|quota/i.test(j.error||'')?'quota':'slow';head();await sleep(net==='quota'?60000:back);back=Math.min(back*1.5,30000);continue}
+      if(!r.ok){dErr('HTTP '+r.status);throw 0}
+      if(out.get(k)===m)out.delete(k);saveOut();back=4000;DG.sent++;DG.lastSend=Date.now();if(net==='slow'||net==='off'||net==='quota')net=es&&es.readyState===1?'live':'conn';head();
+    }catch(e){if(!DG.err||Date.now()-DG.errAt>5000)dErr('Senden fehlgeschlagen (offline?)');net='off';head();await sleep(6000)}
   }
   flushing=false;head();
 }
@@ -416,17 +443,60 @@ function send(k,v){const m={k,v,t:Date.now(),d:dev};apply(m);saveE();out.set(k,m
 const tm={};
 function sendSoon(k,v,ms=8000){const m={k,v,t:Date.now(),d:dev};apply(m);saveE();clearTimeout(tm[k]);tm[k]=setTimeout(()=>{delete tm[k];out.set(k,{k,v:E[k].v,t:E[k].t,d:dev});saveOut();flush()},ms);head()}
 function flushNow(){for(const k of Object.keys(tm)){clearTimeout(tm[k]);delete tm[k];if(E[k]){out.set(k,{k,v:E[k].v,t:E[k].t,d:dev})}}if(out.size){saveOut();flush()}}
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushNow()});addEventListener('pagehide',flushNow);
-function connect(){
-  try{
-    es=new EventSource(NT+topic+'/sse?since=all');
-    es.onopen=()=>{if(net!=='quota')net='live';head()};
-    es.onmessage=e=>{let o,m;try{o=JSON.parse(e.data)}catch(x){return}if(o.event&&o.event!=='message')return;if(typeof o.message!=='string')return;try{m=JSON.parse(o.message)}catch(x){return}
-      if(apply(m)){saveE();if(m.k==='m:show')checkShow();if(m.k==='m:round')onRound();if(m.k[0]==='s')spIn(m.k);soon()}};
-    es.onerror=()=>{if(net!=='quota')net=navigator.onLine?'conn':'off';head()};
-  }catch(e){net='off'}
+function onMsg(o){
+  if(!o||typeof o!=='object')return;DG.lastEvt=Date.now();
+  if(o.event&&o.event!=='message')return;if(typeof o.message!=='string')return;
+  if(typeof o.id==='string'&&/^[A-Za-z0-9]{6,20}$/.test(o.id)){lastId=o.id;lsS(LK('lid'),lastId)}
+  let m;try{m=JSON.parse(o.message)}catch(x){return}DG.recv++;DG.lastMsg=Date.now();
+  if(apply(m)){saveE();if(m.k==='m:show')checkShow();if(m.k==='m:round')onRound();if(m.k[0]==='s')spIn(m.k);soon()}
 }
-function soon(){if(!rq)rq=requestAnimationFrame(()=>{rq=0;render()})}
+/* Verbindung, die sich selbst heilt: Handys kappen Streams beim Sperren still und heimlich.
+   Ein Wächter merkt, wenn länger nichts kam (ntfy schickt alle 45 s ein Lebenszeichen), und verbindet neu –
+   mit "seit der letzten Nachricht", damit nichts verloren geht. */
+let rcT=0,rcBack=2000;
+function connect(){
+  clearTimeout(rcT);try{es&&es.close()}catch(e){}
+  try{
+    es=new EventSource(NT+topic+'/sse?since='+(lastId||'all'));DG.lastEvt=Date.now();
+    es.onopen=()=>{rcBack=2000;DG.lastEvt=Date.now();if(net!=='quota')net='live';head()};
+    es.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(x){return}onMsg(o)};
+    es.addEventListener('keepalive',()=>{DG.lastEvt=Date.now();if(net==='conn')net='live';head()});
+    es.addEventListener('open',()=>{DG.lastEvt=Date.now()});
+    es.onerror=()=>{if(net!=='quota')net=navigator.onLine?'conn':'off';head();if(es.readyState===2){dErr('Verbindung abgebrochen');rcT=setTimeout(reconnect,rcBack);rcBack=Math.min(rcBack*2,30000)}};
+  }catch(e){net='off';dErr('Live-Verbindung nicht möglich')}
+}
+function reconnect(){DG.reconn++;connect()}
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-DG.lastEvt>75000)reconnect()},10000);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushNow();else{if(Date.now()-DG.lastEvt>25000)reconnect();if(out.size)flush()}});
+addEventListener('pagehide',flushNow);addEventListener('pageshow',e=>{if(e.persisted)reconnect()});
+addEventListener('online',()=>{reconnect();if(out.size)flush()});
+function soon(){if(!rq)rq=setTimeout(()=>{rq=0;render()},40)}
+
+/* DOM sanft angleichen statt neu aufbauen: Fokus, Eingaben, Scroll und Animationen bleiben erhalten */
+function morph(a,b){
+  if(a.nodeType===1){
+    const act=a===document.activeElement&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA');
+    if(a.id==='qr'&&a.dataset.done)return;
+    for(const at of [...a.attributes])if(!b.hasAttribute(at.name)&&!(a.tagName==='DETAILS'&&at.name==='open'))a.removeAttribute(at.name);
+    for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
+    if(act)return;
+    if(a.tagName==='TEXTAREA'){if(a.value!==b.value)a.value=b.value;return}
+    if(a.tagName==='INPUT'){if(a.type!=='file'&&a.value!==(b.getAttribute('value')||''))a.value=b.getAttribute('value')||'';return}
+  }
+  /* Kinder abgleichen; Blöcke mit data-k werden nie verschoben, nur davor eingefügt – so bleibt ein Fokus erhalten */
+  const key=n=>n.nodeType===1?n.getAttribute('data-k'):null,bc=[...b.childNodes],bk=new Set(bc.map(key).filter(Boolean));let i=0;
+  for(const y of bc){
+    let x=a.childNodes[i];
+    while(x&&key(x)&&!bk.has(key(x))){a.removeChild(x);x=a.childNodes[i]}
+    if(!x){a.appendChild(y);i++;continue}
+    const kx=key(x),ky=key(y);
+    if(kx!==ky){a.insertBefore(y,x);i++;continue}
+    if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName){a.replaceChild(y,x);i++;continue}
+    if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue}else morph(x,y);
+    i++;
+  }
+  while(a.childNodes.length>i)a.removeChild(a.lastChild);
+}
 
 /* ---------- Bausteine ---------- */
 const BOT='<svg viewBox="0 0 40 100" class="bot" aria-hidden="true"><path d="M15 4h10v18c0 6 9 10 9 22v48c0 3-2 5-5 5H11c-3 0-5-2-5-5V44c0-12 9-16 9-22Z"/><rect x="6" y="52" width="28" height="22" class="botl"/></svg>';
@@ -450,20 +520,16 @@ function head(){
   const sb=$('#spb'),left=spLeft(me);sb.classList.toggle('empty',!me||!left);if(!sb.classList.contains('armed'))$('#spn').textContent=me?left:'?';
   $('#sub').innerHTML=`<span class="pill">${B.length} ${B.length===1?'Bier':'Biere'}</span><span class="pill">${P.length} Tester</span>${B.length&&P.length?`<span class="pill">${dn}/${B.length*P.length} durch</span>`:''}<span class="pill ${st[0]}"><i></i>${st[1]}${wait&&net==='live'?' · sendet …':''}</span>`;
 }
+let lastTab=null;
 function render(force){
   CATS=cats();head();
   if(!tabChosen)tab=players().length&&beers().length?'rate':'setup';
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.act==='tab:'+tab));
-  const a=document.activeElement;
-  const typing=a&&main.contains(a)&&(a.tagName==='TEXTAREA'||a.type==='text')&&a.value.trim()!=='';
-  if(!force&&typing){pending=true;return}
-  pending=false;const refocus=a&&main.contains(a)&&a.id&&a.type==='text'?a.id:null;
-  const sl=$('.strip')?.scrollLeft,open=[...document.querySelectorAll('details[open][data-k]')].map(d=>d.dataset.k),y=scrollY;
-  main.style.minHeight=main.offsetHeight+'px';
-  main.innerHTML=tab==='rate'?rateV():tab==='rank'?rankV():setupV();
-  main.style.minHeight='';if(Math.abs(scrollY-y)>1)scrollTo(0,y);
-  open.forEach(k=>{const d=main.querySelector(`details[data-k="${k}"]`);if(d)d.open=true});
-  if(refocus&&!force){const f=document.getElementById(refocus);if(f)f.focus({preventScroll:true})}
+  pending=false;
+  const sl=$('.strip')?.scrollLeft,y=scrollY,html=tab==='rate'?rateV():tab==='rank'?rankV():setupV();
+  if(lastTab!==tab){main.innerHTML=html;lastTab=tab}
+  else{const t=document.createElement('main');t.innerHTML=html;morph(main,t)}
+  if(Math.abs(scrollY-y)>1)scrollTo(0,y);
   /* Leiste nur waagerecht mitführen – die Seite selbst springt nie */
   const st=$('.strip');if(st){if(sl!=null)st.scrollLeft=sl;const cb=st.querySelector('[aria-current=true]');if(cb&&cur!==stripCur){stripCur=cur;st.scrollLeft=cb.offsetLeft-st.clientWidth/2+cb.offsetWidth/2}}
   drawQR();
@@ -473,29 +539,43 @@ $('#qrlib').addEventListener('load',drawQR);
 const emptyV=(h,p,act,lab)=>`<div class="card empty">${GL(0)}<h3>${h}</h3><p>${p}</p>${act?`<button class="btn amber" data-act="${act}">${lab}</button>`:''}</div>`;
 
 function setupV(){
-  const P=players(),B=beers(),hide=!!sets().hide;
-  let h=`<div class="card inv"><div class="qr" id="qr">${GL(.6)}</div><div><h3>Alle an den Tisch</h3><p class="hint" style="margin:0">QR scannen oder Link schicken. Keine App, kein Konto.</p><div class="link">${esc(link())}</div><button class="btn amber" data-act="share">Link teilen</button></div></div>`;
+  const P=players(),B=beers();
+  let h=`<div class="card inv"><div class="qr" id="qr">${GL(.6)}</div><div><h3>Alle an den Tisch</h3><div class="link">${esc(link())}</div><button class="btn amber" data-act="share">Link teilen</button></div></div>`;
   h+=`<h2 class="sec">Wer trinkt mit? <span class="lbl" style="font:500 14px Rubik,sans-serif">tipp auf dich</span></h2><form id="addP" class="row"><input type="text" id="pN" placeholder="Name – oder mehrere mit Komma" autocomplete="off" maxlength="80" enterkeyhint="send"><button class="btn amber">Dazu</button></form>`;
   h+=`<div class="chips" style="margin-top:10px">${P.map(p=>`<span class="chipw ${p.id===me?'me':''}"><button class="chip" data-act="me:${p.id}" aria-pressed="${p.id===me}">${dot(p.c)}${esc(p.name)}${p.id===me?' <small>· du</small>':''}</button><button class="chipe" data-act="editP:${p.id}" aria-label="${esc(p.name)} bearbeiten">✎</button></span>`).join('')}</div>`;
   h+=`<h2 class="sec">Die Biere</h2><form id="addB" class="row"><input type="text" id="bN" placeholder="Biername" autocomplete="off" maxlength="50" enterkeyhint="send"><button class="btn amber">Dazu</button></form>`;
   h+=B.length?`<div class="blist" style="margin-top:12px">${beerRows(P,B)}</div>`:'';
   if(P.length&&B.length)h+=`<button class="btn big" style="margin-top:18px" data-act="tab:rate">Los geht's – bewerten</button>`;
   const HP=players(true).filter(x=>x.hid),HB=beers(true).filter(x=>x.hid);
+  const S0=sets(),seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}:${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
   h+=`<h2 class="sec">Einstellungen <span class="lbl" style="font:500 14px Rubik,sans-serif">gelten für alle</span></h2>
-  <div class="card" style="margin-top:10px">
-  <div class="wrow" style="border:0"><span><b>Ablauf</b><br><span class="lbl">gemeinsam = alle warten aufeinander</span></span><div class="seg">${[['together','gemeinsam'],['free','frei']].map(([v,l])=>`<button data-act="flow:${v}" aria-pressed="${(sets().flow==='free'?'free':'together')===v}">${l}</button>`).join('')}</div></div>
-  <div class="wrow"><span><b>Zwischenstand zeigen</b><br><span class="lbl">sonst erst bei der Siegerehrung</span></span><div class="seg">${[[1,'an'],[0,'aus']].map(([v,l])=>`<button data-act="live:${v}" aria-pressed="${(sets().live===true)===!!v}">${l}</button>`).join('')}</div></div>
-  </div>
-  <div class="card" style="margin-top:10px"><h3 style="font-size:20px;margin:0 0 4px">Kategorien – wie wichtig?</h3>
-  ${CATS.map(c=>{const v=wRaw(c[2]);return `<div class="wsl"><div class="wst"><button class="linkbtn wn" data-act="editC:${c[2]}">${esc(c[0])}</button><b class="wp" data-wp="${c[2]}">${wLab(v)}</b></div><input type="range" class="wr" min="0" max="100" step="10" value="${v}" data-cid="${c[2]}" aria-label="Wichtigkeit ${esc(c[0])}"></div>`}).join('')}
-  <div class="quick" style="margin-top:12px"><button class="btn ghost" data-act="addC">+ Kategorie</button><button class="btn ghost" data-act="eqW">Alle gleich</button></div></div>`;
+  <div class="card set">
+  <div class="wrow"><b>Ablauf</b>${seg('flow',S0.flow==='free'?'free':'together',[['together','gemeinsam'],['free','frei']])}</div>
+  <div class="wrow"><b>Frühere Biere</b>${seg('editp',S0.edit==='open'?'open':'lock',[['lock','sperren'],['open','ändern ok']])}</div>
+  <div class="wrow"><b>Nach jeder Runde<br><span class="lbl">alle Wertungen zeigen</span></b>${seg('reveal',S0.reveal===false?'0':'1',[['1','an'],['0','aus']])}</div>
+  <div class="wrow"><b>Ranking vorab<br><span class="lbl">sonst erst zur Ehrung</span></b>${seg('live',S0.live===true?'1':'0',[['1','an'],['0','aus']])}</div>
+  </div>`;
+  if(!catEd)h+=`<div class="card" style="margin-top:10px"><div class="cardh"><h3>Kategorien</h3><button class="ed" data-act="catEdit">Ändern</button></div>
+  ${CATS.map(c=>{const v=wRaw(c[2]);return `<div class="wv"><span>${esc(c[0])}</span><span class="bar"><i style="width:${v}%"></i></span><b>${v?v+' %':'aus'}</b></div>`}).join('')}</div>`;
+  else h+=`<div class="card catEd" style="margin-top:10px"><div class="cardh"><h3>Kategorien ändern</h3></div>
+  ${CATS.map(c=>{const v=wD[c[2]]??wRaw(c[2]);return `<div class="wrow"><button class="linkbtn wn" data-act="editC:${c[2]}">${esc(c[0])}</button><div class="ctr"><button data-act="wd:${c[2]}:-10" aria-label="weniger">−</button><span style="min-width:52px">${v?v+' %':'aus'}</span><button data-act="wd:${c[2]}:10" aria-label="mehr">+</button></div></div>`}).join('')}
+  <div class="quick" style="margin-top:12px"><button class="btn ghost" data-act="addC">+ Kategorie</button><button class="btn ghost" data-act="eqW">Alle gleich</button></div>
+  <div class="quick" style="margin-top:8px"><button class="btn ghost" data-act="catCancel">Abbrechen</button><button class="btn amber" data-act="catSave">Speichern</button></div></div>`;
   const spc=spCfg();
-  h+=`<div class="card" style="margin-top:10px"><h3 style="font-size:20px;margin:0 0 4px">Superprosts</h3>
-  <div class="wrow" style="border:0"><span><b>Pro Person</b></span><div class="ctr"><button data-act="spb:-1" aria-label="weniger">−</button><span>${spc.base}</span><button data-act="spb:1" aria-label="mehr">+</button></div></div>
-  ${P.map(p=>`<div class="wrow"><span>${dot(p.c)} ${esc(p.name)}<br><span class="lbl">${spUsed(p.id)} benutzt</span></span><div class="ctr"><button data-act="spd:${p.id}:-1" aria-label="einen weg">−</button><span>${spAllowed(p.id)}</span><button data-act="spd:${p.id}:1" aria-label="einen dazu">+</button></div></div>`).join('')}</div>`;
+  h+=`<div class="card" style="margin-top:10px"><div class="cardh"><h3>Superprosts</h3><span class="lbl">übrig</span></div>
+  <div class="wrow"><b>Pro Person</b><div class="ctr"><button data-act="spb:-1" aria-label="weniger">−</button><span>${spc.base}</span><button data-act="spb:1" aria-label="mehr">+</button></div></div>
+  ${P.map(p=>`<div class="wrow"><span>${dot(p.c)} ${esc(p.name)} <span class="lbl">· ${spUsed(p.id)} benutzt</span></span><div class="ctr"><button data-act="spd:${p.id}:-1" aria-label="einen weg">−</button><span>${spLeft(p.id)}</span><button data-act="spd:${p.id}:1" aria-label="einen dazu">+</button></div></div>`).join('')}</div>`;
   const HC=cats(true).filter(c=>c[3]);
   if(HP.length||HB.length||HC.length)h+=`<details class="opt" data-k="hid"><summary>Ausgeblendet (${HP.length+HB.length+HC.length}) – zurückholen</summary>${[...HB.map(x=>['b',x.id,'#'+x.nr+' '+bn(x)]),...HP.map(x=>['p',x.id,x.name]),...HC.map(c=>['c',c[2],'Kategorie: '+c[0]])].map(([k,id,nm])=>`<div class="hidl"><span>${esc(nm)}</span><button class="btn ghost" style="min-height:44px" data-act="unhide:${k}:${id}">Zurückholen</button></div>`).join('')}</details>`;
-  h+=`<details class="opt" data-k="new"><summary>Neue Runde starten</summary><p class="hint">Erstellt einen neuen, leeren Link nur auf diesem Handy. Die aktuelle Runde bleibt unter ihrem Link erhalten (ca. 12 Std.).</p><button class="btn ghost" style="margin-top:8px;width:100%" data-act="reset">Neue Runde mit neuem Link</button></details>`;
+  const ago=t=>!t?'–':(Date.now()-t)<60000?`vor ${Math.round((Date.now()-t)/1000)} s`:`vor ${Math.round((Date.now()-t)/60000)} min`;
+  h+=`<details class="opt" data-k="diag"><summary>Verbindung prüfen</summary><div class="diag">
+  <div><span>Status</span><b>${{live:'live',conn:'verbindet …',off:'offline',slow:'gebremst',quota:'Tageslimit erreicht'}[net]||net}</b></div>
+  <div><span>Letztes Lebenszeichen</span><b>${ago(DG.lastEvt)}</b></div><div><span>Letzte Nachricht</span><b>${ago(DG.lastMsg)}</b></div>
+  <div><span>Empfangen / gesendet</span><b>${DG.recv} / ${DG.sent}</b></div><div><span>Wartet auf Senden</span><b>${out.size+Object.keys(tm).length}</b></div>
+  <div><span>Neu verbunden</span><b>${DG.reconn}×</b></div>${DG.n429?`<div><span>Gebremst (429)</span><b>${DG.n429}×</b></div>`:''}
+  ${DG.err?`<div><span>Letzter Fehler</span><b>${esc(DG.err)} · ${ago(DG.errAt)}</b></div>`:''}</div>
+  <div class="quick" style="margin-top:10px"><button class="btn ghost" data-act="reconn">Neu verbinden</button><button class="btn ghost" data-act="resync">Alles neu laden</button></div></details>`;
+  h+=`<details class="opt" data-k="new"><summary>Neue Runde starten</summary><p class="hint">Neuer, leerer Link – nur auf diesem Handy. Die aktuelle Runde bleibt erhalten.</p><button class="btn ghost" style="margin-top:8px;width:100%" data-act="reset">Neue Runde mit neuem Link</button></details>`;
   return h;
 }
 /* Gemeinsam-Modus: alle auf demselben Bier, weiter erst wenn alle fertig */
@@ -505,23 +585,23 @@ function rnd0(){
   const b=B.find(x=>x.id===r.b)||B.find(x=>!seen.has(x.id))||B[B.length-1];
   return {b,seen,ok:id=>!!b&&(id===b.id||seen.has(id)),at:+r.at||0};
 }
-let roundB=null,allKey=null,stripCur=null;
+let roundB=null,allKey=null,stripCur=null,catEd=false,wD={};
 function announce(b,fresh){const B=beers();if(!b)return;if(fresh){toast(`Weiter geht's: Bier #${b.nr}${b.name?' – '+b.name:''}!`,4000);ding();try{navigator.vibrate&&navigator.vibrate([40,40,40])}catch(e){}}}
 function onRound(){const st=rnd0();if(!st.b||st.b.id===roundB)return;roundB=st.b.id;if(!tog())return;flushNow();cur=st.b.id;lsS(LK('cur'),cur);allKey=null;announce(st.b,Date.now()-st.at<120000)}
 function nextRound(){const st=rnd0(),B=beers();if(!st.b)return;const nx=B.find(x=>!st.seen.has(x.id)&&x.id!==st.b.id);flushNow();
   if(!nx){tab='rank';tabChosen=true;lsS(LK('tab'),'rank');toast('Alle Biere durch – Zeit für die Siegerehrung!');render(true);return}
   roundB=nx.id;send('m:round',{b:nx.id,seen:[...st.seen,st.b.id].slice(-60),at:Date.now()});cur=nx.id;lsS(LK('cur'),cur);allKey=null;announce(nx,true);render(true);scrollTo(0,0)}
 function jumpTo(id){const st=rnd0();if(!st.b||id===st.b.id)return;flushNow();roundB=id;send('m:round',{b:id,seen:[...st.seen,st.b.id].filter(x=>x!==id).slice(-60),at:Date.now()});cur=id;lsS(LK('cur'),cur);const b=beers().find(x=>x.id===id);announce(b,true);render(true)}
-function bStat(b,P,st,fi){
+function bStat(b,P,st){
   const n=P.filter(p=>done(b.id,p.id)).length,of=`${n}/${P.length}`;
-  if(!tog())return [n&&n===P.length?'ok':'',P.length?of+' fertig':''];
+  if(!tog())return [n&&n===P.length?'ok':'',P.length&&n?of:''];
   if(st.b&&b.id===st.b.id)return ['now','läuft · '+of];
-  if(st.seen.has(b.id))return [n===P.length?'ok':'','probiert · '+of];
-  return ['fut',b.id===fi?'als Nächstes':'später'];
+  if(st.seen.has(b.id))return [n===P.length?'ok':'',n===P.length?'✓ fertig':of];
+  return ['fut',''];
 }
 function beerRows(P,B){
   const T=tog(),st=rnd0(),fut=x=>!T||!st.ok(x.id),fi=(B.find(x=>T&&!st.ok(x.id))||{}).id,nf=B.filter(fut).length;
-  return B.map((b,i)=>{const [c,l]=bStat(b,P,st,fi),mv=fut(b)&&nf>1,up=mv&&i>0&&fut(B[i-1]),dn=mv&&i<B.length-1;
+  return B.map((b,i)=>{const [c,l]=bStat(b,P,st),mv=fut(b)&&nf>1,up=mv&&i>0&&fut(B[i-1]),dn=mv&&i<B.length-1;
     return `<div class="bl ${c}"><button class="blm" data-act="edit:${b.id}"><span class="th">${pic(b)}</span><span class="rkm"><b>#${b.nr} ${esc(bn(b))}</b><span class="lbl">${l}</span></span></button><div class="blo"><label class="camb" aria-label="Foto aufnehmen"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*" capture="environment" data-photo="${b.id}" class="vh"></label>${mv?`<button data-act="mv:${b.id}:-1" ${up?'':'disabled'} aria-label="nach oben">↑</button><button data-act="mv:${b.id}:1" ${dn?'':'disabled'} aria-label="nach unten">↓</button>`:''}</div></div>`}).join('');
 }
 function moveBeer(id,dir){
@@ -533,37 +613,41 @@ function moveBeer(id,dir){
 function pickCur(){const B=beers();if(tog()){const st=rnd0();if(!st.ok(cur))cur=st.b?st.b.id:'';return}if(B.some(b=>b.id===cur))return;const nx=B.find(b=>!done(b.id,me));cur=(nx||B[0]||{}).id||''}
 function rateV(){
   const P=players(),B=beers();
-  if(!B.length)return emptyV('Kühlschrank leer','Knipst die Flaschen – jedes Foto wird ein Bier.','tab:setup','Biere hinzufügen');
+  if(!B.length)return emptyV('Noch keine Biere','Unter „Runde“ anlegen.','tab:setup','Zur Runde');
   const mp=P.find(p=>p.id===me);
-  if(!mp)return emptyV('Wer bist du?','Unter „Runde“ auf deinen Namen tippen – oder dich dort eintragen.','tab:setup','Zur Runde');
+  if(!mp)return emptyV('Wer bist du?','Unter „Runde“ auf deinen Namen tippen.','tab:setup','Zur Runde');
   let h=`<div class="meline">Du bist ${dot(mp.c)} <b>${esc(mp.name)}</b><button class="linkbtn" data-act="tab:setup">wechseln</button></div>`;
   pickCur();
   const now=Date.now(),others=P.filter(p=>p.id!==me&&E['r:'+p.id]&&now-E['r:'+p.id].t<20*60000).map(p=>({p,b:B.find(b=>b.id===RV(p.id).at)}));
-  if(others.length&&!tog())h+=`<p class="hint" style="margin:-4px 0 12px">${others.map(x=>`<span style="white-space:nowrap">${dot(x.p.c)} ${esc(x.p.name)}${x.b?` bei #${x.b.nr}`:''}</span>`).join(' · ')}</p>`;
+  if(others.length&&!tog())h+=`<p class="hint" data-k="oth" style="margin:-4px 0 12px">${others.map(x=>`<span style="white-space:nowrap">${dot(x.p.c)} ${esc(x.p.name)}${x.b?` bei #${x.b.nr}`:''}</span>`).join(' · ')}</p>`;
   const b=B.find(x=>x.id===cur),r=rating(cur,me),s=sArr(r),sc=rScore(r),idx=B.indexOf(b),last=idx===B.length-1,sk=skipped(cur,me),T=tog(),st=rnd0();
   h+=`<div class="stripbar"><span class="lbl"><b>${T?`Runde ${Math.min(st.seen.size+1,B.length)} von ${B.length}`:'Frei wählen'}</b></span><button class="ed" data-act="pick"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Alle</button></div><div class="strip">${B.map(x=>`<button data-act="${T&&!st.ok(x.id)?'lock':'go'}:${x.id}" aria-current="${x.id===cur}" class="${T&&!st.ok(x.id)?'lock':full(rating(x.id,me))?'done':skipped(x.id,me)?'skip':''}" aria-label="Bier ${x.nr}">${pic(x)}<span class="ok"></span><span class="n">#${x.nr}</span></button>`).join('')}</div>`;
-  h+=`<div class="card rc"><div class="rh2"><button class="ph" data-act="edit:${b.id}" aria-label="Bier bearbeiten">${pic(b)}<span class="nr">#${b.nr}</span></button><div class="rmid"><h2 class="bname">${esc(bn(b))}</h2><button class="linkbtn" data-act="edit:${b.id}">${b.name?'bearbeiten':'Namen geben'}</button></div><div class="gbox">${GL((sc||0)/5)}<div class="score num">${f1(sc)}</div></div></div>
-  ${sk?`<div class="skipbox">Du hast #${b.nr} übersprungen. <button class="linkbtn" data-act="skip">Doch bewerten</button></div>`:''}
-  ${CATS.map((c,i)=>`<div class="crit"><div class="ct"><span><b>${esc(c[0])}</b> <span class="lbl">${esc(c[1])}</span></span><span class="vw">${WORDS[s[i]]}</span></div><div class="caps">${[1,2,3,4,5].map(v=>`<button  data-act="rate:${c[2]}:${v}" class="${v<=s[i]?'on':''} ${v===s[i]?'sel':''}" aria-pressed="${v===s[i]}" aria-label="${esc(c[0])}: ${v} von 5">${capSvg(v)}</button>`).join('')}</div></div>`).join('')}
-  <label class="note"><span class="lbl">Dein Senf dazu</span><textarea id="note" maxlength="80" placeholder="Schmeckt nach Sommer, Klassenfahrt oder Reue?">${esc(r&&r.note)}</textarea></label>
+  const ce=canEdit(cur,st),rv=reveal(cur,P,st),pick=(cid,v)=>P.filter(p=>toObj((rating(cur,p.id)||{}).s)[cid]===v);
+  h+=`<div class="card rc ${ce?'':'ro'}"><div class="rh2"><button class="ph" data-act="edit:${b.id}" aria-label="Bier bearbeiten">${pic(b)}<span class="nr">#${b.nr}</span></button><div class="rmid"><h2 class="bname">${esc(bn(b))}</h2><button class="linkbtn" data-act="edit:${b.id}">${b.name?'bearbeiten':'Namen geben'}</button>${ce?'':'<span class="lockt">gesperrt – nur ansehen</span>'}</div><div class="gbox">${GL((sc||0)/5)}<div class="score num">${f1(sc)}</div></div></div>
+  ${rv?`<div class="rvsum" data-k="rv">${P.map(p=>{const x=rScore(rating(cur,p.id));return `<span class="rvp">${dot(p.c)}${esc(p.name)} <b>${skipped(cur,p.id)?'–':f1(x)}</b></span>`}).join('')}<span class="rvp avg">Ø <b>${f1(avgOf(cur,P))}</b></span></div>`:''}
+  ${sk?`<div class="skipbox" data-k="sk">Übersprungen.${ce?' <button class="linkbtn" data-act="skip">Doch bewerten</button>':''}</div>`:''}
+  ${CATS.map((c,i)=>`<div class="crit" data-k="${c[2]}"><div class="ct"><span><b>${esc(c[0])}</b> <span class="lbl">${esc(c[1])}</span></span><span class="vw">${WORDS[s[i]]}</span></div><div class="caps ${rv?'rv':''}">${[1,2,3,4,5].map(v=>`<button data-act="rate:${c[2]}:${v}" class="${v<=s[i]?'on':''} ${v===s[i]?'sel':''}" aria-pressed="${v===s[i]}" aria-label="${esc(c[0])}: ${v} von 5" ${ce?'':'disabled'}>${capSvg(v)}${rv?`<span class="cdots">${pick(c[2],v).map(p=>`<i style="background:${col(p.c)}"></i>`).join('')}</span>`:''}</button>`).join('')}</div></div>`).join('')}
+  ${ce?`<label class="note" data-k="note"><span class="lbl">Dein Senf dazu</span><textarea id="note" maxlength="80" placeholder="Schmeckt nach …">${esc(r&&r.note)}</textarea></label>`:(r&&r.note?`<p class="hint">Dein Senf: „${esc(r.note)}“</p>`:'')}
+  ${rv?(()=>{const n=P.filter(p=>p.id!==me&&(rating(cur,p.id)||{}).note);return n.length?`<ul class="tl" data-k="nl">${n.map(p=>`<li>${dot(p.c)} <b>${esc(p.name)}</b><q>${esc(rating(cur,p.id).note)}</q></li>`).join('')}</ul>`:''})():''}
   ${T?togNav(P,B,st,r):`<div class="nav2"><button class="btn ghost" data-act="step:-1" ${idx===0?'disabled':''} aria-label="Vorheriges Bier">‹</button><button class="btn amber big nx ${full(r)?'pulse':''}" data-act="step:1">${last?'Fertig – zum Ranking':'Nächstes Bier ›'}</button></div>`}
-  ${sk||full(r)?'':`<button class="linkbtn skipb" data-act="skip">Nicht probiert? Überspringen</button>`}</div>`;
+  ${sk||full(r)||!ce?'':`<button class="linkbtn skipb" data-act="skip">Nicht probiert? Überspringen</button>`}</div>`;
   return h;
 }
 function togNav(P,B,st,r){
   const hasPrev=B.slice(0,B.findIndex(x=>x.id===cur)).some(x=>st.ok(x.id)),prev=`<button class="btn ghost" data-act="step:-1" ${hasPrev?'':'disabled'} aria-label="Vorheriges Bier">‹</button>`;
   if(cur!==st.b.id)return `<div class="nav2">${prev}<button class="btn amber big" data-act="go:${st.b.id}">Zur aktuellen Runde (#${st.b.nr}) ›</button></div>`;
-  const wait=P.filter(p=>!done(cur,p.id)),all=!wait.length,lastB=!B.some(x=>!st.seen.has(x.id)&&x.id!==cur),mine=done(cur,me);
-  return `<div class="waitbox">${!all&&mine?`<button class="fnb" data-act="forceNext">Nicht warten ›</button>`:''}<div class="wl">${P.map(p=>`<span class="wch ${done(cur,p.id)?'ok':''}">${dot(p.c)} ${esc(p.name)}${done(cur,p.id)?' ✓':''}</span>`).join('')}</div>
-  <p>${all?'<b>Alle fertig!</b> Weiter geht\'s.':mine?`Warten auf <b>${wait.map(p=>esc(p.name)).join(', ')}</b> …`:'Erst du bewerten – dann geht\'s gemeinsam weiter.'}</p></div>
-  <div class="nav2">${prev}<button class="btn amber big nx ${all?'pulse':''}" data-act="nextRound" ${all?'':'disabled'}>${lastB?'Alle durch – zum Ranking':'Alle bereit – nächstes Bier ›'}</button></div>
-`;
+  const all=P.every(p=>done(cur,p.id)),lastB=!B.some(x=>!st.seen.has(x.id)&&x.id!==cur),mine=done(cur,me);
+  return `<div class="waitbox" data-k="wb">${!all&&mine?`<button class="fnb" data-act="forceNext">Nicht warten ›</button>`:''}<div class="wl">${P.map(p=>`<span class="wch ${done(cur,p.id)?'ok':''}">${dot(p.c)} ${esc(p.name)}${done(cur,p.id)?' ✓':''}</span>`).join('')}</div></div>
+  <div class="nav2">${prev}<button class="btn amber big nx ${all?'pulse':''}" data-act="nextRound" ${all?'':'disabled'}>${lastB?'Alle durch – zum Ranking':all?'Nächstes Bier ›':'Warten …'}</button></div>`;
 }
+const canEdit=(bid,st)=>!tog()||(st&&st.b&&bid===st.b.id)||sets().edit==='open';
+const reveal=(bid,P,st)=>sets().reveal!==false&&P.length>1&&(P.every(p=>done(bid,p.id))||(tog()&&st&&st.seen.has(bid)));
+function avgOf(bid,P){const v=P.map(p=>rScore(rating(bid,p.id))).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
 function myR(bid,fn){const o=RV(me),v={at:bid,m:{...(o.m||{})},n:{...(o.n||{})},x:{...(o.x||{})}};fn(v);
   let j=JSON.stringify(v);while(j.length>3600){const ks=Object.keys(v.n);if(!ks.length)break;const k=ks.sort((a,b)=>v.n[b].length-v.n[a].length)[0];v.n[k]=v.n[k].slice(0,Math.floor(v.n[k].length/2));if(!v.n[k])delete v.n[k];j=JSON.stringify(v)}
   sendSoon('r:'+me,v)}
 function rate(i,val,el){
-  if(!me||!cur)return;const was=full(rating(cur,me));
+  if(!me||!cur||!canEdit(cur,rnd0()))return;const was=full(rating(cur,me));
   myR(cur,v=>{const o={...toObj(v.m[cur])};o[i]=val;v.m[cur]=o});
   const r=rating(cur,me),sc=rScore(r);
   if(!was&&full(r))setTimeout(()=>toast(['Prost! Abgehakt.','Läuft. Nächstes Bier?','Zack, bewertet. Senf dazu?','Ein Kronkorken mehr fürs Protokoll.'][Math.random()*4|0]),250);
@@ -590,13 +674,68 @@ function rankV(){
   h+=shown?`<div class="quick"><button class="btn amber" data-act="result">Ergebnis teilen</button><button class="btn ghost" data-act="fin">Show nochmal</button></div>`:`<button class="btn amber big" data-act="fin">Siegerehrung starten</button>`;
   h+=`<h2 class="sec">Alle Biere</h2>`+ranked.map((b,i)=>`<details class="rk" data-k="${b.id}"><summary><span class="num rkn">${i+1}</span><span class="th">${pic(b)}</span><span class="rkm"><b>${esc(bn(b))}</b><span class="bar"><i style="width:${b.avg/5*100}%"></i></span></span><span class="num rks">${f1(b.avg)}<small>${b.cnt} ${b.cnt===1?'Stimme':'Stimmen'}</small></span></summary><div class="rkd">${CATS.map((c,j)=>`<div class="cr"><span>${esc(c[0])}</span><span class="bar"><i style="width:${(b.cat[j]||0)/5*100}%"></i></span><span>${f1(b.cat[j])}</span></div>`).join('')}<button class="btn ghost" style="min-height:44px;margin-top:10px" data-act="rateB:${b.id}">Meine Wertung ansehen/ändern</button><ul class="tl">${b.per.map(x=>`<li>${dot(x.p.c)} <b>${esc(x.p.name)}</b>: ${f1(rScore(x.r))}${x.r.note?`<q>${esc(x.r.note)}</q>`:''}</li>`).join('')}</ul></div></details>`).join('');
   const rest=rows.filter(r=>r.avg==null);if(rest.length)h+=`<p class="hint">Noch ohne Wertung: ${rest.map(r=>esc(bn(r))).join(', ')}</p>`;
+  h+=moreStats(P,B,ranked);
   const aw=[];
   CATS.forEach((c,j)=>{const best=ranked.filter(r=>r.cat[j]!=null).sort((a,b)=>b.cat[j]-a.cat[j])[0];if(best)aw.push(['Top '+c[0],bn(best),f1(best.cat[j])])});
   const z=ranked.filter(r=>r.sd!=null).sort((a,b)=>b.sd-a.sd)[0];if(z&&z.sd>0)aw.push(['Zankapfel des Abends',bn(z),'±'+f1(z.sd)]);
-  const ps=P.map(p=>{const v=B.map(b=>rScore(rating(b.id,p.id))).filter(x=>x!=null);return {p,a:v.length?v.reduce((x,y)=>x+y,0)/v.length:null}}).filter(x=>x.a!=null).sort((a,b)=>a.a-b.a);
-  if(ps.length>1){aw.push(['Strengster Gaumen',ps[0].p.name,'Ø '+f1(ps[0].a)]);aw.push(['Größter Fan',ps[ps.length-1].p.name,'Ø '+f1(ps[ps.length-1].a)])}
   h+=`<h2 class="sec">Auszeichnungen</h2><div class="aw">${aw.map(a=>`<div><span class="lbl">${esc(a[0])}</span><b>${esc(a[1])}</b><span class="num">${esc(a[2])}</span></div>`).join('')}</div>`+(shown?'':prog);
   h+=`<h2 class="sec">Wer hat was vergeben</h2><div class="scroll"><table><thead><tr><th>Bier</th>${P.map(p=>`<th>${esc(p.name.slice(0,7))}</th>`).join('')}<th>Ø</th></tr></thead><tbody>${ranked.map(b=>`<tr><td>${esc(bn(b))}</td>${P.map(p=>{const v=rScore(rating(b.id,p.id));return `<td style="background:${v==null?'var(--cap)':`rgba(245,163,0,${(.12+v/5*.88).toFixed(2)})`}">${f1(v)}</td>`}).join('')}<td class="num">${f1(b.avg)}</td></tr>`).join('')}</tbody></table></div>`;
+  return h;
+}
+
+/* ---------- Statistik: Streuung, Typen, Ausreißer, Profile ---------- */
+let statCat='all';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const sgn=v=>(v>0?'+':v<0?'−':'±')+f1(Math.abs(v));
+function val(bid,pid,cid){const r=rating(bid,pid);if(!r||skipped(bid,pid))return null;if(cid==='all')return rScore(r);const v=+toObj(r.s)[cid];return v>=1&&v<=5?v:null}
+function dotPlot(rows,P,cid){
+  const W=340,L=108,Rr=330,top=24,rh=32,H=top+rows.length*rh+4,X=v=>(L+(v-1)/4*(Rr-L)).toFixed(1);
+  let g=`<svg class="dp" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wer hat wie bewertet">`;
+  for(let v=1;v<=5;v++)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top-6}" y2="${H-2}" class="dpg"/><text x="${X(v)}" y="13" class="dpt">${v}</text>`;
+  rows.forEach((b,i)=>{const y=top+i*rh+rh/2,vs=P.map(p=>({p,v:val(b.id,p.id,cid)})).filter(x=>x.v!=null),nm=bn(b);
+    g+=`<text x="0" y="${y+4}" class="dpl">${esc(nm.length>15?nm.slice(0,14)+'…':nm)}</text>`;
+    if(!vs.length)return;const a=vs.map(x=>x.v),mn=Math.min(...a),mx=Math.max(...a),m=mean(a),seen={};
+    g+=`<line x1="${X(mn)}" x2="${X(mx)}" y1="${y}" y2="${y}" class="dpr"/>`;
+    vs.forEach(x=>{const k=seen[x.v.toFixed(1)]=(seen[x.v.toFixed(1)]||0)+1,dx=[0,5,-5,10,-10,15,-15][k-1]||0;g+=`<circle cx="${(+X(x.v)+dx).toFixed(1)}" cy="${y}" r="5.5" fill="${col(x.p.c)}" stroke="#fff" stroke-width="1.5"/>`});
+    g+=`<path d="M${X(m)} ${y-10}l4 5h-8z" class="dpm"/>`;
+  });
+  return g+'</svg>';
+}
+const CTITLE={c0:'Der Augenmensch',c1:'Der Etiketten-Fan',c2:'Der Feinschmecker',c3:'Der Schaumschläger',c4:'Der Genießer',c5:'Der Nachschenker'};
+function moreStats(P,B,ranked){
+  if(P.length<2||!ranked.length)return '';
+  /* je Person: Schnitt, Abweichung vom Rest, Kategorie-Vorlieben, Lieblings-/Flopbier */
+  const pp=P.map(p=>{
+    const sc=ranked.map(b=>({b,v:val(b.id,p.id,'all')})).filter(x=>x.v!=null);
+    const dev=mean(sc.map(x=>{const o=P.filter(q=>q.id!==p.id).map(q=>val(x.b.id,q.id,'all')).filter(v=>v!=null);return o.length?Math.abs(x.v-mean(o)):null}).filter(v=>v!=null));
+    const all=[];const cat=CATS.map(c=>{const v=ranked.map(b=>val(b.id,p.id,c[2])).filter(v=>v!=null);all.push(...v);return mean(v)});
+    const base=mean(all),bias=cat.map(v=>v==null||base==null?null:v-base);
+    const sorted=[...sc].sort((a,b)=>b.v-a.v);
+    return {p,avg:mean(sc.map(x=>x.v)),dev,cat,bias,n:sc.length,top:sorted[0],flop:sorted[sorted.length-1]};
+  }).filter(x=>x.n);
+  if(pp.length<2)return '';
+  const title={},used=new Set(),give=(x,t)=>{if(x&&!title[x.p.id]&&!used.has(t)){title[x.p.id]=t;used.add(t)}};
+  const byAvg=[...pp].sort((a,b)=>b.avg-a.avg),byDev=[...pp].filter(x=>x.dev!=null).sort((a,b)=>b.dev-a.dev);
+  give(byAvg[0],'Der Optimist');give(byAvg[byAvg.length-1],'Der Pessimist');give(byDev[0],'Der Querdenker');if(pp.length>3)give(byDev[byDev.length-1],'Der Konsens-Gaumen');
+  pp.forEach(x=>{if(title[x.p.id])return;const i=x.bias.reduce((bi,v,j)=>v!=null&&(bi<0||v>x.bias[bi])?j:bi,-1);const c=CATS[i];give(x,c?(CTITLE[c[2]]||`Der ${c[0]}-Fan`):'Der Allrounder');if(!title[x.p.id])title[x.p.id]=c?`${c[0]}-Liebhaber`:'Der Allrounder'});
+  const catIdx=b=>b.reduce((bi,v,j)=>v!=null&&(bi<0||v>b[bi])?j:bi,-1),catMin=b=>b.reduce((bi,v,j)=>v!=null&&(bi<0||v<b[bi])?j:bi,-1);
+  let h=`<h2 class="sec">Wer hat wie bewertet</h2><div class="chips sc">${[['all','Gesamt'],...CATS.map(c=>[c[2],c[0]])].map(([k,l])=>`<button class="chip" data-act="sc:${k}" aria-pressed="${statCat===k}">${esc(l)}</button>`).join('')}</div>
+  <div class="card dpc">${dotPlot(ranked,P,CATS.some(c=>c[2]===statCat)?statCat:'all')}<div class="dpleg">${P.map(p=>`<span>${dot(p.c)} ${esc(p.name)}</span>`).join('')}<span><svg width="10" height="8" viewBox="0 0 10 8"><path d="M5 8l4-8H1z" fill="#33241a"/></svg> Schnitt</span></div></div>`;
+  h+=`<h2 class="sec">Wer tickt wie</h2><div class="pcs">${pp.map(x=>{const bi=catIdx(x.bias),mi=catMin(x.bias);return `<div class="pc"><div class="pch">${dot(x.p.c)} <b>${esc(x.p.name)}</b><span class="num">Ø ${f1(x.avg)}</span></div><div class="pct">${esc(title[x.p.id])}</div>
+    <div class="pcl">${x.dev!=null?`weicht im Schnitt <b>${f1(x.dev)}</b> vom Rest ab`:''}</div>
+    ${bi>=0&&x.bias[bi]>0.05?`<div class="pcl">punktet hoch bei <b>${esc(CATS[bi][0])}</b> (${sgn(x.bias[bi])})</div>`:''}${mi>=0&&mi!==bi&&x.bias[mi]<-0.05?`<div class="pcl">streng bei <b>${esc(CATS[mi][0])}</b> (${sgn(x.bias[mi])})</div>`:''}
+    <div class="pcl">Liebling <b>${esc(bn(x.top.b))}</b> ${f1(x.top.v)}${x.flop&&x.flop!==x.top?` · Flop <b>${esc(bn(x.flop.b))}</b> ${f1(x.flop.v)}`:''}</div></div>`}).join('')}</div>`;
+  /* Top 5 auffällige Einzelwerte: wo jemand am weitesten vom Rest weg lag */
+  const odd=[];ranked.forEach(b=>CATS.forEach(c=>P.forEach(p=>{const v=val(b.id,p.id,c[2]);if(v==null)return;const o=P.filter(q=>q.id!==p.id).map(q=>val(b.id,q.id,c[2])).filter(v=>v!=null);if(o.length<1)return;const m=mean(o);odd.push({p,b,c,v,m,d:v-m})})));
+  odd.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+  const o5=[],seenP={};for(const x of odd){const k=x.p.id+x.b.id;if(seenP[k])continue;seenP[k]=1;o5.push(x);if(o5.length===5)break}
+  if(o5.length)h+=`<h2 class="sec">Top 5 Ausreißer</h2><div class="card odd">${o5.map((x,i)=>`<div class="oddr"><span class="num oddn">${i+1}</span><span>${dot(x.p.c)} <b>${esc(x.p.name)}</b> gab <b>${esc(bn(x.b))}</b> bei ${esc(x.c[0])} eine <b>${x.v}</b> – der Rest im Schnitt ${f1(x.m)}</span><span class="num oddd ${x.d<0?'neg':''}">${sgn(x.d)}</span></div>`).join('')}</div>`;
+  /* Seelenverwandte & Gegensätze */
+  const pairs=[];for(let i=0;i<pp.length;i++)for(let j=i+1;j<pp.length;j++){const a=pp[i].p,b=pp[j].p,d=ranked.map(x=>{const u=val(x.id,a.id,'all'),v=val(x.id,b.id,'all');return u!=null&&v!=null?Math.abs(u-v):null}).filter(v=>v!=null);if(d.length)pairs.push({a,b,d:mean(d)})}
+  if(pairs.length>1){pairs.sort((x,y)=>x.d-y.d);const f=pairs[0],l=pairs[pairs.length-1];
+    h+=`<div class="aw" style="margin-top:12px"><div><span class="lbl">Seelenverwandt</span><b>${esc(f.a.name)} &amp; ${esc(f.b.name)}</b><span class="num">nur ±${f1(f.d)} auseinander</span></div><div><span class="lbl">Wie Kölsch &amp; Alt</span><b>${esc(l.a.name)} &amp; ${esc(l.b.name)}</b><span class="num">±${f1(l.d)} auseinander</span></div></div>`}
+  /* Geschmacksprofile: wer gibt in welcher Kategorie wie viel */
+  h+=`<h2 class="sec">Geschmacksprofile</h2><div class="scroll"><table class="prof"><thead><tr><th></th>${CATS.map(c=>`<th>${esc(c[0].length>7?c[0].slice(0,6)+'.':c[0])}</th>`).join('')}</tr></thead><tbody>${pp.map(x=>`<tr><td>${dot(x.p.c)} ${esc(x.p.name.slice(0,9))}</td>${x.cat.map((v,j)=>`<td style="background:${v==null?'var(--cap)':`rgba(242,169,59,${(.1+(v-1)/4*.9).toFixed(2)})`}" class="${j===catIdx(x.bias)?'hi':''}">${f1(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   return h;
 }
 
@@ -622,7 +761,9 @@ function openSheet(mode,id){
   sMode=mode;editId=id||null;pendFile=null;noPh=false;
   const isB=mode==='b',isC=mode==='c',o=id?(isC?cats(true).map(c=>({id:c[2],name:c[0],h:c[1]})):isB?beers(true):players(true)).find(x=>x.id===id):null;
   $('#sT').textContent=isC?(o?'Kategorie':'Neue Kategorie'):isB?(o?`Bier #${o.nr}`:'Neues Bier'):'Tester';$('#sT').style.marginBottom='0';
-  $('#pickW').hidden=!isB;$('#hW').style.display=isC?'block':'none';$('#nL').textContent='Name';
+  $('#pickW').hidden=!isB;$('#hW').style.display=isC?'block':'none';
+  const SUG=[['Geruch','Aroma in der Nase'],['Abgang','Nachgeschmack'],['Süffigkeit','trinkt sich weg?'],['Bitterkeit','Hopfen-Power'],['Preis-Leistung','was kostet der Spaß']].filter(x=>!cats(true).some(c=>c[0].toLowerCase()===x[0].toLowerCase()));
+  $('#sugW').innerHTML=isC&&!o?SUG.map(x=>`<button type="button" class="chip" data-act="sug:${x[0]}|${x[1]}">${x[0]}</button>`).join(''):'';$('#nL').textContent='Name';
   $('#fN').value=o?o.name:'';$('#fN').placeholder=isB?'z. B. Früh Kölsch':isC?'z. B. Geruch, Preis-Leistung':'';$('#fH').value=o&&o.h||'';
   $('#altB').textContent=o?(isB?'Aus der Runde nehmen':'Ausblenden'):'+ Noch eins';$('#saveB').textContent=o?'Speichern':'Fertig';
   setPick(isB&&o&&imgSrc(o.img));$('#sheet').hidden=false;if(!o)setTimeout(()=>$('#fN').focus(),80);
@@ -632,7 +773,7 @@ function closeSheet(){$('#sheet').hidden=true;editId=null;pendFile=null;if(pendi
 ['#f1','#f2'].forEach(q=>$(q).addEventListener('change',e=>{const f=e.target.files[0];if(f){pendFile=f;noPh=false;setPick(URL.createObjectURL(f))}e.target.value=''}));
 /* Foto direkt am Bier in der Liste (öffnet die Kamera) */
 document.addEventListener('change',async e=>{const id=e.target.dataset&&e.target.dataset.photo;if(!id)return;const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const img=thumb(await loadImg(f)),o=ev('b:'+id);if(o&&img){send('b:'+id,{...o,img});toast('Foto drin!')}}catch(x){toast('Foto ging nicht.')}render(true)});
+  try{const img=thumb(await loadImg(f));if(img){send('i:'+id,{img});toast('Foto drin!')}else toast('Foto ging nicht.')}catch(x){toast('Foto ging nicht.')}render(true)});
 $('#fMany').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';addMany(fs)});
 async function saveSheet(again){
   if(saving)return;saving=true;const nm=$('#fN').value.trim();
@@ -645,10 +786,12 @@ async function saveSheet(again){
     }
     else{
       if(!editId&&!nm&&!pendFile){closeSheet();render(true);return}
-      const id=editId||rnd(8),o=ev('b:'+id);let img=o&&!noPh?o.img:'';
-      if(pendFile){try{img=thumb(await loadImg(pendFile))}catch(err){toast('Foto ging nicht – probiert ein anderes.')}}
-      const v={...(o||{t:Date.now()}),name:nm.slice(0,50),img:imgSrc(img)};delete v.nr;
+      const id=editId||rnd(8),o=ev('b:'+id);
+      const v={...(o||{t:Date.now()}),name:nm.slice(0,50)};delete v.nr;
+      if(pendFile||noPh)delete v.img;
       if(!o||JSON.stringify(v)!==JSON.stringify(o))send('b:'+id,v);
+      if(pendFile){try{const img=thumb(await loadImg(pendFile));if(img)send('i:'+id,{img});else toast('Foto ging nicht – probiert ein anderes.')}catch(err){toast('Foto ging nicht – probiert ein anderes.')}}
+      else if(noPh)send('i:'+id,{img:''});
       if(again){saving=false;openSheet('b');toast('Drin! Nächstes Bier …');render(true);return}
     }
   }finally{saving=false}
@@ -734,7 +877,7 @@ function superprost(x){
   try{navigator.vibrate&&navigator.vibrate([30,60,30,60,120])}catch(e){}
   setTimeout(()=>{tone([[2637,0,.5,.07],[3520,.015,.6,.05],[1975,.03,.7,.05]],'sine');if(rnd2()<.5)setTimeout(()=>tone([[392,0,.15],[523,.13,.15],[659,.26,.15],[784,.39,.6,.12]]),300)},780);
   const id=++spRun;if(!RM)spFx(el.querySelector('canvas'),V.p,rnd2);
-  setTimeout(()=>{if(id===spRun)spClose()},6500);
+  setTimeout(()=>{if(id===spRun)spClose()},9000);
 }
 let spRun=0;function spClose(){spRun++;$('#sp').hidden=true;$('#sp').innerHTML='';setTimeout(spNext,250)}
 function spFx(c,mode,r){
@@ -757,7 +900,7 @@ function spFx(c,mode,r){
       else if(mode==='glasses'){const s=p.s;x.fillStyle='#ffc53d';x.strokeStyle='#2a170a';x.lineWidth=2*d;x.beginPath();x.moveTo(-s*.4,-s*.5);x.lineTo(s*.4,-s*.5);x.lineTo(s*.3,s*.5);x.lineTo(-s*.3,s*.5);x.closePath();x.fill();x.stroke();x.fillStyle='#fff6e0';x.fillRect(-s*.42,-s*.62,s*.84,s*.2)}
       else{x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
       x.restore()}
-    if(k<6500&&run===spRun&&!$('#sp').hidden)requestAnimationFrame(f);else x.clearRect(0,0,Wd,H)})(t0);
+    if(k<9000&&run===spRun&&!$('#sp').hidden)requestAnimationFrame(f);else x.clearRect(0,0,Wd,H)})(t0);
 }
 
 /* ---------- Bedienung ---------- */
@@ -798,9 +941,19 @@ document.addEventListener('click',e=>{
   else if(a==='skip'){flushNow();const was=skipped(cur,me);myR(cur,v=>{if(was)delete v.x[cur];else v.x[cur]=1});flushNow();
     if(!was){const B=beers(),i=B.findIndex(b=>b.id===cur);toast(`#${B[i].nr} übersprungen`,5000,'Rückgängig',()=>{cur=B[i].id;myR(cur,v=>{delete v.x[cur]});flushNow()});const nx=B.slice(i+1).find(b=>!done(b.id,me))||B.find(b=>!done(b.id,me));if(nx)cur=nx.id;else{tab='rank'}}
     render(true);scrollTo(0,0)}
+  else if(a==='sug'){const [n,hh]=el.dataset.act.slice(4).split('|');$('#fN').value=n;$('#fH').value=hh||''}
+  else if(a==='sc'){statCat=x;render(true)}
+  else if(a==='catEdit'){catEd=true;wD={};CATS.forEach(c=>wD[c[2]]=wRaw(c[2]));render(true)}
+  else if(a==='catCancel'){catEd=false;wD={};render(true)}
+  else if(a==='wd'){wD[x]=Math.max(0,Math.min(100,(wD[x]??wRaw(x))+(+y)));render(true)}
+  else if(a==='catSave'){const c=catCfg(),w={...c.w};Object.keys(wD).forEach(k=>w[k]=wD[k]);send('m:cats',{l:c.l,w});catEd=false;wD={};toast('Gewichtung gespeichert – für alle')}
+  else if(a==='editp'){send('m:settings',{...sets(),edit:x});toast(x==='open'?'Frühere Biere dürfen geändert werden – für alle':'Frühere Biere gesperrt – für alle')}
+  else if(a==='reveal'){send('m:settings',{...sets(),reveal:x==='1'});toast(x==='1'?'Nach jeder Runde siehst du alle Wertungen – für alle':'Wertungen bleiben bis zum Schluss geheim – für alle')}
+  else if(a==='reconn'){reconnect();toast('Verbinde neu …');setTimeout(()=>render(true),1500)}
+  else if(a==='resync'){lastId='';lsS(LK('lid'),'');reconnect();toast('Lade alles neu …');setTimeout(()=>render(true),2500)}
   else if(a==='addC'){if(cats(true).length>=12){toast('Maximal 12 Kategorien.');return}openSheet('c')}
   else if(a==='editC')openSheet('c',x);
-  else if(a==='eqW'){const c=catCfg(),w={};CATS.forEach(k=>w[k[2]]=50);send('m:cats',{l:c.l,w});toast('Alle Kategorien zählen gleich – für alle')}
+  else if(a==='eqW'){CATS.forEach(k=>wD[k[2]]=50);render(true)}
   else if(a==='pick')openPick();
   else if(a==='pkClose')$('#pk').hidden=true;
   else if(a==='pkGo'||a==='rateB'){flushNow();$('#pk').hidden=true;cur=x;lsS(LK('cur'),x);tab='rate';tabChosen=true;lsS(LK('tab'),'rate');render(true);scrollTo(0,0)}
@@ -810,8 +963,8 @@ document.addEventListener('click',e=>{
   else if(a==='result')shareIt(resultText());
 });
 document.addEventListener('submit',e=>{
-  if(e.target.id==='addP'){e.preventDefault();tabChosen=true;const i=$('#pN');if(!i.value.trim())return;const one=!/[,;]/.test(i.value),meOk=players().some(p=>p.id===me);addPlayers(i.value,one&&!meOk);render(true);$('#pN')?.focus()}
-  if(e.target.id==='addB'){e.preventDefault();tabChosen=true;const i=$('#bN'),nm=i.value.trim().slice(0,50);if(!nm)return;send('b:'+rnd(8),{name:nm,t:Date.now()});render(true);$('#bN')?.focus()}
+  if(e.target.id==='addP'){e.preventDefault();tabChosen=true;const i=$('#pN');if(!i.value.trim())return;const one=!/[,;]/.test(i.value),meOk=players().some(p=>p.id===me);const val=i.value;i.value='';addPlayers(val,one&&!meOk);render(true);$('#pN')?.focus()}
+  if(e.target.id==='addB'){e.preventDefault();tabChosen=true;const i=$('#bN'),nm=i.value.trim().slice(0,50);if(!nm)return;i.value='';send('b:'+rnd(8),{name:nm,t:Date.now()});render(true);$('#bN')?.focus()}
   if(e.target.id==='addMe'){e.preventDefault();const i=$('#meN');if(!i.value.trim())return;addPlayers(i.value,true);render(true)}
 });
 document.addEventListener('input',e=>{if(e.target.id!=='note'||!me||!cur)return;const t=e.target.value.slice(0,80);myR(cur,v=>{if(t)v.n[cur]=t;else delete v.n[cur]})});
