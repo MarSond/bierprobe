@@ -220,6 +220,7 @@ input[type=text],textarea{border:1.5px solid var(--line);background:var(--card);
 .blm{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:0;text-align:left;min-height:56px}
 .blm .th{width:52px;height:52px}.blm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .blo{display:flex;gap:4px;align-items:center}
+.ph img,.th img,.strip img,.pp img,.fp img,.pv img,.bt img,.rh2 .ph img{width:100%;height:100%;display:block;object-fit:contain!important}
 .waitbox{position:relative}.fnb{float:right;margin:-2px -2px 6px 8px;border:1.5px solid rgba(51,36,26,.15);background:var(--card);border-radius:99px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700;color:var(--mute)}.fnb.armed{background:var(--red);color:#fff;border-color:var(--red)}
 .hero{margin-top:4px}.hero .gl{width:90px}
 /* kompakter */
@@ -602,9 +603,11 @@ function rankV(){
 /* ---------- Biere & Fotos (klein, damit sie in eine Sync-Nachricht passen) ---------- */
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u})}
 function thumb(im){
-  const iw=im.naturalWidth,ih=im.naturalHeight,ar=3/4;let sw=iw,sh=ih;if(iw/ih>ar)sw=ih*ar;else sh=iw/ar;
-  for(const [hgt,q] of [[300,.55],[260,.5],[220,.45],[190,.4],[160,.35],[130,.3]]){
-    const c=document.createElement('canvas');c.height=hgt;c.width=Math.round(hgt*ar);c.getContext('2d').drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,c.width,c.height);
+  /* ganzes Bild, kein Ausschnitt – nur kleiner, damit es in eine Sync-Nachricht passt */
+  const iw=im.naturalWidth,ih=im.naturalHeight;
+  for(const [mx,q] of [[340,.55],[300,.5],[260,.46],[220,.42],[190,.38],[160,.34],[130,.3]]){
+    const k=Math.min(1,mx/Math.max(iw,ih)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(iw*k));c.height=Math.max(1,Math.round(ih*k));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
     const d=c.toDataURL('image/jpeg',q);if(d.length<=3000&&d.startsWith('data:image/jpeg'))return d;
   }return '';
 }
