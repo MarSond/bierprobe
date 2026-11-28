@@ -243,6 +243,11 @@ table.heat td.dg{background:transparent}table.mat td{min-width:40px}
 .oddr{grid-template-columns:22px minmax(0,1fr) 4.2em}.oddt{min-width:0}.oddt b{font-weight:700}.oddt .lbl{display:block;margin-top:2px}.oddd{text-align:right;font-variant-numeric:tabular-nums}
 .map{width:100%;height:auto;display:block}.mbg{fill:#fbf6ee}.mln{stroke:#e6d7c1;stroke-dasharray:4 4}.mq{font:500 10.5px Rubik,sans-serif;fill:#b3a08c}.max{font:500 10.5px Rubik,sans-serif;fill:#8a7766}.mnm{font:700 12px Rubik,sans-serif;fill:#33241a;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .aw b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.setw{margin-top:8px}details.setw>summary{list-style:none;display:flex;align-items:baseline;gap:10px;cursor:pointer;min-height:48px;padding-top:16px}
+details.setw>summary::-webkit-details-marker{display:none}details.setw>summary .sec{margin:0}details.setw>summary::after{content:'›';margin-left:auto;font-size:24px;color:var(--mute);transition:transform .2s}details.setw[open]>summary::after{transform:rotate(90deg)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 2px 0}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.aw2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:14px}
+.pb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:6px 0;font-size:14px}.pb>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb .bar{margin:0;height:10px}.pb b{text-align:right;font-variant-numeric:tabular-nums}
 .cardh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}.cardh h3{font-size:19px;margin:0}
 .set .wrow:first-child{border-top:0}.set .wrow b{font-weight:700}.set .wrow .lbl{font-weight:400}
 .wv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.wv .bar{margin:0;height:8px}.wv b{text-align:right;font-size:14px}
@@ -572,7 +577,7 @@ function setupV(){
   if(P.length&&B.length)h+=`<button class="btn big" style="margin-top:18px" data-act="tab:rate">Los geht's – bewerten</button>`;
   const HP=players(true).filter(x=>x.hid),HB=beers(true).filter(x=>x.hid);
   const S0=sets(),seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}:${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
-  h+=`<h2 class="sec">Einstellungen <span class="lbl" style="font:500 14px Rubik,sans-serif">gelten für alle</span></h2>
+  h+=`<details class="setw" data-k="set"><summary><span class="sec">Einstellungen</span><span class="lbl">gelten für alle</span></summary>
   <div class="card set">
   <div class="wrow"><b>Ablauf</b>${seg('flow',S0.flow==='free'?'free':'together',[['together','gemeinsam'],['free','frei']])}</div>
   <div class="wrow"><b>Kronkorken</b>${seg('scale',SM()===10?'10':'5',[['5','1–5'],['10','1–10']])}</div>
@@ -590,6 +595,7 @@ function setupV(){
   h+=`<div class="card" style="margin-top:10px"><div class="cardh"><h3>Superprosts</h3><span class="lbl">übrig</span></div>
   <div class="wrow"><b>Pro Person</b><div class="ctr"><button data-act="spb:-1" aria-label="weniger">−</button><span>${spc.base}</span><button data-act="spb:1" aria-label="mehr">+</button></div></div>
   ${P.map(p=>`<div class="wrow"><span>${dot(p.c)} ${esc(p.name)} <span class="lbl">· ${spUsed(p.id)} benutzt</span></span><div class="ctr"><button data-act="spd:${p.id}:-1" aria-label="einen weg">−</button><span>${spLeft(p.id)}</span><button data-act="spd:${p.id}:1" aria-label="einen dazu">+</button></div></div>`).join('')}</div>`;
+  h+='</details>';
   const HC=cats(true).filter(c=>c[3]);
   if(HP.length||HB.length||HC.length)h+=`<details class="opt" data-k="hid"><summary>Ausgeblendet (${HP.length+HB.length+HC.length}) – zurückholen</summary>${[...HB.map(x=>['b',x.id,'#'+x.nr+' '+bn(x)]),...HP.map(x=>['p',x.id,x.name]),...HC.map(c=>['c',c[2],'Kategorie: '+c[0]])].map(([k,id,nm])=>`<div class="hidl"><span>${esc(nm)}</span><button class="btn ghost" style="min-height:44px" data-act="unhide:${k}:${id}">Zurückholen</button></div>`).join('')}</details>`;
   const ago=t=>!t?'–':(Date.now()-t)<60000?`vor ${Math.round((Date.now()-t)/1000)} s`:`vor ${Math.round((Date.now()-t)/60000)} min`;
@@ -696,7 +702,7 @@ function rankV(){
   let h=shown?'':`<p class="hint" style="margin:0 0 6px"><b>Zwischenstand</b> – das Ergebnis gibt's bei der Siegerehrung.</p>`;
   const top=ranked.slice(0,3);
   h+=`<div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod p${i+1}"><div class="pp">${pic(top[i])}</div><b>${esc(bn(top[i]))}</b><span class="num sv">${f1(top[i].avg)}</span><div class="base">${i+1}</div></div>`:'<div></div>').join('')}</div>`;
-  h+=shown?`<div class="quick"><button class="btn amber" data-act="result">Ergebnis teilen</button><button class="btn ghost" data-act="fin">Show nochmal</button></div>`:`<button class="btn amber big" data-act="fin">Siegerehrung starten</button>`;
+  h+=shown?`<button class="btn amber big" data-act="result">Ergebnis in die Gruppe teilen</button>`:`<button class="btn amber big" data-act="fin">Siegerehrung starten</button>`;
   h+=`<h2 class="sec">Alle Biere</h2>`+ranked.map((b,i)=>`<details class="rk" data-k="${b.id}"><summary><span class="num rkn">${i+1}</span><span class="th">${pic(b)}</span><span class="rkm"><b>${esc(bn(b))}</b><span class="bar"><i style="width:${b.avg/SM()*100}%"></i></span></span><span class="num rks">${f1(b.avg)}<small>${b.cnt} ${b.cnt===1?'Stimme':'Stimmen'}</small></span></summary><div class="rkd">${CATS.map((c,j)=>`<div class="cr"><span>${esc(c[0])}</span><span class="bar"><i style="width:${(b.cat[j]||0)/SM()*100}%"></i></span><span>${f1(b.cat[j])}</span></div>`).join('')}<button class="btn ghost" style="min-height:44px;margin-top:10px" data-act="rateB:${b.id}">Meine Wertung ansehen/ändern</button><ul class="tl">${b.per.map(x=>`<li>${dot(x.p.c)} <b>${esc(x.p.name)}</b>: ${f1(rScore(x.r))}${x.r.note?`<q>${esc(x.r.note)}</q>`:''}</li>`).join('')}</ul></div></details>`).join('');
   const rest=rows.filter(r=>r.avg==null);if(rest.length)h+=`<p class="hint">Noch ohne Wertung: ${rest.map(r=>esc(bn(r))).join(', ')}</p>`;
   h+=moreStats(P,B,ranked);
@@ -704,8 +710,8 @@ function rankV(){
   CATS.forEach((c,j)=>{const best=ranked.filter(r=>r.cat[j]!=null).sort((a,b)=>b.cat[j]-a.cat[j])[0];if(best)aw.push(['Top '+c[0],bn(best),f1(best.cat[j])])});
   const z=ranked.filter(r=>r.sd!=null).sort((a,b)=>b.sd-a.sd)[0];if(z&&z.sd>0)aw.push(['Zankapfel des Abends',bn(z),'±'+f1(z.sd)]);
   h+=`<h2 class="sec">Auszeichnungen</h2><div class="aw">${aw.map(a=>`<div><span class="lbl">${esc(a[0])}</span><b>${esc(a[1])}</b><span class="num">${esc(a[2])}</span></div>`).join('')}</div>`+(shown?'':prog);
-  {const all=ranked.flatMap(b=>P.map(p=>rScore(rating(b.id,p.id))).filter(v=>v!=null)),mn=Math.min(...all),mx=Math.max(...all);
-  h+=`<h2 class="sec">Wer hat was vergeben</h2><div class="scroll"><table class="heat"><thead><tr><th>Bier</th>${P.map(p=>`<th>${esc(p.name.slice(0,6))}</th>`).join('')}<th>Ø</th></tr></thead><tbody>${ranked.map(b=>`<tr><td>${esc(bn(b))}</td>${P.map(p=>{const v=rScore(rating(b.id,p.id));return `<td style="${heat(v,mn,mx)}">${f1(v)}</td>`}).join('')}<td class="num">${f1(b.avg)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Farbe: dunkel = höchste Wertung des Abends, hell = niedrigste.</p>`}
+  {const dv=ranked.flatMap(b=>P.map(p=>{const v=rScore(rating(b.id,p.id));return v==null?null:v-b.avg})),R0=rng(dv);
+  h+=`<h2 class="sec">Wer hat was vergeben</h2><div class="scroll"><table class="heat"><thead><tr><th>Bier</th>${P.map(p=>`<th>${esc(p.name.slice(0,6))}</th>`).join('')}<th>Ø</th></tr></thead><tbody>${ranked.map(b=>`<tr><td>${esc(bn(b))}</td>${P.map(p=>{const v=rScore(rating(b.id,p.id));return `<td style="${div(v==null?null:v-b.avg,R0)}">${f1(v)}</td>`}).join('')}<td class="num">${f1(b.avg)}</td></tr>`).join('')}</tbody></table></div>${LEG('fand es besser als die anderen','schlechter als die anderen')}`}
   return h;
 }
 
@@ -729,14 +735,14 @@ function dotPlot(rows,P,cid){
 }
 const CTITLE={c0:'Der Augenmensch',c1:'Der Etiketten-Fan',c2:'Der Feinschmecker',c3:'Der Schaumschläger',c4:'Der Genießer',c5:'Der Nachschenker'};
 const TAG={'Der Optimist':'findet an jedem Bier was Gutes','Der Pessimist':'schwer zu beeindrucken','Der Querdenker':'geht konsequent eigene Wege','Der Konsens-Gaumen':'trifft den Geschmack der Runde','Der Allrounder':'bewertet alles ausgewogen'};
-/* kräftige Farbskala relativ zur Spannweite der Daten, damit Unterschiede sichtbar werden */
-function heat(v,mn,mx,inv){
-  if(v==null)return 'background:var(--cap);color:var(--mute)';
-  let t=mx>mn?(v-mn)/(mx-mn):.5;if(inv)t=1-t;
-  const S=[[253,244,232],[248,214,150],[238,160,48],[196,104,12],[122,58,8]],x=t*(S.length-1),k=Math.min(S.length-2,Math.floor(x)),f=x-k;
-  const c=S[k].map((a,i)=>Math.round(a+(S[k+1][i]-a)*f));
-  return `background:rgb(${c});color:${t>.62?'#fff':'#33241a'}`;
+/* Eine Farbe, eine Bedeutung: grün = über dem Vergleichswert, rot = darunter, weiß = normal */
+function div(d,range){
+  if(d==null)return 'background:var(--cap);color:var(--mute)';
+  const t=Math.max(-1,Math.min(1,d/(range||1))),a=Math.abs(t),B=[251,248,243],C=t>=0?[120,196,140]:[236,130,112];
+  return `background:rgb(${B.map((b,i)=>Math.round(b+(C[i]-b)*a))});color:#33241a`;
 }
+const LEG=(g,r)=>`<p class="leg"><span><i style="background:rgb(120,196,140)"></i>${g}</span><span><i style="background:rgb(236,130,112)"></i>${r}</span></p>`;
+const rng=a=>Math.max(.5,...a.filter(v=>v!=null).map(Math.abs));
 function personStats(P,ranked){
   return P.map(p=>{
     const sc=ranked.map(b=>({b,v:val(b.id,p.id,'all')})).filter(x=>x.v!=null);
@@ -754,26 +760,9 @@ function persona(pp){
   pp.forEach(x=>{if(title[x.p.id])return;const c=CATS[argmax(x.bias)];give(x,c?(CTITLE[c[2]]||`Der ${c[0]}-Fan`):'Der Allrounder');if(!title[x.p.id])title[x.p.id]=c?`${c[0]}-Liebhaber`:'Der Allrounder'});
   return title;
 }
-/* 2D-Karte: x = wie großzügig, y = wie eigensinnig */
-function mapPlot(pp){
-  const W=340,H=290,l=26,r=330,t=18,bm=264,av=pp.map(x=>x.avg),dv=pp.map(x=>x.dev||0);
-  let a0=Math.min(...av),a1=Math.max(...av),d1=Math.max(...dv,.1);const pa=(a1-a0)*.18||.3;a0-=pa;a1+=pa;
-  const X=v=>l+(v-a0)/(a1-a0)*(r-l),Y=v=>bm-v/(d1*1.2)*(bm-t),mx=X(mean(av)),my=Y(mean(dv));
-  let g=`<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wer ist wie großzügig und wie eigensinnig">
-  <rect x="${l}" y="${t}" width="${r-l}" height="${bm-t}" rx="10" class="mbg"/>
-  <line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${t}" y2="${bm}" class="mln"/><line x1="${l}" x2="${r}" y1="${my.toFixed(1)}" y2="${my.toFixed(1)}" class="mln"/>
-  <text x="${l+8}" y="${t+16}" class="mq">streng &amp; eigen</text><text x="${r-8}" y="${t+16}" class="mq" text-anchor="end">großzügig &amp; eigen</text>
-  <text x="${l+8}" y="${bm-8}" class="mq">streng &amp; im Strom</text><text x="${r-8}" y="${bm-8}" class="mq" text-anchor="end">großzügig &amp; im Strom</text>
-  <text x="${(l+r)/2}" y="${H-6}" class="max" text-anchor="middle">vergibt im Schnitt weniger ← → mehr</text>
-  <text x="10" y="${(t+bm)/2}" class="max" text-anchor="middle" transform="rotate(-90 10 ${(t+bm)/2})">mit der Runde ← → eigensinnig</text>`;
-  const pts=pp.map(x=>({x,cx:X(x.avg),cy:Y(x.dev||0)})).sort((a,b)=>a.cy-b.cy),lab=[];
-  /* fast deckungsgleiche Punkte leicht auseinanderziehen */
-  pts.forEach((o,i)=>{for(let j=0;j<i;j++){const q=pts[j];if(Math.hypot(q.cx-o.cx,q.cy-o.cy)<15){o.cx+=o.cx>=q.cx?13:-13}}});
-  pts.forEach(o=>{let ly=o.cy-13;for(const q of lab)if(Math.abs(q.x-o.cx)<58&&Math.abs(q.y-ly)<14)ly=o.cy+22;lab.push({x:o.cx,y:ly});
-    const anc=o.cx>r-50?'end':o.cx<l+50?'start':'middle';
-    g+=`<circle cx="${o.cx.toFixed(1)}" cy="${o.cy.toFixed(1)}" r="8" fill="${col(o.x.p.c)}" stroke="#fff" stroke-width="2"/><text x="${o.cx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" class="mnm">${esc(o.x.p.name.slice(0,10))}</text>`});
-  return g+'</svg>';
-}
+function pairList(PP,ranked){const out=[];PP.forEach((a,i)=>PP.forEach((b,j)=>{if(j<=i)return;const d=ranked.map(x=>{const u=val(x.id,a.id,'all'),v=val(x.id,b.id,'all');return u!=null&&v!=null?Math.abs(u-v):null}).filter(v=>v!=null);if(d.length)out.push({a,b,d:mean(d)})}));return out.sort((x,y)=>x.d-y.d)}
+function oddList(P,ranked,n){const odd=[];ranked.forEach(b=>CATS.forEach(c=>P.forEach(p=>{const v=val(b.id,p.id,c[2]);if(v==null)return;const o=P.filter(q=>q.id!==p.id).map(q=>val(b.id,q.id,c[2])).filter(v=>v!=null);if(!o.length)return;const m=mean(o);odd.push({p,b,c,v,m,d:v-m})})));
+  odd.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));const r=[],sn={};for(const x of odd){const k=x.p.id+x.b.id;if(sn[k])continue;sn[k]=1;r.push(x);if(r.length===n)break}return r}
 function moreStats(P,B,ranked){
   if(P.length<2||!ranked.length)return '';
   const pp=personStats(P,ranked);if(pp.length<2)return '';
@@ -781,22 +770,24 @@ function moreStats(P,B,ranked){
   let h=`<h2 class="sec">Wer tickt wie</h2><div class="pcs">${pp.map(x=>{const bi=argmax(x.bias),mi=argmin(x.bias),t=title[x.p.id];
     return `<div class="pc"><div class="pch">${dot(x.p.c)}<b>${esc(x.p.name)}</b><span class="num">Ø ${f1(x.avg)}</span></div><div class="pct">${esc(t)}</div><div class="ptag">${esc(TAG[t]||(bi>=0?'achtet besonders auf '+CATS[bi][0]:''))}</div>
     <dl class="pkv">${kv('Abweichung',x.dev!=null?'±'+f1(x.dev)+' vom Rest':'–')}${bi>=0&&x.bias[bi]>.05?kv('Mag',`${esc(CATS[bi][0])} <span class="pos">${sgn(x.bias[bi])}</span>`):''}${mi>=0&&mi!==bi&&x.bias[mi]<-.05?kv('Streng bei',`${esc(CATS[mi][0])} <span class="neg">${sgn(x.bias[mi])}</span>`):''}${kv('Liebling',`${esc(bn(x.top.b))} <span>${f1(x.top.v)}</span>`)}${x.flop&&x.flop!==x.top?kv('Flop',`${esc(bn(x.flop.b))} <span>${f1(x.flop.v)}</span>`):''}</dl></div>`}).join('')}</div>`;
-  if(pp.length>=3)h+=`<h2 class="sec">Die Trinker-Karte</h2><div class="card dpc">${mapPlot(pp)}</div>`;
+  const bars=(arr,get,fmt,mx)=>arr.map(x=>`<div class="pb"><span>${dot(x.p.c)} ${esc(x.p.name)}</span><span class="bar"><i style="width:${Math.max(3,get(x)/mx*100).toFixed(1)}%;background:${col(x.p.c)}"></i></span><b>${fmt(get(x))}</b></div>`).join('');
+  const ga=[...pp].sort((a,b)=>b.avg-a.avg),gd=[...pp].filter(x=>x.dev!=null).sort((a,b)=>b.dev-a.dev);
+  h+=`<div class="aw2"><div class="card"><div class="cardh"><h3>Wer vergibt wie viel</h3><span class="lbl">Ø</span></div>${bars(ga,x=>x.avg,f1,SM())}</div>
+  ${gd.length?`<div class="card"><div class="cardh"><h3>Wer weicht am meisten ab</h3><span class="lbl">±</span></div>${bars(gd,x=>x.dev,f1,Math.max(...gd.map(x=>x.dev),.1))}</div>`:''}</div>`;
   /* Seelenverwandtschaft: mittlere Differenz je Paar */
   const pd=(a,b)=>{const d=ranked.map(x=>{const u=val(x.id,a.id,'all'),v=val(x.id,b.id,'all');return u!=null&&v!=null?Math.abs(u-v):null}).filter(v=>v!=null);return d.length?mean(d):null};
-  const PP=pp.map(x=>x.p),M=PP.map(a=>PP.map(b=>a.id===b.id?null:pd(a,b))),fl=M.flat().filter(v=>v!=null),mn=Math.min(...fl),mx=Math.max(...fl);
+  const PP=pp.map(x=>x.p),M=PP.map(a=>PP.map(b=>a.id===b.id?null:pd(a,b))),fl=M.flat().filter(v=>v!=null),mm=mean(fl),R1=rng(fl.map(v=>v-mm));
   const pairs=[];PP.forEach((a,i)=>PP.forEach((b,j)=>{if(j>i&&M[i][j]!=null)pairs.push({a,b,d:M[i][j]})}));pairs.sort((x,y)=>x.d-y.d);
   if(pairs.length){const f=pairs[0],l=pairs[pairs.length-1];
     h+=`<h2 class="sec">Seelenverwandt?</h2><div class="aw"><div><span class="lbl">Seelenverwandt</span><b>${esc(f.a.name)} &amp; ${esc(f.b.name)}</b><span class="num">±${f1(f.d)}</span></div>${pairs.length>1?`<div><span class="lbl">Wie Kölsch &amp; Alt</span><b>${esc(l.a.name)} &amp; ${esc(l.b.name)}</b><span class="num">±${f1(l.d)}</span></div>`:''}</div>
-    ${PP.length>2?`<div class="scroll" style="margin-top:10px"><table class="heat mat"><thead><tr><th></th>${PP.map(p=>`<th>${esc(p.name.slice(0,5))}</th>`).join('')}</tr></thead><tbody>${PP.map((a,i)=>`<tr><td>${dot(a.c)} ${esc(a.name.slice(0,8))}</td>${PP.map((b,j)=>i===j?'<td class="dg"></td>':`<td style="${heat(M[i][j],mn,mx,true)}">${f1(M[i][j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">Zahl = wie weit zwei im Schnitt auseinanderliegen. Dunkel = am ähnlichsten.</p>`:''}`}
+    ${PP.length>2?`<div class="scroll" style="margin-top:10px"><table class="heat mat"><thead><tr><th></th>${PP.map(p=>`<th>${esc(p.name.slice(0,5))}</th>`).join('')}</tr></thead><tbody>${PP.map((a,i)=>`<tr><td>${dot(a.c)} ${esc(a.name.slice(0,8))}</td>${PP.map((b,j)=>i===j?'<td class="dg"></td>':`<td style="${div(mm-M[i][j],R1)}">${f1(M[i][j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">Zahl = wie weit zwei im Schnitt auseinanderliegen.</p>${LEG('ähnlicher als üblich','unterschiedlicher als üblich')}`:''}`}
   /* Top 5 auffällige Einzelwerte */
-  const odd=[];ranked.forEach(b=>CATS.forEach(c=>P.forEach(p=>{const v=val(b.id,p.id,c[2]);if(v==null)return;const o=P.filter(q=>q.id!==p.id).map(q=>val(b.id,q.id,c[2])).filter(v=>v!=null);if(!o.length)return;const m=mean(o);odd.push({p,b,c,v,m,d:v-m})})));
-  odd.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));const o5=[],sn={};for(const x of odd){const k=x.p.id+x.b.id;if(sn[k])continue;sn[k]=1;o5.push(x);if(o5.length===5)break}
+  const o5=oddList(P,ranked,5);
   if(o5.length)h+=`<h2 class="sec">Top 5 Ausreißer</h2><div class="card odd">${o5.map((x,i)=>`<div class="oddr"><span class="num oddn">${i+1}</span><span class="oddt"><b>${dot(x.p.c)} ${esc(x.p.name)}</b> · ${esc(bn(x.b))}<span class="lbl">${esc(x.c[0])}: ${fv(x.v)} · Rest Ø ${f1(x.m)}</span></span><span class="num oddd ${x.d<0?'neg':''}">${sgn(x.d)}</span></div>`).join('')}</div>`;
   h+=`<h2 class="sec">Wer hat wie bewertet</h2><div class="chips sc">${[['all','Gesamt'],...CATS.map(c=>[c[2],c[0]])].map(([k,l])=>`<button class="chip" data-act="sc:${k}" aria-pressed="${statCat===k}">${esc(l)}</button>`).join('')}</div>
   <div class="card dpc">${dotPlot(ranked,P,CATS.some(c=>c[2]===statCat)?statCat:'all')}<div class="dpleg">${P.map(p=>`<span>${dot(p.c)} ${esc(p.name)}</span>`).join('')}<span><svg width="10" height="8" viewBox="0 0 10 8"><path d="M5 8l4-8H1z" fill="#33241a"/></svg> Schnitt</span></div></div>`;
-  const cf=pp.flatMap(x=>x.cat).filter(v=>v!=null),cmn=Math.min(...cf),cmx=Math.max(...cf);
-  h+=`<h2 class="sec">Geschmacksprofile</h2><div class="scroll"><table class="heat prof"><thead><tr><th></th>${CATS.map(c=>`<th>${esc(c[0].length>7?c[0].slice(0,6)+'.':c[0])}</th>`).join('')}</tr></thead><tbody>${pp.map(x=>`<tr><td>${dot(x.p.c)} ${esc(x.p.name.slice(0,8))}</td>${x.cat.map((v,j)=>`<td style="${heat(v,cmn,cmx)}" class="${j===argmax(x.bias)?'hi':''}">${f1(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">Umrandet: wo die Person im Vergleich zu sich selbst am meisten gibt.</p>`;
+  const R2=rng(pp.flatMap(x=>x.bias));
+  h+=`<h2 class="sec">Geschmacksprofile</h2><div class="scroll"><table class="heat prof"><thead><tr><th></th>${CATS.map(c=>`<th>${esc(c[0].length>7?c[0].slice(0,6)+'.':c[0])}</th>`).join('')}</tr></thead><tbody>${pp.map(x=>`<tr><td>${dot(x.p.c)} ${esc(x.p.name.slice(0,8))}</td>${x.cat.map((v,j)=>`<td style="${div(x.bias[j],R2)}">${f1(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${LEG('gibt hier mehr als sonst','gibt hier weniger als sonst')}`;
   return h;
 }
 
@@ -882,7 +873,7 @@ function confetti(ms){
 }
 const CROWN='<svg class="crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 70L4 18l30 24L60 6l26 36 30-24-6 52z" fill="#f5a300" stroke="#fff6e0" stroke-width="4" stroke-linejoin="round"/><circle cx="60" cy="50" r="7" fill="#d7301f"/><circle cx="30" cy="56" r="5" fill="#fff6e0"/><circle cx="90" cy="56" r="5" fill="#fff6e0"/></svg>';
 function checkShow(){const sh=ev('m:show');if(!sh||typeof sh.id!=='string'||sh.id===showSeen)return;showSeen=sh.id;if(Date.now()-(+sh.at||0)<120000&&$('#fin').hidden)finale()}
-function startShow(){const id=rnd(6);showSeen=id;flushNow();send('m:show',{id,at:Date.now()});finale()}
+function startShow(){if(ev('m:show'))return;const id=rnd(6);showSeen=id;flushNow();send('m:show',{id,at:Date.now()});finale()}
 async function finale(){
   const {ranked}=stats();if(!ranked.length)return;const run=++finRun,fi=$('#fi'),top=ranked.slice(0,3),alive=()=>run===finRun&&!$('#fin').hidden;
   $('#fin').hidden=false;const T=ms=>sleep(RM?Math.min(ms,500):ms);
@@ -890,7 +881,7 @@ async function finale(){
   for(const i of [2,1]){if(!top[i])continue;const b=top[i];fi.innerHTML=`<div class="place"><p class="kick">Platz ${i+1}</p><div class="fp">${pic(b)}</div><h2>${esc(bn(b))}</h2><div class="num s">${f1(b.avg)}</div></div>`;ding();await T(2200);if(!alive())return}
   fi.innerHTML=`<p class="kick">Noch einmal Trommelwirbel …</p>${GL(0,'fillup')}`;drum(2);await T(2100);if(!alive())return;
   const w=top[0],bc=CATS.map((c,j)=>[c[0],w.cat[j]]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1])[0];
-  fi.innerHTML=`<div class="place win">${CROWN}<div class="fp">${pic(w)}</div><p class="kick">Bier des Abends</p><h2>${esc(bn(w))}</h2><div class="num s" id="ws">0,0</div><p class="kick" style="margin-top:8px">${w.cnt} ${w.cnt===1?'Stimme':'Stimmen'}${bc?` · stark in ${esc(bc[0])}`:''}</p><div class="fb"><button class="btn ghost" data-act="fin">Nochmal</button><button class="btn amber" data-act="finClose">Prost!</button></div></div>`;
+  fi.innerHTML=`<div class="place win">${CROWN}<div class="fp">${pic(w)}</div><p class="kick">Bier des Abends</p><h2>${esc(bn(w))}</h2><div class="num s" id="ws">0,0</div><p class="kick" style="margin-top:8px">${w.cnt} ${w.cnt===1?'Stimme':'Stimmen'}${bc?` · stark in ${esc(bc[0])}`:''}</p><div class="fb"><button class="btn amber" data-act="finClose">Prost!</button></div></div>`;
   fanfare();if(!RM)confetti(7000);
   const t0=performance.now(),ws=$('#ws');(function u(t){const k=Math.min(1,(t-t0)/1400);ws.textContent=f1(w.avg*(1-Math.pow(1-k,3)));if(k<1&&alive())requestAnimationFrame(u)})(t0);
 }
@@ -969,14 +960,30 @@ let tt,undoFn=null;function toast(m,ms=2600,lab,fn){const t=$('#toast');t.textCo
 function arm(key,el,fn,lab){if(armed===key){armed=null;if(el.dataset.o!=null){el.innerHTML=el.dataset.o;el.classList.remove('armed');delete el.dataset.o}fn();return}armed=key;el.dataset.o=el.innerHTML;el.textContent=lab||'Sicher? Nochmal tippen';el.classList.add('armed');setTimeout(()=>{if(armed===key){armed=null;if(el.isConnected){el.innerHTML=el.dataset.o;el.classList.remove('armed')}}},3000)}
 async function shareIt(text,url){try{if(navigator.share){await navigator.share(url?{title:'Die große Bierprobe',text,url}:{title:'Die große Bierprobe',text});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url?text+' '+url:text);toast('Kopiert – jetzt in die Gruppe einfügen.')}catch(e){toast('Kopieren ging nicht – Link oben markieren.')}}
-function resultText(){const {ranked}=stats();return '🍺 Die große Bierprobe – Ergebnis\n'+ranked.map((b,i)=>`${i+1}. ${bn(b)} – ${f1(b.avg)}`).join('\n')}
+function resultText(){
+  const {P,ranked}=stats(),S=SM(),L=[],md=['🥇','🥈','🥉'];
+  L.push(`🍺 *Die große Bierprobe* – ${new Date().toLocaleDateString('de-DE')}`,`${P.length} Tester · ${ranked.length} Biere · Wertung 1–${S}`,'');
+  L.push('🏆 *Podium*');ranked.slice(0,3).forEach((b,i)=>L.push(`${md[i]} ${bn(b)} – ${f1(b.avg)}`));
+  if(ranked.length>3){L.push('','📋 *Alle Biere*');ranked.forEach((b,i)=>L.push(`${i+1}. ${bn(b)} – ${f1(b.avg)}${b.sd!=null?` (±${f1(b.sd)})`:''}`))}
+  const cw=CATS.map((c,j)=>{const x=ranked.filter(r=>r.cat[j]!=null).sort((a,b)=>b.cat[j]-a.cat[j])[0];return x?`${c[0]}: ${bn(x)} (${f1(x.cat[j])})`:null}).filter(Boolean);
+  if(cw.length){L.push('','🎖️ *Kategorie-Sieger*',...cw)}
+  const z=ranked.filter(r=>r.sd!=null).sort((a,b)=>b.sd-a.sd)[0];if(z&&z.sd>0)L.push(`⚔️ Zankapfel: ${bn(z)} (±${f1(z.sd)})`);
+  const pp=personStats(P,ranked);
+  if(pp.length>1){const t=persona(pp);L.push('','🧑‍🤝‍🧑 *Wer tickt wie*');pp.forEach(x=>L.push(`${x.p.name} – ${t[x.p.id]} (Ø ${f1(x.avg)}) · Liebling: ${bn(x.top.b)}${x.flop&&x.flop!==x.top?` · Flop: ${bn(x.flop.b)}`:''}`));
+    const pr=pairList(pp.map(x=>x.p),ranked);if(pr.length){L.push(`💞 Seelenverwandt: ${pr[0].a.name} & ${pr[0].b.name} (±${f1(pr[0].d)})`);if(pr.length>1){const l=pr[pr.length-1];L.push(`🍻 Wie Kölsch & Alt: ${l.a.name} & ${l.b.name} (±${f1(l.d)})`)}}
+    const od=oddList(P,ranked,3);if(od.length){L.push('','🤯 *Ausreißer*');od.forEach(x=>L.push(`${x.p.name} gab ${bn(x.b)} bei ${x.c[0]} eine ${fv(x.v)} (Rest Ø ${f1(x.m)})`))}}
+  const notes=[];ranked.forEach(b=>P.forEach(p=>{const r=rating(b.id,p.id);if(r&&r.note)notes.push(`„${r.note}“ – ${p.name} über ${bn(b)}`)}));
+  if(notes.length){L.push('','💬 *Senf des Abends*',...notes.slice(0,6))}
+  const sp=Object.keys(E).filter(k=>k[0]==='s'&&ev(k)).length;if(sp)L.push('',`🎉 ${sp} Superprost${sp===1?'':'s'} verschossen`);
+  return L.join('\n');
+}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const [a,x,y]=el.dataset.act.split(':');
   if(a==='spClose')spClose();
   else if(a==='sp'){if(!me||!spLeft(me))sendSP();else arm('sp',el,sendSP,'Nochmal tippen zum Senden')}
   else if(a==='spb'){const c=spCfg();send('m:sp',{...c,base:Math.max(0,Math.min(5,c.base+(+x)))});toast('Superprosts pro Person geändert – für alle')}
   else if(a==='spd'){const c=spCfg(),d={...c.d};d[x]=Math.max(-5,Math.min(5,(+d[x]||0)+(+y)));send('m:sp',{...c,d});const p=players().find(q=>q.id===x);toast(`${p?p.name:'?'}: jetzt ${spLeft(x)} übrig`)}
-  else if(a==='fin')startShow();
+  else if(a==='fin'){if(ev('m:show'))return;arm('fin',el,startShow,'Nochmal tippen – startet bei allen')}
   else if(a==='finClose'){finRun++;$('#fin').hidden=true;render(true)}
   else if(a==='tab'){flushNow();tabChosen=true;tab=x;lsS(LK('tab'),x);render(true);scrollTo(0,0)}
   else if(a==='me'){me=x;lsS(LK('me'),x);cur='';const p=players().find(q=>q.id===x);toast(`Du bist ${p?p.name:'?'} – auf diesem Handy`);render(true)}
