@@ -220,7 +220,7 @@ input[type=text],textarea{border:1.5px solid var(--line);background:var(--card);
 .blm{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;padding:0;text-align:left;min-height:56px}
 .blm .th{width:52px;height:52px}.blm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 .blo{display:flex;gap:4px;align-items:center}
-.sc{margin-bottom:10px}.sc .chip{min-height:36px;padding:0 12px;font-size:14px}
+
 .dpc{padding:12px 10px}.dp{width:100%;height:auto;display:block}.dpt{font:500 11px Rubik,sans-serif;fill:#8a7766;text-anchor:middle}.dpl{font:500 12px Rubik,sans-serif;fill:#33241a}
 .dpg{stroke:#eee3d3;stroke-width:1}.dpr{stroke:#e9dcc8;stroke-width:8;stroke-linecap:round}.dpm{fill:#33241a}
 .dpleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:8px;color:var(--mute)}.dpleg span{display:inline-flex;align-items:center;gap:5px}
@@ -248,6 +248,10 @@ details.setw>summary::-webkit-details-marker{display:none}details.setw>summary .
 .leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 2px 0}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .aw2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:14px}
 .pb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:6px 0;font-size:14px}.pb>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb .bar{margin:0;height:10px}.pb b{text-align:right;font-variant-numeric:tabular-nums}
+.dpg2{stroke:#f3ebdf;stroke-width:1}
+.sc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px -2px 10px;padding:2px}.sc::-webkit-scrollbar{display:none}
+.sc .chip{flex:none;min-height:32px;padding:0 11px;font-size:13px;border-width:1.5px}
+.chipw .chip{min-height:36px;padding:0 8px 0 12px;font-size:15px}.chipe{min-width:34px;font-size:13px}.chips{gap:6px}
 .cardh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}.cardh h3{font-size:19px;margin:0}
 .set .wrow:first-child{border-top:0}.set .wrow b{font-weight:700}.set .wrow .lbl{font-weight:400}
 .wv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.wv .bar{margin:0;height:8px}.wv b{text-align:right;font-size:14px}
@@ -323,6 +327,11 @@ details.opt{margin-top:18px}details.opt summary{color:var(--ink)}
 .inv{margin-bottom:0}.qr{box-shadow:inset 0 0 0 1px var(--line)}
 .empty{padding:28px 18px}
 .sc{border-radius:24px 24px 0 0}
+</style>
+<style>
+/* letzte, kompakte Überschreibungen */
+.chips{gap:6px}.chipw .chip{min-height:34px;padding:0 6px 0 11px;font-size:15px;gap:6px}.chipe{min-width:30px;font-size:12px}
+.chip i{width:11px;height:11px}
 </style>
 </head>
 <body>
@@ -577,7 +586,7 @@ function setupV(){
   if(P.length&&B.length)h+=`<button class="btn big" style="margin-top:18px" data-act="tab:rate">Los geht's – bewerten</button>`;
   const HP=players(true).filter(x=>x.hid),HB=beers(true).filter(x=>x.hid);
   const S0=sets(),seg=(act,cur,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}:${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
-  h+=`<details class="setw" data-k="set"><summary><span class="sec">Einstellungen</span><span class="lbl">gelten für alle</span></summary>
+  h+=`<h2 class="sec">Einstellungen</h2>
   <div class="card set">
   <div class="wrow"><b>Ablauf</b>${seg('flow',S0.flow==='free'?'free':'together',[['together','gemeinsam'],['free','frei']])}</div>
   <div class="wrow"><b>Kronkorken</b>${seg('scale',SM()===10?'10':'5',[['5','1–5'],['10','1–10']])}</div>
@@ -595,7 +604,6 @@ function setupV(){
   h+=`<div class="card" style="margin-top:10px"><div class="cardh"><h3>Superprosts</h3><span class="lbl">übrig</span></div>
   <div class="wrow"><b>Pro Person</b><div class="ctr"><button data-act="spb:-1" aria-label="weniger">−</button><span>${spc.base}</span><button data-act="spb:1" aria-label="mehr">+</button></div></div>
   ${P.map(p=>`<div class="wrow"><span>${dot(p.c)} ${esc(p.name)} <span class="lbl">· ${spUsed(p.id)} benutzt</span></span><div class="ctr"><button data-act="spd:${p.id}:-1" aria-label="einen weg">−</button><span>${spLeft(p.id)}</span><button data-act="spd:${p.id}:1" aria-label="einen dazu">+</button></div></div>`).join('')}</div>`;
-  h+='</details>';
   const HC=cats(true).filter(c=>c[3]);
   if(HP.length||HB.length||HC.length)h+=`<details class="opt" data-k="hid"><summary>Ausgeblendet (${HP.length+HB.length+HC.length}) – zurückholen</summary>${[...HB.map(x=>['b',x.id,'#'+x.nr+' '+bn(x)]),...HP.map(x=>['p',x.id,x.name]),...HC.map(c=>['c',c[2],'Kategorie: '+c[0]])].map(([k,id,nm])=>`<div class="hidl"><span>${esc(nm)}</span><button class="btn ghost" style="min-height:44px" data-act="unhide:${k}:${id}">Zurückholen</button></div>`).join('')}</details>`;
   const ago=t=>!t?'–':(Date.now()-t)<60000?`vor ${Math.round((Date.now()-t)/1000)} s`:`vor ${Math.round((Date.now()-t)/60000)} min`;
@@ -654,7 +662,7 @@ function rateV(){
   const b=B.find(x=>x.id===cur),r=rating(cur,me),s=sArr(r),sc=rScore(r),idx=B.indexOf(b),last=idx===B.length-1,sk=skipped(cur,me),T=tog(),st=rnd0();
   h+=`<div class="stripbar"><span class="lbl"><b>${T?`Runde ${Math.min(st.seen.size+1,B.length)} von ${B.length}`:'Frei wählen'}</b></span><button class="ed" data-act="pick"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Alle</button></div><div class="strip">${B.map(x=>`<button data-act="${T&&!st.ok(x.id)?'lock':'go'}:${x.id}" aria-current="${x.id===cur}" class="${T&&!st.ok(x.id)?'lock':full(rating(x.id,me))?'done':skipped(x.id,me)?'skip':''}" aria-label="Bier ${x.nr}">${pic(x)}<span class="ok"></span><span class="n">#${x.nr}</span></button>`).join('')}</div>`;
   const ce=canEdit(cur,st),rv=reveal(cur,P,st),pick=(cid,v)=>P.filter(p=>Math.round(nv(toObj((rating(cur,p.id)||{}).s),cid))===v);
-  h+=`<div class="card rc ${ce?'':'ro'}"><div class="rh2"><button class="ph" data-act="edit:${b.id}" aria-label="Bier bearbeiten">${pic(b)}<span class="nr">#${b.nr}</span></button><div class="rmid"><h2 class="bname">${esc(bn(b))}</h2><button class="linkbtn" data-act="edit:${b.id}">${b.name?'bearbeiten':'Namen geben'}</button>${ce?'':'<span class="lockt">gesperrt – nur ansehen</span>'}</div><div class="gbox">${GL((sc||0)/SM())}<div class="score num">${f1(sc)}</div><span class="lbl">von ${SM()}</span></div></div>
+  h+=`<div class="card rc ${ce?'':'ro'}"><div class="rh2"><button class="ph" data-act="edit:${b.id}" aria-label="Bier bearbeiten">${pic(b)}<span class="nr">#${b.nr}</span></button><div class="rmid"><h2 class="bname">${esc(bn(b))}</h2><button class="linkbtn" data-act="edit:${b.id}">${b.name?'bearbeiten':'Namen geben'}</button></div><div class="gbox">${GL((sc||0)/SM())}<div class="score num">${f1(sc)}</div><span class="lbl">von ${SM()}</span></div></div>
   ${rv?`<div class="rvsum" data-k="rv">${P.map(p=>{const x=rScore(rating(cur,p.id));return `<span class="rvp">${dot(p.c)}${esc(p.name)} <b>${skipped(cur,p.id)?'–':f1(x)}</b></span>`}).join('')}<span class="rvp avg">Ø <b>${f1(avgOf(cur,P))}</b></span></div>`:''}
   ${sk?`<div class="skipbox" data-k="sk">Übersprungen.${ce?' <button class="linkbtn" data-act="skip">Doch bewerten</button>':''}</div>`:''}
   ${CATS.map((c,i)=>`<div class="crit" data-k="${c[2]}"><div class="ct"><span><b>${esc(c[0])}</b> <span class="lbl">${esc(c[1])}</span></span><span class="vw">${word(s[i])}</span></div><div class="caps ${rv?'rv':''}">${Array.from({length:SM()},(_,k)=>k+1).map(v=>`<button data-act="rate:${c[2]}:${v}" class="${v<=Math.round(s[i])?'on':''} ${v===Math.round(s[i])?'sel':''}" aria-pressed="${v===Math.round(s[i])}" aria-label="${esc(c[0])}: ${v} von 5" ${ce?'':'disabled'}>${capSvg(v)}${rv?`<span class="cdots">${pick(c[2],v).map(p=>`<i style="background:${col(p.c)}"></i>`).join('')}</span>`:''}</button>`).join('')}</div></div>`).join('')}
@@ -703,7 +711,7 @@ function rankV(){
   const top=ranked.slice(0,3);
   h+=`<div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod p${i+1}"><div class="pp">${pic(top[i])}</div><b>${esc(bn(top[i]))}</b><span class="num sv">${f1(top[i].avg)}</span><div class="base">${i+1}</div></div>`:'<div></div>').join('')}</div>`;
   h+=shown?`<button class="btn amber big" data-act="result">Ergebnis in die Gruppe teilen</button>`:`<button class="btn amber big" data-act="fin">Siegerehrung starten</button>`;
-  h+=`<h2 class="sec">Alle Biere</h2>`+ranked.map((b,i)=>`<details class="rk" data-k="${b.id}"><summary><span class="num rkn">${i+1}</span><span class="th">${pic(b)}</span><span class="rkm"><b>${esc(bn(b))}</b><span class="bar"><i style="width:${b.avg/SM()*100}%"></i></span></span><span class="num rks">${f1(b.avg)}<small>${b.cnt} ${b.cnt===1?'Stimme':'Stimmen'}</small></span></summary><div class="rkd">${CATS.map((c,j)=>`<div class="cr"><span>${esc(c[0])}</span><span class="bar"><i style="width:${(b.cat[j]||0)/SM()*100}%"></i></span><span>${f1(b.cat[j])}</span></div>`).join('')}<button class="btn ghost" style="min-height:44px;margin-top:10px" data-act="rateB:${b.id}">Meine Wertung ansehen/ändern</button><ul class="tl">${b.per.map(x=>`<li>${dot(x.p.c)} <b>${esc(x.p.name)}</b>: ${f1(rScore(x.r))}${x.r.note?`<q>${esc(x.r.note)}</q>`:''}</li>`).join('')}</ul></div></details>`).join('');
+  h+=`<h2 class="sec">Alle Biere</h2>`+ranked.map((b,i)=>`<details class="rk" data-k="${b.id}"><summary><span class="num rkn">${i+1}</span><span class="th">${pic(b)}</span><span class="rkm"><b>${esc(bn(b))}</b><span class="bar"><i style="width:${b.avg/SM()*100}%"></i></span></span><span class="num rks">${f1(b.avg)}</span></summary><div class="rkd">${CATS.map((c,j)=>`<div class="cr"><span>${esc(c[0])}</span><span class="bar"><i style="width:${(b.cat[j]||0)/SM()*100}%"></i></span><span>${f1(b.cat[j])}</span></div>`).join('')}<button class="btn ghost" style="min-height:44px;margin-top:10px" data-act="rateB:${b.id}">Meine Wertung ansehen/ändern</button><ul class="tl">${b.per.map(x=>`<li>${dot(x.p.c)} <b>${esc(x.p.name)}</b>: ${f1(rScore(x.r))}${x.r.note?`<q>${esc(x.r.note)}</q>`:''}</li>`).join('')}</ul></div></details>`).join('');
   const rest=rows.filter(r=>r.avg==null);if(rest.length)h+=`<p class="hint">Noch ohne Wertung: ${rest.map(r=>esc(bn(r))).join(', ')}</p>`;
   h+=moreStats(P,B,ranked);
   const aw=[];
@@ -723,6 +731,7 @@ function val(bid,pid,cid){const r=rating(bid,pid);if(!r||skipped(bid,pid))return
 function dotPlot(rows,P,cid){
   const S=SM(),W=340,L=108,Rr=330,top=24,rh=32,H=top+rows.length*rh+4,X=v=>(L+(v-1)/(S-1)*(Rr-L)).toFixed(1);
   let g=`<svg class="dp" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wer hat wie bewertet">`;
+  if(S===5)for(let v=1.5;v<5;v++)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top-2}" y2="${H-2}" class="dpg2"/>`;
   for(let v=1;v<=S;v++)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${top-6}" y2="${H-2}" class="dpg"/><text x="${X(v)}" y="13" class="dpt">${v}</text>`;
   rows.forEach((b,i)=>{const y=top+i*rh+rh/2,vs=P.map(p=>({p,v:val(b.id,p.id,cid)})).filter(x=>x.v!=null),nm=bn(b);
     g+=`<text x="0" y="${y+4}" class="dpl">${esc(nm.length>15?nm.slice(0,14)+'…':nm)}</text>`;
@@ -784,8 +793,7 @@ function moreStats(P,B,ranked){
   /* Top 5 auffällige Einzelwerte */
   const o5=oddList(P,ranked,5);
   if(o5.length)h+=`<h2 class="sec">Top 5 Ausreißer</h2><div class="card odd">${o5.map((x,i)=>`<div class="oddr"><span class="num oddn">${i+1}</span><span class="oddt"><b>${dot(x.p.c)} ${esc(x.p.name)}</b> · ${esc(bn(x.b))}<span class="lbl">${esc(x.c[0])}: ${fv(x.v)} · Rest Ø ${f1(x.m)}</span></span><span class="num oddd ${x.d<0?'neg':''}">${sgn(x.d)}</span></div>`).join('')}</div>`;
-  h+=`<h2 class="sec">Wer hat wie bewertet</h2><div class="chips sc">${[['all','Gesamt'],...CATS.map(c=>[c[2],c[0]])].map(([k,l])=>`<button class="chip" data-act="sc:${k}" aria-pressed="${statCat===k}">${esc(l)}</button>`).join('')}</div>
-  <div class="card dpc">${dotPlot(ranked,P,CATS.some(c=>c[2]===statCat)?statCat:'all')}<div class="dpleg">${P.map(p=>`<span>${dot(p.c)} ${esc(p.name)}</span>`).join('')}<span><svg width="10" height="8" viewBox="0 0 10 8"><path d="M5 8l4-8H1z" fill="#33241a"/></svg> Schnitt</span></div></div>`;
+  h+=`<h2 class="sec">Wer hat wie bewertet</h2><div class="card dpc"><div class="sc">${[['all','Gesamt'],...CATS.map(c=>[c[2],c[0]])].map(([k,l])=>`<button class="chip" data-act="sc:${k}" aria-pressed="${statCat===k}">${esc(l)}</button>`).join('')}</div>${dotPlot(ranked,P,CATS.some(c=>c[2]===statCat)?statCat:'all')}<div class="dpleg">${P.map(p=>`<span>${dot(p.c)} ${esc(p.name)}</span>`).join('')}<span><svg width="10" height="8" viewBox="0 0 10 8"><path d="M5 8l4-8H1z" fill="#33241a"/></svg> Schnitt</span></div></div>`;
   const R2=rng(pp.flatMap(x=>x.bias));
   h+=`<h2 class="sec">Geschmacksprofile</h2><div class="scroll"><table class="heat prof"><thead><tr><th></th>${CATS.map(c=>`<th>${esc(c[0].length>7?c[0].slice(0,6)+'.':c[0])}</th>`).join('')}</tr></thead><tbody>${pp.map(x=>`<tr><td>${dot(x.p.c)} ${esc(x.p.name.slice(0,8))}</td>${x.cat.map((v,j)=>`<td style="${div(x.bias[j],R2)}">${f1(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${LEG('gibt hier mehr als sonst','gibt hier weniger als sonst')}`;
   return h;
@@ -834,7 +842,7 @@ async function saveSheet(again){
     else if(sMode==='c'){
       const hint=$('#fH').value.trim().slice(0,50),c=catCfg(),l=c.l.map(x=>({...x})),w={...c.w};
       if(editId){const k=l.find(x=>x.id===editId);if(k&&nm){k.n=nm.slice(0,30);k.h=hint;send('m:cats',{l,w})}}
-      else if(nm){const id='c'+rnd(5);CATS.forEach(k=>w[k[2]]=wRaw(k[2]));w[id]=50;l.push({id,n:nm.slice(0,30),h:hint});send('m:cats',{l,w});toast(`„${nm}“ ist neu – für alle`);if(again){saving=false;openSheet('c');render(true);return}}
+      else if(nm){const id='c'+rnd(5);CATS.forEach(k=>w[k[2]]=wRaw(k[2]));w[id]=50;l.push({id,n:nm.slice(0,30),h:hint});send('m:cats',{l,w});toast(`„${nm}“ ist neu`);if(again){saving=false;openSheet('c');render(true);return}}
     }
     else{
       if(!editId&&!nm&&!pendFile){closeSheet();render(true);return}
@@ -881,7 +889,7 @@ async function finale(){
   for(const i of [2,1]){if(!top[i])continue;const b=top[i];fi.innerHTML=`<div class="place"><p class="kick">Platz ${i+1}</p><div class="fp">${pic(b)}</div><h2>${esc(bn(b))}</h2><div class="num s">${f1(b.avg)}</div></div>`;ding();await T(2200);if(!alive())return}
   fi.innerHTML=`<p class="kick">Noch einmal Trommelwirbel …</p>${GL(0,'fillup')}`;drum(2);await T(2100);if(!alive())return;
   const w=top[0],bc=CATS.map((c,j)=>[c[0],w.cat[j]]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1])[0];
-  fi.innerHTML=`<div class="place win">${CROWN}<div class="fp">${pic(w)}</div><p class="kick">Bier des Abends</p><h2>${esc(bn(w))}</h2><div class="num s" id="ws">0,0</div><p class="kick" style="margin-top:8px">${w.cnt} ${w.cnt===1?'Stimme':'Stimmen'}${bc?` · stark in ${esc(bc[0])}`:''}</p><div class="fb"><button class="btn amber" data-act="finClose">Prost!</button></div></div>`;
+  fi.innerHTML=`<div class="place win">${CROWN}<div class="fp">${pic(w)}</div><p class="kick">Bier des Abends</p><h2>${esc(bn(w))}</h2><div class="num s" id="ws">0,0</div>${bc?`<p class="kick" style="margin-top:8px">stark in ${esc(bc[0])}</p>`:''}<div class="fb"><button class="btn amber" data-act="finClose">Prost!</button></div></div>`;
   fanfare();if(!RM)confetti(7000);
   const t0=performance.now(),ws=$('#ws');(function u(t){const k=Math.min(1,(t-t0)/1400);ws.textContent=f1(w.avg*(1-Math.pow(1-k,3)));if(k<1&&alive())requestAnimationFrame(u)})(t0);
 }
@@ -893,7 +901,7 @@ function catHide(id,hid){
 }
 function openPick(){
   const B=beers();$('#pkL').innerHTML=B.map(b=>{const r=rating(b.id,me),sc=rScore(r),st=skipped(b.id,me)?'übersprungen':sc==null?'offen':full(r)?`deine ${f1(sc)}`:`angefangen · ${f1(sc)}`;
-    const T=tog(),st0=rnd0(),fut=T&&!st0.ok(b.id),st2=fut?'kommt noch · antippen = als Nächstes für alle':T&&st0.b&&b.id===st0.b.id?'aktuelle Runde · '+st:st;
+    const T=tog(),st0=rnd0(),fut=T&&!st0.ok(b.id),st2=fut?'kommt noch · antippen = als Nächstes':T&&st0.b&&b.id===st0.b.id?'aktuelle Runde · '+st:st;
     return `<button class="pkr ${fut?'fut':''}" data-act="${fut?'pkJump':'pkGo'}:${b.id}" aria-current="${b.id===cur}"><span class="th">${pic(b)}</span><span class="rkm"><b>#${b.nr} ${esc(bn(b))}</b><span class="lbl">${st2}</span></span><span class="num">${sc==null?'':f1(sc)}</span></button>`}).join('');
   $('#pk').hidden=false;
 }
@@ -918,7 +926,7 @@ function spIn(k){if(spSeen.has(k))return;spSeen.add(k);const v=ev(k);if(!v||Date
 function spNext(){const x=spQ.shift();if(!x){spOn=0;return}spOn=1;superprost(x)}
 function sendSP(){
   if(!me){toast('Erst oben bei „Bewerten“ deinen Namen wählen.');return}
-  if(!spLeft(me)){toast('Dein Superprost ist verbraucht. Kulanz gibt\'s in den Einstellungen 😉');return}
+  if(!spLeft(me)){toast('Superprost aufgebraucht');return}
   const k='s:'+rnd(8);spSeen.add(k);const v={p:me,at:Date.now(),seed:Math.floor(Math.random()*1e9)};send(k,v);spQ.unshift({k,...v});if(!spOn)spNext();
 }
 function superprost(x){
@@ -981,7 +989,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const [a,x,y]=el.dataset.act.split(':');
   if(a==='spClose')spClose();
   else if(a==='sp'){if(!me||!spLeft(me))sendSP();else arm('sp',el,sendSP,'Nochmal tippen zum Senden')}
-  else if(a==='spb'){const c=spCfg();send('m:sp',{...c,base:Math.max(0,Math.min(5,c.base+(+x)))});toast('Superprosts pro Person geändert – für alle')}
+  else if(a==='spb'){const c=spCfg();send('m:sp',{...c,base:Math.max(0,Math.min(5,c.base+(+x)))});toast('Superprosts pro Person geändert')}
   else if(a==='spd'){const c=spCfg(),d={...c.d};d[x]=Math.max(-5,Math.min(5,(+d[x]||0)+(+y)));send('m:sp',{...c,d});const p=players().find(q=>q.id===x);toast(`${p?p.name:'?'}: jetzt ${spLeft(x)} übrig`)}
   else if(a==='fin'){if(ev('m:show'))return;arm('fin',el,startShow,'Nochmal tippen – startet bei allen')}
   else if(a==='finClose'){finRun++;$('#fin').hidden=true;render(true)}
@@ -995,7 +1003,7 @@ document.addEventListener('click',e=>{
   else if(a==='forceNext')arm('fn',el,nextRound,'Sicher? Nochmal');
   else if(a==='lock')toast('Kommt noch – erst wenn alle so weit sind. Reihenfolge ändern: oben „Alle“.',4000);
   else if(a==='pkJump'){arm('pj'+x,el,()=>{$('#pk').hidden=true;jumpTo(x)},'Nochmal tippen = alle wechseln zu diesem Bier')}
-  else if(a==='flow'){send('m:settings',{...sets(),flow:x});toast(x==='free'?'Frei: jeder in seinem Tempo – für alle':'Gemeinsam: alle auf demselben Bier – für alle')}
+  else if(a==='flow'){send('m:settings',{...sets(),flow:x});toast(x==='free'?'Frei: jeder in seinem Tempo':'Gemeinsam: alle auf demselben Bier')}
   else if(a==='step'){flushNow();const B=beers(),i=B.findIndex(b=>b.id===cur)+(+x);if(i>=B.length){tab='rank';lsS(LK('tab'),'rank')}else if(i>=0){cur=B[i].id;lsS(LK('cur'),cur)}render(true);scrollTo({top:0,behavior:RM?'auto':'smooth'})}
   else if(a==='many'){tabChosen=true;$('#fMany').click()}
   else if(a==='newBeer'){tabChosen=true;openSheet('b')}
@@ -1014,10 +1022,10 @@ document.addEventListener('click',e=>{
   else if(a==='catEdit'){catEd=true;wD={};CATS.forEach(c=>wD[c[2]]=wRaw(c[2]));render(true)}
   else if(a==='catCancel'){catEd=false;wD={};render(true)}
   else if(a==='wd'){wD[x]=Math.max(0,Math.min(100,(wD[x]??wRaw(x))+(+y)));render(true)}
-  else if(a==='catSave'){const c=catCfg(),w={...c.w};Object.keys(wD).forEach(k=>w[k]=wD[k]);send('m:cats',{l:c.l,w});catEd=false;wD={};toast('Gewichtung gespeichert – für alle')}
-  else if(a==='editp'){send('m:settings',{...sets(),edit:x});toast(x==='open'?'Frühere Biere dürfen geändert werden – für alle':'Frühere Biere gesperrt – für alle')}
+  else if(a==='catSave'){const c=catCfg(),w={...c.w};Object.keys(wD).forEach(k=>w[k]=wD[k]);send('m:cats',{l:c.l,w});catEd=false;wD={};toast('Gewichtung gespeichert')}
+  else if(a==='editp'){send('m:settings',{...sets(),edit:x});toast(x==='open'?'Frühere Biere dürfen geändert werden':'Frühere Biere gesperrt')}
   else if(a==='scale'){send('m:settings',{...sets(),scale:+x});toast(`Wertung jetzt 1–${x} – bisherige werden umgerechnet`)}
-  else if(a==='reveal'){send('m:settings',{...sets(),reveal:x==='1'});toast(x==='1'?'Nach jeder Runde siehst du alle Wertungen – für alle':'Wertungen bleiben bis zum Schluss geheim – für alle')}
+  else if(a==='reveal'){send('m:settings',{...sets(),reveal:x==='1'});toast(x==='1'?'Nach jeder Runde siehst du alle Wertungen':'Wertungen bleiben bis zum Schluss geheim')}
   else if(a==='reconn'){reconnect();toast('Verbinde neu …');setTimeout(()=>render(true),1500)}
   else if(a==='resync'){lastId='';lsS(LK('lid'),'');reconnect();toast('Lade alles neu …');setTimeout(()=>render(true),2500)}
   else if(a==='addC'){if(cats(true).length>=12){toast('Maximal 12 Kategorien.');return}openSheet('c')}
@@ -1026,7 +1034,7 @@ document.addEventListener('click',e=>{
   else if(a==='pick')openPick();
   else if(a==='pkClose')$('#pk').hidden=true;
   else if(a==='pkGo'||a==='rateB'){flushNow();$('#pk').hidden=true;cur=x;lsS(LK('cur'),x);tab='rate';tabChosen=true;lsS(LK('tab'),'rate');render(true);scrollTo(0,0)}
-  else if(a==='live'){send('m:settings',{...sets(),live:x==='1'});toast(x==='1'?'Zwischenstand sichtbar – für alle':'Ergebnisse erst bei der Siegerehrung – für alle')}
+  else if(a==='live'){send('m:settings',{...sets(),live:x==='1'});toast(x==='1'?'Zwischenstand sichtbar':'Ergebnisse erst bei der Siegerehrung')}
   else if(a==='reset')arm('reset',el,()=>{flushNow();location.hash='bp-'+rnd(12)});
   else if(a==='share')shareIt('Komm an den Tisch – bewerte mit! 🍺',link());
   else if(a==='result')shareIt(resultText());
