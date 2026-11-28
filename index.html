@@ -114,10 +114,10 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
 .sheet{position:fixed;inset:0;z-index:40;display:grid;align-items:end}.sheet[hidden]{display:none}
 .sbg{position:absolute;inset:0;background:rgba(20,12,7,.55)}
 .sc{position:relative;background:var(--card);border-radius:28px 28px 0 0;padding:20px max(5vw,16px) calc(20px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto;animation:up .3s ease-out;max-height:92vh;overflow:auto}
-@keyframes up{from{transform:translateY(60%)}}
+@keyframes up{from{transform:translateY(60%)}}@keyframes tin{from{opacity:0;margin-top:-20px}}
 .pick{display:grid;place-items:center;aspect-ratio:4/3;max-height:42vh;width:100%;border-radius:20px;background:var(--cap);overflow:hidden;margin:12px 0;cursor:pointer;border:3px dashed var(--capr);text-align:center;font-weight:700;color:var(--mute)}
 .pick img{width:100%;height:100%;object-fit:cover}.sbtn{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:14px}
-.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:60;font-weight:500;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));box-shadow:0 8px 24px rgba(0,0,0,.25);animation:tin .25s ease-out;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:60;font-weight:500;max-width:90vw;text-align:center}
 #fin{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 35%,#5a3212,#1a0e06 70%);color:#fff6e0;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}#fin[hidden]{display:none}
 #conf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fi{position:relative;max-width:520px;width:100%}.kick{font-size:20px;opacity:.85;margin:0 0 14px}
@@ -139,6 +139,16 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
 .inv h3{font-size:24px;margin-bottom:4px}.link{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:6px 0 10px;user-select:all}
 @media(max-width:380px){.inv{grid-template-columns:1fr;text-align:center}.qr{margin:0 auto}}
 .newme{margin-top:12px}
+.bnrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:16px 0 2px}.bnrow .bname{margin:0}
+.ed{flex:none;border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.ed svg,.linkbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.linkbtn{border:0;background:none;color:var(--mute);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
+.skipb{display:block;margin:6px auto 0}.skipbox{margin-top:10px;padding:10px 14px;border-radius:14px;background:var(--cap);font-weight:500}
+.strip .skip{opacity:.45}.strip .skip .n{text-decoration:line-through}
+.toast .linkbtn{color:var(--amber);min-height:32px;margin-left:8px}
+.pres{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.pres button{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;font-size:14px}.pres button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--stout)}
+.hidl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
+.opt h3{font-size:20px;margin:18px 0 4px}
 </style>
 </head>
 <body>
@@ -157,9 +167,9 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
   <div class="sbg" data-act="closeSheet"></div>
   <form class="sc" id="bf">
     <h2 id="sT" style="font-size:28px">Bier</h2>
-    <label class="pick"><input type="file" accept="image/*" id="f1" class="vh"><span id="pickIn"></span></label>
-    <label><span class="lbl">Name (darf auch leer bleiben)</span><input type="text" id="fN" autocomplete="off" maxlength="50" enterkeyhint="done"></label>
-    <div class="sbtn"><button type="button" class="btn ghost" data-act="delBeer" id="delB">Löschen</button><button type="submit" class="btn amber big" id="saveB">Passt so</button></div>
+    <div id="pickW"><label class="pick"><input type="file" accept="image/*" id="f1" class="vh"><span id="pickIn"></span></label><button type="button" class="linkbtn" data-act="noPhoto" id="noPh" style="margin-top:-8px">Foto entfernen</button></div>
+    <label><span class="lbl" id="nL">Name</span><input type="text" id="fN" autocomplete="off" maxlength="50" enterkeyhint="done"></label>
+    <div class="sbtn"><button type="button" class="btn ghost" data-act="sheetAlt" id="altB">Ausblenden</button><button type="submit" class="btn amber big" id="saveB">Speichern</button></div>
   </form>
 </div>
 <input type="file" accept="image/*" multiple id="fMany" class="vh">
@@ -169,6 +179,7 @@ td{text-align:center;padding:8px 4px;border-radius:8px;font-weight:700;white-spa
 <script>
 {
 const CATS=[["Farbe","Wie sieht's im Glas aus?"],["Flaschendesign","Etikett, Form, Haptik"],["Geschmack","Das Wichtigste"],["Schaum & Kohlensäure","Krone und Spritzigkeit"],["Mundgefühl","Körper, Textur, Abgang"],["Wiederholbarkeit","Würdest du's nochmal trinken?"]];
+const PRE=[['Alle gleich',[1,1,1,1,1,1]],['Geschmack ×2',[1,1,2,1,1,1]],['Nur was im Glas ist',[1,0,2,1,1,1]],['Profi-Gaumen',[1,0,3,2,2,2]]];
 const WORDS=["–","Plörre","Naja","Solide","Lecker","Göttlich"];
 const COLORS=["#d7301f","#f5a300","#2f6fd6","#8a4fd1","#1f9e8a","#e0559b","#7a4a22","#ff7a1a","#3b8fb0","#b33a6b"];
 const NT='https://ntfy.sh/';
@@ -195,8 +206,10 @@ let net='conn',pending=false,armed=null,editId=null,pendFile=null,saving=false,f
 /* ---------- Abgeleiteter Zustand ---------- */
 const KRE=/^(p|b|r):[a-z0-9]{4,30}$|^m:(settings|show)$/;
 const ev=k=>E[k]&&E[k].v&&typeof E[k].v==='object'?E[k].v:null;
-function players(){return Object.keys(E).filter(k=>k[0]==='p'&&ev(k)&&typeof E[k].v.name==='string').map(k=>({id:k.slice(2),name:E[k].v.name.slice(0,40),c:E[k].v.c,t:+E[k].v.t||E[k].t})).sort((a,b)=>a.t-b.t)}
-function beers(){return Object.keys(E).filter(k=>k[0]==='b'&&ev(k)).map(k=>{const v=E[k].v;return {id:k.slice(2),name:typeof v.name==='string'?v.name.slice(0,50):'',nr:Math.max(1,Math.min(999,+v.nr||1)),img:v.img}}).sort((a,b)=>a.nr-b.nr||(a.id<b.id?-1:1))}
+const byT=(a,b)=>a.t-b.t||(a.id<b.id?-1:1);
+function players(all){return Object.keys(E).filter(k=>k[0]==='p'&&ev(k)&&typeof E[k].v.name==='string').map(k=>{const v=E[k].v;return {id:k.slice(2),name:v.name.slice(0,40),c:v.c,t:+v.t||E[k].t,hid:!!v.hid}}).sort(byT).filter(p=>all||!p.hid)}
+/* Nummer = Position in der Anlege-Reihenfolge (inkl. ausgeblendeter) – überall gleich, keine Doppelten */
+function beers(all){return Object.keys(E).filter(k=>k[0]==='b'&&ev(k)).map(k=>{const v=E[k].v;return {id:k.slice(2),name:typeof v.name==='string'?v.name.slice(0,50):'',t:+v.t||+v.nr||E[k].t,img:v.img,hid:!!v.hid}}).sort(byT).map((b,i)=>({...b,nr:i+1})).filter(b=>all||!b.hid)}
 const RV=pid=>ev('r:'+pid)||{};
 function rating(bid,pid){const v=RV(pid),s=v.m&&Array.isArray(v.m[bid])?v.m[bid]:null,n=v.n&&typeof v.n[bid]==='string'?v.n[bid]:'';return s||n?{s,note:n}:null}
 const sets=()=>ev('m:settings')||{};
@@ -204,6 +217,8 @@ const W=()=>{const w=sets().w;return Array.isArray(w)&&w.length===6&&w.some(x=>+
 const sArr=r=>CATS.map((_,i)=>{const v=+(r&&Array.isArray(r.s)?r.s[i]:0);return v>=1&&v<=5?Math.round(v):0});
 function rScore(r){if(!r)return null;const w=W(),s=sArr(r);let a=0,b=0;s.forEach((v,i)=>{if(v){a+=v*w[i];b+=w[i]}});return b?a/b:null}
 const full=r=>!!r&&sArr(r).every(Boolean);
+const skipped=(bid,pid)=>{const x=RV(pid).x;return !!(x&&x[bid])};
+const done=(bid,pid)=>full(rating(bid,pid))||skipped(bid,pid);
 function stats(){
   const P=players(),B=beers();
   const rows=B.map(b=>{
@@ -269,10 +284,10 @@ const link=()=>location.href.split('#')[0]+'#'+topic;
 
 /* ---------- Rendern ---------- */
 function head(){
-  const P=players(),B=beers();let done=0;for(const b of B)for(const p of P)if(full(rating(b.id,p.id)))done++;
+  const P=players(),B=beers();let dn=0;for(const b of B)for(const p of P)if(done(b.id,p.id))dn++;
   const wait=out.size+Object.keys(tm).length;
   const st={live:['','Live'],conn:['','Verbinde …'],off:['warn','Offline – wird nachgeschickt'],slow:['warn','Kurz gebremst …'],quota:['warn','Sync-Tageslimit erreicht']}[net]||['',''];
-  $('#sub').innerHTML=`<span class="pill">${B.length} Biere</span><span class="pill">${P.length} Tester</span>${B.length&&P.length?`<span class="pill">${done}/${B.length*P.length} bewertet</span>`:''}<span class="pill ${st[0]}"><i></i>${st[1]}${wait&&net==='live'?' · sendet …':''}</span>`;
+  $('#sub').innerHTML=`<span class="pill">${B.length} Biere</span><span class="pill">${P.length} Tester</span>${B.length&&P.length?`<span class="pill">${dn}/${B.length*P.length} durch</span>`:''}<span class="pill ${st[0]}"><i></i>${st[1]}${wait&&net==='live'?' · sendet …':''}</span>`;
 }
 function render(force){
   head();
@@ -295,18 +310,23 @@ function setupV(){
   const P=players(),B=beers(),w=W(),hide=!!sets().hide;
   let h=`<div class="card inv"><div class="qr" id="qr">${GL(.6)}</div><div><h3>Alle an den Tisch</h3><p class="hint" style="margin:0">QR scannen oder Link schicken. Keine App, kein Konto.</p><div class="link">${esc(link())}</div><button class="btn amber" data-act="share">Link teilen</button></div></div>`;
   h+=`<h2 class="sec">Wer trinkt mit?</h2><form id="addP" class="row"><input type="text" id="pN" placeholder="Name eintippen, Enter" autocomplete="off" maxlength="40" enterkeyhint="send"><button class="btn amber">Dazu</button></form><p class="hint">Mehrere auf einmal: „Anna, Ben, Chris“. Oder jeder trägt sich selbst am eigenen Handy ein.</p>`;
-  h+=`<div class="chips" style="margin-top:12px">${P.map(p=>`<button class="chip" data-act="delP:${p.id}" aria-label="${esc(p.name)} entfernen">${dot(p.c)}${esc(p.name)}<span class="x">×</span></button>`).join('')}</div>`;
-  h+=`<h2 class="sec">Die Biere</h2><div class="quick"><button class="btn amber big" data-act="many"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</button><button class="btn big" data-act="newBeer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nur Name</button></div><p class="hint">Alle Flaschen knipsen, dann bei „Fotos“ alle auf einmal markieren – jedes Foto wird ein Bier. Namen später einfach antippen.</p>`;
+  h+=`<div class="chips" style="margin-top:12px">${P.map(p=>`<button class="chip" data-act="editP:${p.id}" aria-label="${esc(p.name)} bearbeiten">${dot(p.c)}${esc(p.name)}</button>`).join('')}</div>${P.length?'<p class="hint">Name antippen zum Ändern oder Ausblenden.</p>':''}`;
+  h+=`<h2 class="sec">Die Biere</h2><div class="quick"><button class="btn amber big" data-act="many"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotos</button><button class="btn big" data-act="newBeer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nur Name</button></div><p class="hint">Alle Flaschen knipsen, dann bei „Fotos“ alle auf einmal markieren – jedes Foto wird ein Bier. Bier antippen zum Umbenennen, Foto tauschen oder Ausblenden.</p>`;
   h+=B.length?`<div class="bgrid">${B.map(b=>`<button class="bt" data-act="edit:${b.id}"><div class="ph">${pic(b)}<span class="nr">#${b.nr}</span></div><b>${esc(bn(b))}</b></button>`).join('')}</div>`:'<p class="hint" style="margin-top:14px">Noch kein Bier im Kühlschrank.</p>';
   if(P.length&&B.length)h+=`<button class="btn big" style="margin-top:18px" data-act="tab:rate">Los geht's – bewerten</button>`;
-  h+=`<details class="opt" data-k="opt"><summary>Spannung, Gewichtung &amp; neue Runde</summary>
-  <div class="wrow"><span><b>Ranking verdecken</b><br><span class="lbl">Ergebnisse erst bei der Siegerehrung</span></span><div class="seg">${[[1,'an'],[0,'aus']].map(([v,l])=>`<button data-act="hide:${v}" aria-pressed="${hide===!!v}">${l}</button>`).join('')}</div></div>
-  <p class="hint">Wie stark zählt jede Kategorie? Wirkt sofort auf alle Ergebnisse, auf allen Handys.</p>
-  ${CATS.map((c,i)=>`<div class="wrow"><span>${c[0]}</span><div class="seg">${[0,1,2,3].map(v=>`<button data-act="w:${i}:${v}" aria-pressed="${w[i]===v}">${v?'×'+v:'aus'}</button>`).join('')}</div></div>`).join('')}
-  <button class="btn ghost" style="margin-top:14px;width:100%" data-act="reset">Neue Runde mit neuem Link</button><p class="hint">Die alte Runde bleibt unter ihrem Link (ca. 12 Std.).</p></details>`;
+  const HP=players(true).filter(x=>x.hid),HB=beers(true).filter(x=>x.hid);
+  h+=`<h2 class="sec">Einstellungen</h2><p class="hint" style="margin-top:-4px">Gelten sofort für alle Handys.</p>
+  <div class="card" style="margin-top:10px">
+  <div class="wrow" style="border:0"><span><b>Ranking verdecken</b><br><span class="lbl">Ergebnisse erst bei der Siegerehrung</span></span><div class="seg">${[[1,'an'],[0,'aus']].map(([v,l])=>`<button data-act="hide:${v}" aria-pressed="${hide===!!v}">${l}</button>`).join('')}</div></div>
+  <h3 style="font-size:20px;margin:14px 0 2px">Was zählt wie viel?</h3>
+  <div class="pres">${PRE.map((x,i)=>`<button data-act="pre:${i}" aria-pressed="${x[1].join()===w.join()}">${x[0]}</button>`).join('')}</div>
+  <details class="opt" data-k="fine" style="margin-top:6px"><summary>Selbst einstellen</summary>${CATS.map((c,i)=>`<div class="wrow"><span>${c[0]}</span><div class="seg">${[0,1,2,3].map(v=>`<button data-act="w:${i}:${v}" aria-pressed="${w[i]===v}">${v?'×'+v:'aus'}</button>`).join('')}</div></div>`).join('')}</details>
+  </div>`;
+  if(HP.length||HB.length)h+=`<details class="opt" data-k="hid"><summary>Ausgeblendet (${HP.length+HB.length}) – zurückholen</summary>${[...HB.map(x=>['b',x.id,'#'+x.nr+' '+bn(x)]),...HP.map(x=>['p',x.id,x.name])].map(([k,id,nm])=>`<div class="hidl"><span>${esc(nm)}</span><button class="btn ghost" style="min-height:44px" data-act="unhide:${k}:${id}">Zurückholen</button></div>`).join('')}</details>`;
+  h+=`<details class="opt" data-k="new"><summary>Neue Runde starten</summary><p class="hint">Erstellt einen neuen, leeren Link nur auf diesem Handy. Die aktuelle Runde bleibt unter ihrem Link erhalten (ca. 12 Std.).</p><button class="btn ghost" style="margin-top:8px;width:100%" data-act="reset">Neue Runde mit neuem Link</button></details>`;
   return h;
 }
-function pickCur(){const B=beers();if(B.some(b=>b.id===cur))return;const nx=B.find(b=>!full(rating(b.id,me)));cur=(nx||B[0]||{}).id||''}
+function pickCur(){const B=beers();if(B.some(b=>b.id===cur))return;const nx=B.find(b=>!done(b.id,me));cur=(nx||B[0]||{}).id||''}
 function rateV(){
   const P=players(),B=beers();
   if(!B.length)return emptyV('Kühlschrank leer','Knipst die Flaschen – jedes Foto wird ein Bier.','tab:setup','Biere hinzufügen');
@@ -316,16 +336,18 @@ function rateV(){
   pickCur();
   const now=Date.now(),others=P.filter(p=>p.id!==me&&E['r:'+p.id]&&now-E['r:'+p.id].t<20*60000).map(p=>({p,b:B.find(b=>b.id===RV(p.id).at)}));
   if(others.length)h+=`<p class="hint" style="margin:-4px 0 12px">${others.map(x=>`<span style="white-space:nowrap">${dot(x.p.c)} ${esc(x.p.name)}${x.b?` bei #${x.b.nr}`:''}</span>`).join(' · ')}</p>`;
-  const b=B.find(x=>x.id===cur),r=rating(cur,me),s=sArr(r),sc=rScore(r),idx=B.indexOf(b),last=idx===B.length-1;
-  h+=`<div class="strip">${B.map(x=>`<button data-act="go:${x.id}" aria-current="${x.id===cur}" class="${full(rating(x.id,me))?'done':''}" aria-label="Bier ${x.nr}">${pic(x)}<span class="ok"></span><span class="n">#${x.nr}</span></button>`).join('')}</div>`;
+  const b=B.find(x=>x.id===cur),r=rating(cur,me),s=sArr(r),sc=rScore(r),idx=B.indexOf(b),last=idx===B.length-1,sk=skipped(cur,me);
+  h+=`<div class="strip">${B.map(x=>`<button data-act="go:${x.id}" aria-current="${x.id===cur}" class="${full(rating(x.id,me))?'done':skipped(x.id,me)?'skip':''}" aria-label="Bier ${x.nr}">${pic(x)}<span class="ok"></span><span class="n">#${x.nr}</span></button>`).join('')}</div>`;
   h+=`<div class="card rc"><div class="rhead"><div class="ph">${pic(b)}<span class="nr">#${b.nr}</span></div><div class="gbox">${GL((sc||0)/5)}<div class="score num">${f1(sc)}<small> /5</small></div><span class="lbl">dein Schnitt</span></div></div>
-  <h2 class="bname">${esc(bn(b))}</h2>
+  <div class="bnrow"><h2 class="bname">${esc(bn(b))}</h2><button class="ed" data-act="edit:${b.id}" aria-label="Bier bearbeiten"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>${b.name?'':'Namen geben'}</button></div>
+  ${sk?`<div class="skipbox">Du hast #${b.nr} übersprungen. <button class="linkbtn" data-act="skip">Doch bewerten</button></div>`:''}
   ${CATS.map((c,i)=>`<div class="crit"><div class="ct"><span><b>${c[0]}</b> <span class="lbl">${c[1]}</span></span><span class="vw">${WORDS[s[i]]}</span></div><div class="caps">${[1,2,3,4,5].map(v=>`<button data-act="rate:${i}:${v}" class="${v<=s[i]?'on':''} ${v===s[i]?'sel':''}" aria-pressed="${v===s[i]}" aria-label="${c[0]}: ${v} von 5">${capSvg(v)}</button>`).join('')}</div></div>`).join('')}
   <label class="note"><span class="lbl">Dein Senf dazu</span><textarea id="note" maxlength="80" placeholder="Schmeckt nach Sommer, Klassenfahrt oder Reue?">${esc(r&&r.note)}</textarea></label>
-  <div class="nav2"><button class="btn ghost" data-act="step:-1" ${idx===0?'disabled':''} aria-label="Vorheriges Bier">‹</button><button class="btn amber big nx ${full(r)?'pulse':''}" data-act="step:1">${last?'Fertig – zum Ranking':'Nächstes Bier ›'}</button></div></div>`;
+  <div class="nav2"><button class="btn ghost" data-act="step:-1" ${idx===0?'disabled':''} aria-label="Vorheriges Bier">‹</button><button class="btn amber big nx ${full(r)?'pulse':''}" data-act="step:1">${last?'Fertig – zum Ranking':'Nächstes Bier ›'}</button></div>
+  ${sk||full(r)?'':`<button class="linkbtn skipb" data-act="skip">Nicht probiert? Überspringen</button>`}</div>`;
   return h;
 }
-function myR(bid,fn){const o=RV(me),v={at:bid,m:{...(o.m||{})},n:{...(o.n||{})}};fn(v);
+function myR(bid,fn){const o=RV(me),v={at:bid,m:{...(o.m||{})},n:{...(o.n||{})},x:{...(o.x||{})}};fn(v);
   let j=JSON.stringify(v);while(j.length>3600){const ks=Object.keys(v.n);if(!ks.length)break;const k=ks.sort((a,b)=>v.n[b].length-v.n[a].length)[0];v.n[k]=v.n[k].slice(0,Math.floor(v.n[k].length/2));if(!v.n[k])delete v.n[k];j=JSON.stringify(v)}
   sendSoon('r:'+me,v)}
 function rate(i,val,el){
@@ -344,12 +366,12 @@ function rate(i,val,el){
 const revealed=()=>!sets().hide||!!ev('m:show');
 function rankV(){
   const {P,B,rows,ranked}=stats();
-  let done=0;for(const b of B)for(const p of P)if(full(rating(b.id,p.id)))done++;
+  let dn=0;for(const b of B)for(const p of P)if(done(b.id,p.id))dn++;
   const tot=B.length*P.length;
-  let h=`<div class="lbl">${done} von ${tot} Wertungen komplett</div><div class="prog"><i style="width:${tot?done/tot*100:0}%"></i></div>`;
-  const prog=P.length?`<h2 class="sec">Wer ist wie weit?</h2>${P.map(p=>{const d=B.filter(b=>full(rating(b.id,p.id))).length;return `<div class="cr"><span>${dot(p.c)} ${esc(p.name)}</span><span class="bar"><i style="width:${B.length?d/B.length*100:0}%"></i></span><span>${d}/${B.length}</span></div>`}).join('')}`:'';
+  let h=`<div class="lbl">${dn} von ${tot} Wertungen durch (übersprungene zählen mit)</div><div class="prog"><i style="width:${tot?dn/tot*100:0}%"></i></div>`;
+  const prog=P.length?`<h2 class="sec">Wer ist wie weit?</h2>${P.map(p=>{const d=B.filter(b=>done(b.id,p.id)).length;return `<div class="cr"><span>${dot(p.c)} ${esc(p.name)}</span><span class="bar"><i style="width:${B.length?d/B.length*100:0}%"></i></span><span>${d}/${B.length}</span></div>`}).join('')}`:'';
   if(!ranked.length)return h+emptyV('Noch keine Wertungen','Sobald jemand Kronkorken verteilt, steht hier das Ranking – live.','tab:rate','Zum Bewerten')+prog;
-  if(!revealed())return h+`<div class="card empty" style="margin-top:16px">${GL(done/Math.max(1,tot))}<h3>Ranking ist verdeckt</h3><p>Keiner spickt. Die Ergebnisse gibt's erst bei der Siegerehrung – auf allen Handys gleichzeitig.</p><button class="btn amber big" data-act="fin">Siegerehrung starten</button></div>`+prog;
+  if(!revealed())return h+`<div class="card empty" style="margin-top:16px">${GL(dn/Math.max(1,tot))}<h3>Ranking ist verdeckt</h3><p>Keiner spickt. Die Ergebnisse gibt's erst bei der Siegerehrung – auf allen Handys gleichzeitig.</p><button class="btn amber big" data-act="fin">Siegerehrung starten</button></div>`+prog;
   const top=ranked.slice(0,3);
   h+=`<div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod p${i+1}"><div class="pp">${pic(top[i])}</div><b>${esc(bn(top[i]))}</b><span class="num sv">${f1(top[i].avg)}</span><div class="base">${i+1}</div></div>`:'<div></div>').join('')}</div>`;
   h+=`<button class="btn amber big" data-act="fin">Siegerehrung starten</button><button class="btn ghost" style="width:100%;margin-top:10px" data-act="result">Ergebnis teilen</button>`;
@@ -374,34 +396,48 @@ function thumb(im){
     const d=c.toDataURL('image/jpeg',q);if(d.length<=3000&&d.startsWith('data:image/jpeg'))return d;
   }return '';
 }
-const nextNr=()=>Math.max(0,...beers().map(b=>b.nr))+1;
 async function addMany(files){
   if(!files.length)return;if(files.length>25)files=files.slice(0,25);
   toast(`${files.length} ${files.length===1?'Bier wird':'Biere werden'} gezapft …`,60000);let n=0;
-  for(const f of files){try{const img=thumb(await loadImg(f));send('b:'+rnd(8),{name:'',nr:nextNr(),img});n++}catch(e){}}
+  const t0=Date.now();for(const f of files){try{const img=thumb(await loadImg(f));send('b:'+rnd(8),{name:'',t:t0+n,img});n++}catch(e){}}
   toast(n?`${n} ${n===1?'Bier':'Biere'} drin. Namen? Einfach antippen.`:'Fotos gingen nicht – probiert andere.');render(true);
 }
-function openSheet(id){
-  editId=id||null;pendFile=null;const b=id?beers().find(x=>x.id===id):null;
-  $('#sT').textContent=b?`Bier #${b.nr}`:'Neues Bier';$('#fN').value=b?b.name:'';$('#delB').hidden=!b;$('#delB').textContent='Löschen';$('#delB').classList.remove('armed');
-  setPick(b&&imgSrc(b.img));$('#sheet').hidden=false;if(!b)setTimeout(()=>$('#fN').focus(),80);
+let sMode='b',noPh=false;
+function openSheet(mode,id){
+  sMode=mode;editId=id||null;pendFile=null;noPh=false;
+  const isB=mode==='b',o=id?(isB?beers(true):players(true)).find(x=>x.id===id):null;
+  $('#sT').textContent=isB?(o?`Bier #${o.nr}`:'Neues Bier'):'Tester';
+  $('#pickW').hidden=!isB;$('#nL').textContent=isB?'Name (darf auch leer bleiben)':'Name';
+  $('#fN').value=o?o.name:'';$('#fN').placeholder=isB?'z. B. Früh Kölsch':'';
+  $('#altB').textContent=o?'Ausblenden':'+ Noch eins';$('#saveB').textContent=o?'Speichern':'Fertig';
+  setPick(isB&&o&&imgSrc(o.img));$('#sheet').hidden=false;if(!o)setTimeout(()=>$('#fN').focus(),80);
 }
-function setPick(src){$('#pickIn').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Foto knipsen oder auswählen<br><span class="lbl">(optional)</span>'}
+function setPick(src){$('#pickIn').innerHTML=src?`<img src="${esc(src)}" alt="">`:'Foto knipsen oder auswählen<br><span class="lbl">(optional)</span>';$('#noPh').hidden=!src}
 function closeSheet(){$('#sheet').hidden=true;editId=null;pendFile=null;if(pending)render()}
-$('#f1').addEventListener('change',e=>{const f=e.target.files[0];if(f){pendFile=f;setPick(URL.createObjectURL(f))}e.target.value=''});
+$('#f1').addEventListener('change',e=>{const f=e.target.files[0];if(f){pendFile=f;noPh=false;setPick(URL.createObjectURL(f))}e.target.value=''});
 $('#fMany').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';addMany(fs)});
-$('#bf').addEventListener('submit',async e=>{
-  e.preventDefault();if(saving)return;saving=true;$('#saveB').disabled=true;
-  const id=editId||rnd(8),o=beers().find(x=>x.id===id);let img=o?o.img:'';
-  try{if(pendFile)img=thumb(await loadImg(pendFile))}catch(err){toast('Foto ging nicht – probiert ein anderes.')}
-  send('b:'+id,{name:$('#fN').value.trim().slice(0,50),nr:o?o.nr:nextNr(),img:imgSrc(img)});
-  saving=false;$('#saveB').disabled=false;closeSheet();render(true);
-});
+async function saveSheet(again){
+  if(saving)return;saving=true;const nm=$('#fN').value.trim();
+  try{
+    if(sMode==='p'){const o=ev('p:'+editId);if(o&&nm&&nm!==o.name)send('p:'+editId,{...o,name:nm.slice(0,40)});}
+    else{
+      if(!editId&&!nm&&!pendFile){closeSheet();render(true);return}
+      const id=editId||rnd(8),o=ev('b:'+id);let img=o&&!noPh?o.img:'';
+      if(pendFile){try{img=thumb(await loadImg(pendFile))}catch(err){toast('Foto ging nicht – probiert ein anderes.')}}
+      const v={...(o||{t:Date.now()}),name:nm.slice(0,50),img:imgSrc(img)};delete v.nr;
+      if(!o||JSON.stringify(v)!==JSON.stringify(o))send('b:'+id,v);
+      if(again){saving=false;openSheet('b');toast('Drin! Nächstes Bier …');render(true);return}
+    }
+  }finally{saving=false}
+  closeSheet();render(true);
+}
+$('#bf').addEventListener('submit',e=>{e.preventDefault();saveSheet(false)});
+function hideItem(k,hid){const o=ev(k);if(!o)return;send(k,{...o,hid});if(hid){const nm=k[0]==='b'?bn(beers(true).find(b=>'b:'+b.id===k)||{nr:'?'}):o.name;toast(`„${nm}“ ausgeblendet`,6000,'Rückgängig',()=>hideItem(k,false))}else toast('Wieder da!')}
 function addPlayers(txt,self){
   const have=new Set(players().map(p=>p.name.toLowerCase()));let n=players().length,first='';
   for(const nm of [...new Set(txt.split(/[,;\n]+/).map(s=>s.trim().slice(0,40)).filter(Boolean))]){
-    const ex=players().find(p=>p.name.toLowerCase()===nm.toLowerCase());if(ex){first=first||ex.id;continue}
-    const id=rnd(8);first=first||id;send('p:'+id,{name:nm,c:COLORS[n++%COLORS.length],t:Date.now()+n});
+    const ex=players(true).find(p=>p.name.toLowerCase()===nm.toLowerCase());if(ex){if(ex.hid)hideItem('p:'+ex.id,false);first=first||ex.id;continue}
+    const id=rnd(8);first=first||id;n++;send('p:'+id,{name:nm,c:COLORS[(players(true).length)%COLORS.length],t:Date.now()+n});
   }
   if(self&&first){me=first;lsS(LK('me'),me);cur='';}
 }
@@ -433,7 +469,7 @@ async function finale(){
 }
 
 /* ---------- Bedienung ---------- */
-let tt;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+let tt,undoFn=null;function toast(m,ms=2600,lab,fn){const t=$('#toast');t.textContent=m;undoFn=fn||null;if(lab){const b=document.createElement('button');b.className='linkbtn';b.dataset.act='undo';b.textContent=lab;t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true;undoFn=null},ms)}
 function arm(key,el,fn){if(armed===key){armed=null;fn();return}armed=key;el.dataset.o=el.innerHTML;el.textContent='Sicher? Nochmal tippen';el.classList.add('armed');setTimeout(()=>{if(armed===key){armed=null;if(el.isConnected){el.innerHTML=el.dataset.o;el.classList.remove('armed')}}},3000)}
 async function shareIt(text,url){try{if(navigator.share){await navigator.share(url?{title:'Die große Bierprobe',text,url}:{title:'Die große Bierprobe',text});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url?text+' '+url:text);toast('Kopiert – jetzt in die Gruppe einfügen.')}catch(e){toast('Kopieren ging nicht – Link oben markieren.')}}
@@ -448,13 +484,20 @@ document.addEventListener('click',e=>{
   else if(a==='rate')rate(+x,+y,el);
   else if(a==='step'){flushNow();const B=beers(),i=B.findIndex(b=>b.id===cur)+(+x);if(i>=B.length){tab='rank';lsS(LK('tab'),'rank')}else if(i>=0){cur=B[i].id;lsS(LK('cur'),cur)}render(true);scrollTo({top:0,behavior:RM?'auto':'smooth'})}
   else if(a==='many'){tabChosen=true;$('#fMany').click()}
-  else if(a==='newBeer'){tabChosen=true;openSheet()}
-  else if(a==='edit')openSheet(x);
+  else if(a==='newBeer'){tabChosen=true;openSheet('b')}
+  else if(a==='edit')openSheet('b',x);
+  else if(a==='editP')openSheet('p',x);
   else if(a==='closeSheet')closeSheet();
-  else if(a==='delBeer')arm('db',el,()=>{const id=editId;closeSheet();send('b:'+id,null);render(true)});
-  else if(a==='delP')arm('p'+x,el,()=>{send('p:'+x,null);if(me===x){me='';lsS(LK('me'),'')}render(true)});
-  else if(a==='w'){const w=W();w[+x]=+y;send('m:settings',{...sets(),w})}
-  else if(a==='hide')send('m:settings',{...sets(),w:W(),hide:x==='1'});
+  else if(a==='noPhoto'){noPh=true;pendFile=null;setPick('')}
+  else if(a==='sheetAlt'){if(editId){const k=sMode+':'+editId;closeSheet();hideItem(k,true);render(true)}else saveSheet(true)}
+  else if(a==='unhide'){hideItem(x+':'+y,false);render(true)}
+  else if(a==='undo'){const f=undoFn;undoFn=null;$('#toast').hidden=true;if(f){f();render(true)}}
+  else if(a==='skip'){flushNow();const was=skipped(cur,me);myR(cur,v=>{if(was)delete v.x[cur];else v.x[cur]=1});flushNow();
+    if(!was){const B=beers(),i=B.findIndex(b=>b.id===cur);toast(`#${B[i].nr} übersprungen`,5000,'Rückgängig',()=>{cur=B[i].id;myR(cur,v=>{delete v.x[cur]});flushNow()});const nx=B.slice(i+1).find(b=>!done(b.id,me))||B.find(b=>!done(b.id,me));if(nx)cur=nx.id;else{tab='rank'}}
+    render(true);scrollTo(0,0)}
+  else if(a==='w'){const w=W();w[+x]=+y;send('m:settings',{...sets(),w});toast('Gewichtung für alle geändert')}
+  else if(a==='pre'){send('m:settings',{...sets(),w:PRE[+x][1]});toast(`„${PRE[+x][0]}“ – gilt für alle`)}
+  else if(a==='hide'){send('m:settings',{...sets(),w:W(),hide:x==='1'});toast(x==='1'?'Ranking verdeckt – für alle':'Ranking sichtbar – für alle')}
   else if(a==='reset')arm('reset',el,()=>{flushNow();location.hash='bp-'+rnd(12)});
   else if(a==='share')shareIt('Komm an den Tisch – bewerte mit! 🍺',link());
   else if(a==='result')shareIt(resultText());
