@@ -20,6 +20,7 @@ const COLORS = [
   "#3b8fb0",
   "#b33a6b",
 ];
+// Sync-Server (ntfy). Für einen eigenen Server nur diese Adresse ändern, z. B. "https://ntfy.example.de/".
 const NT = "https://ntfy.sh/";
 const $ = (s) => document.querySelector(s),
   main = $("#main");
