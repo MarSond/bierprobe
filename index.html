@@ -1,71 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fde4ae"><meta name="color-scheme" content="only light">
-<title>Die große Bierprobe</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 10h60l-8 85H28z' fill='%23f5a300' stroke='%232a170a' stroke-width='6'/%3E%3Cpath d='M18 10q8-8 16 0t16 0t16 0t16 0v12H18z' fill='%23fff6e0'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=1">
-
-
-
-
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="kSkO" x1="0" x2="0" y1="0" y2="1"><stop offset=".45" stop-color="#ddd4c8"/><stop offset="1" stop-color="#a99c8d"/></linearGradient>
-<radialGradient id="kTopO" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fbf8f4"/><stop offset=".7" stop-color="#e6dfd5"/><stop offset="1" stop-color="#d6cdc1"/></radialGradient>
-<linearGradient id="kSkG" x1="0" x2="0" y1="0" y2="1"><stop offset=".45" stop-color="#eaa52a"/><stop offset="1" stop-color="#a7650a"/></linearGradient>
-<radialGradient id="kTopG" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffe39a"/><stop offset=".6" stop-color="#f5b53b"/><stop offset="1" stop-color="#df9620"/></radialGradient>
-</defs></svg>
-<header class="top">
-  <div class="hb" aria-hidden="true"><span style="left:8%;width:14px;height:14px"></span><span style="left:26%;width:8px;height:8px;animation-delay:2s"></span><span style="left:52%;width:18px;height:18px;animation-delay:4s"></span><span style="left:71%;width:10px;height:10px;animation-delay:1s"></span><span style="left:88%;width:16px;height:16px;animation-delay:3s"></span></div>
-  <h1>Die große Bierprobe</h1>
-  <div class="sub" id="sub"></div>
-</header>
-<main id="main"></main>
-<nav class="tabs" aria-label="Bereiche">
-  <button data-act="tab:setup"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6M17 7v6M14 10h6"/></svg>Runde</button>
-  <button data-act="tab:rate"><svg viewBox="0 0 24 24"><path d="M12 2.5l2 1.6 2.5-.4.9 2.4 2.4.9-.4 2.5 1.6 2-1.6 2 .4 2.5-2.4.9-.9 2.4-2.5-.4-2 1.6-2-1.6-2.5.4-.9-2.4-2.4-.9.4-2.5L2.5 12l1.6-2-.4-2.5 2.4-.9.9-2.4 2.5.4z"/><circle cx="12" cy="12" r="4.5"/></svg>Bewerten</button>
-  <button class="spb" data-act="sp" id="spb" aria-label="Superprost an alle"><svg viewBox="0 0 32 32"><path d="M5 9h9v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 13h2.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H14M27 9h-9v16a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2zM5 9q2-4 4.5-1 2.5-3 4.5 1M18 9q2-4 4.5-1 2.5-3 4.5 1M16 2v3M11 4l1.5 2M21 4l-1.5 2"/></svg>Superprost<b id="spn">0</b></button>
-  <button data-act="tab:rank"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg>Ranking</button>
-</nav>
-<div class="sheet" id="sheet" hidden>
-  <div class="sbg" data-act="closeSheet"></div>
-  <form class="sc" id="bf">
-    <h2 id="sT" style="font-size:28px">Bier</h2>
-    <label style="display:block;margin-top:12px"><span class="lbl" id="nL">Name</span><input type="text" id="fN" autocomplete="off" maxlength="50" enterkeyhint="done"></label>
-    <div id="pickW" style="margin-top:14px"><span class="lbl">Foto (optional)</span><div class="pv" id="pickIn"></div>
-      <div class="quick" style="margin-top:8px"><label class="btn ghost"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Kamera<input type="file" accept="image/*" capture="environment" id="f1" class="vh"></label><label class="btn ghost"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>Galerie<input type="file" accept="image/*" id="f2" class="vh"></label></div>
-      <button type="button" class="linkbtn" data-act="noPhoto" id="noPh">Foto entfernen</button></div>
-    <div id="sugW" class="chips" style="margin-top:8px"></div>
-    <label id="hW" style="display:block;margin-top:10px"><span class="lbl">Kurze Erklärung (optional)</span><input type="text" id="fH" autocomplete="off" maxlength="50"></label>
-    <div class="sbtn"><button type="button" class="btn ghost" data-act="sheetAlt" id="altB">Ausblenden</button><button type="submit" class="btn amber big" id="saveB">Speichern</button></div>
-  </form>
-</div>
-<div class="sheet" id="pk" hidden><div class="sbg" data-act="pkClose"></div><div class="sc"><h2 style="font-size:28px">Welches Bier?</h2><p class="hint" style="margin-top:2px">Frei wählen – auch ändern geht jederzeit.</p><div id="pkL"></div><button class="btn ghost" style="width:100%;margin-top:12px" data-act="pkClose">Schließen</button></div></div>
-<div id="sp" hidden data-act="spClose"></div>
-<div id="fin" hidden><canvas id="conf"></canvas><div class="fi" id="fi"></div></div>
-<div class="toast" id="toast" hidden></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async id="qrlib"></script>
-<!-- Reihenfolge wichtig: spätere Dateien nutzen Namen aus früheren. ?v= bei Änderungen hochzählen (Cache von GitHub Pages). -->
-<script src="js/config.js?v=1"></script>
-<script src="js/state.js?v=1"></script>
-<script src="js/sync.js?v=1"></script>
-<script src="js/morph.js?v=1"></script>
-<script src="js/ui.js?v=1"></script>
-<script src="js/render.js?v=1"></script>
-<script src="js/round.js?v=1"></script>
-<script src="js/view-setup.js?v=1"></script>
-<script src="js/view-rate.js?v=1"></script>
-<script src="js/view-rank.js?v=1"></script>
-<script src="js/stats.js?v=1"></script>
-<script src="js/edit.js?v=1"></script>
-<script src="js/show.js?v=1"></script>
-<script src="js/superprost.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fde4ae" />
+    <meta name="color-scheme" content="only light" />
+    <title>Die große Bierprobe</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 10h60l-8 85H28z' fill='%23f5a300' stroke='%232a170a' stroke-width='6'/%3E%3Cpath d='M18 10q8-8 16 0t16 0t16 0t16 0v12H18z' fill='%23fff6e0'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Rubik:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/app.css?v=1" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="kSkO" x1="0" x2="0" y1="0" y2="1">
+          <stop offset=".45" stop-color="#ddd4c8" />
+          <stop offset="1" stop-color="#a99c8d" />
+        </linearGradient>
+        <radialGradient id="kTopO" cx=".38" cy=".3" r=".8">
+          <stop offset="0" stop-color="#fbf8f4" />
+          <stop offset=".7" stop-color="#e6dfd5" />
+          <stop offset="1" stop-color="#d6cdc1" />
+        </radialGradient>
+        <linearGradient id="kSkG" x1="0" x2="0" y1="0" y2="1">
+          <stop offset=".45" stop-color="#eaa52a" />
+          <stop offset="1" stop-color="#a7650a" />
+        </linearGradient>
+        <radialGradient id="kTopG" cx=".38" cy=".3" r=".8">
+          <stop offset="0" stop-color="#ffe39a" />
+          <stop offset=".6" stop-color="#f5b53b" />
+          <stop offset="1" stop-color="#df9620" />
+        </radialGradient>
+      </defs>
+    </svg>
+    <header class="top">
+      <div class="hb" aria-hidden="true">
+        <span style="left: 8%; width: 14px; height: 14px"></span>
+        <span style="left: 26%; width: 8px; height: 8px; animation-delay: 2s"></span>
+        <span style="left: 52%; width: 18px; height: 18px; animation-delay: 4s"></span>
+        <span style="left: 71%; width: 10px; height: 10px; animation-delay: 1s"></span>
+        <span style="left: 88%; width: 16px; height: 16px; animation-delay: 3s"></span>
+      </div>
+      <h1>Die große Bierprobe</h1>
+      <div class="sub" id="sub"></div>
+    </header>
+    <main id="main"></main>
+    <nav class="tabs" aria-label="Bereiche">
+      <button data-act="tab:setup">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c.8-4 3.4-6 6.5-6s5.7 2 6.5 6M17 7v6M14 10h6" />
+        </svg>
+        Runde
+      </button>
+      <button data-act="tab:rate">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2.5l2 1.6 2.5-.4.9 2.4 2.4.9-.4 2.5 1.6 2-1.6 2 .4 2.5-2.4.9-.9 2.4-2.5-.4-2 1.6-2-1.6-2.5.4-.9-2.4-2.4-.9.4-2.5L2.5 12l1.6-2-.4-2.5 2.4-.9.9-2.4 2.5.4z"
+          />
+          <circle cx="12" cy="12" r="4.5" />
+        </svg>
+        Bewerten
+      </button>
+      <button class="spb" data-act="sp" id="spb" aria-label="Superprost an alle">
+        <svg viewBox="0 0 32 32">
+          <path
+            d="M5 9h9v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 13h2.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H14M27 9h-9v16a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2zM5 9q2-4 4.5-1 2.5-3 4.5 1M18 9q2-4 4.5-1 2.5-3 4.5 1M16 2v3M11 4l1.5 2M21 4l-1.5 2"
+          />
+        </svg>
+        Superprost
+        <b id="spn">0</b>
+      </button>
+      <button data-act="tab:rank">
+        <svg viewBox="0 0 24 24">
+          <path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6" />
+        </svg>
+        Ranking
+      </button>
+    </nav>
+    <div class="sheet" id="sheet" hidden>
+      <div class="sbg" data-act="closeSheet"></div>
+      <form class="sc" id="bf">
+        <h2 id="sT" style="font-size: 28px">Bier</h2>
+        <label style="display: block; margin-top: 12px">
+          <span class="lbl" id="nL">Name</span>
+          <input type="text" id="fN" autocomplete="off" maxlength="50" enterkeyhint="done" />
+        </label>
+        <div id="pickW" style="margin-top: 14px">
+          <span class="lbl">Foto (optional)</span>
+          <div class="pv" id="pickIn"></div>
+          <div class="quick" style="margin-top: 8px">
+            <label class="btn ghost">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+              Kamera
+              <input type="file" accept="image/*" capture="environment" id="f1" class="vh" />
+            </label>
+            <label class="btn ghost">
+              <svg viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="2" />
+                <path d="M4 16l5-5 4 4 3-3 4 4" />
+              </svg>
+              Galerie
+              <input type="file" accept="image/*" id="f2" class="vh" />
+            </label>
+          </div>
+          <button type="button" class="linkbtn" data-act="noPhoto" id="noPh">Foto entfernen</button>
+        </div>
+        <div id="sugW" class="chips" style="margin-top: 8px"></div>
+        <label id="hW" style="display: block; margin-top: 10px">
+          <span class="lbl">Kurze Erklärung (optional)</span>
+          <input type="text" id="fH" autocomplete="off" maxlength="50" />
+        </label>
+        <div class="sbtn">
+          <button type="button" class="btn ghost" data-act="sheetAlt" id="altB">Ausblenden</button>
+          <button type="submit" class="btn amber big" id="saveB">Speichern</button>
+        </div>
+      </form>
+    </div>
+    <div class="sheet" id="pk" hidden>
+      <div class="sbg" data-act="pkClose"></div>
+      <div class="sc">
+        <h2 style="font-size: 28px">Welches Bier?</h2>
+        <p class="hint" style="margin-top: 2px">Frei wählen – auch ändern geht jederzeit.</p>
+        <div id="pkL"></div>
+        <button class="btn ghost" style="width: 100%; margin-top: 12px" data-act="pkClose">Schließen</button>
+      </div>
+    </div>
+    <div id="sp" hidden data-act="spClose"></div>
+    <div id="fin" hidden>
+      <canvas id="conf"></canvas>
+      <div class="fi" id="fi"></div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async id="qrlib"></script>
+    <!-- Reihenfolge wichtig: spätere Dateien nutzen Namen aus früheren. ?v= bei Änderungen hochzählen (Cache von GitHub Pages). -->
+    <script src="js/config.js?v=1"></script>
+    <script src="js/state.js?v=1"></script>
+    <script src="js/sync.js?v=1"></script>
+    <script src="js/morph.js?v=1"></script>
+    <script src="js/ui.js?v=1"></script>
+    <script src="js/render.js?v=1"></script>
+    <script src="js/round.js?v=1"></script>
+    <script src="js/view-setup.js?v=1"></script>
+    <script src="js/view-rate.js?v=1"></script>
+    <script src="js/view-rank.js?v=1"></script>
+    <script src="js/stats.js?v=1"></script>
+    <script src="js/edit.js?v=1"></script>
+    <script src="js/show.js?v=1"></script>
+    <script src="js/superprost.js?v=1"></script>
+    <script src="js/main.js?v=1"></script>
+  </body>
 </html>
