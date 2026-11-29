@@ -570,7 +570,7 @@ let CATS=cats();
 const toObj=a=>{if(Array.isArray(a)){const o={};a.forEach((v,i)=>o['c'+i]=v);return o}return a&&typeof a==='object'?a:{}};
 const wRaw=id=>{const x=+catCfg().w[id];return Number.isFinite(x)&&x>=0?Math.min(100,Math.round(x/10)*10):50};
 const W=()=>{const r=CATS.map(c=>wRaw(c[2]));return r.some(x=>x>0)?r:CATS.map(()=>1)};
-const wLab=v=>v===0?'zählt nicht':v+' %';
+
 const SM=()=>sets().scale===10?10:5;
 /* Werte werden mit ihrer Skala gespeichert (_) und in die aktuelle Skala umgerechnet */
 const nv=(o,cid)=>{const v=+o[cid],sc=+o._===10?10:5;return v>=1&&v<=sc?v/sc*SM():0};
@@ -1049,11 +1049,6 @@ function openPick(){
     return `<button class="pkr ${fut?'fut':''}" data-act="${fut?'pkJump':'pkGo'}:${b.id}" aria-current="${b.id===cur}"><span class="th">${pic(b)}</span><span class="rkm"><b>#${b.nr} ${esc(bn(b))}</b><span class="lbl">${st2}</span></span><span class="num">${sc==null?'':f1(sc)}</span></button>`}).join('');
   $('#pk').hidden=false;
 }
-/* Wichtigkeits-Regler: jeder für sich, 10er-Schritte, nichts springt mit */
-document.addEventListener('input',e=>{if(!e.target.classList||!e.target.classList.contains('wr'))return;const lb=document.querySelector(`[data-wp="${e.target.dataset.cid}"]`);if(lb)lb.textContent=wLab(+e.target.value)});
-document.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('wr'))return;
-  const c=catCfg(),w={...c.w};w[e.target.dataset.cid]=Math.max(0,Math.min(100,Math.round(+e.target.value/10)*10));send('m:cats',{l:c.l,w});toast('Für alle gespeichert');e.target.blur()});
-
 /* ---------- Superprost ---------- */
 const spCfg=()=>{const v=ev('m:sp')||{};return {base:Math.max(0,Math.min(5,Number.isFinite(+v.base)?+v.base:1)),d:v.d&&typeof v.d==='object'?v.d:{}}};
 const spUsed=pid=>Object.keys(E).filter(k=>k[0]==='s'&&ev(k)&&E[k].v.p===pid).length;
